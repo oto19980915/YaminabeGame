@@ -16,6 +16,12 @@
 *.launch
 *.tmp
 
+# Eclipseのプロジェクト設定
+.project
+.classpath
+.settings/
+.factorypath
+
 # ==========================
 # Java
 # ==========================
