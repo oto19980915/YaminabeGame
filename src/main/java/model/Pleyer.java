@@ -1,0 +1,136 @@
+
+package model;
+
+import java.util.ArrayList;
+
+public class Player {
+
+    // フィールド
+    private ArrayList<FoodField> foodFields;
+    private ArrayList<FoodCard> fieldCards;
+    private ArrayList<FoodCard> foodHand;
+    private ArrayList<SpellCard> spellHand;
+    private ArrayList<Round> roundResults;
+
+    private int roundNo;
+    private int foodCount;
+    private int selectedField;
+    private boolean requestFood;
+    private int resulttotal;
+    private String resulttitle;
+
+    // コンストラクタ
+    public Player() {
+        this.foodFields = new ArrayList<>();
+        this.fieldCards = new ArrayList<>();
+        this.foodHand = new ArrayList<>();
+        this.spellHand = new ArrayList<>();
+        this.roundResults = new ArrayList<>();
+
+        this.roundNo = 0;
+        this.foodCount = 0;
+        this.selectedField = 0;
+        this.requestFood = false;
+        this.resulttotal = 0;
+        this.resulttitle = "";
+    }
+
+    // 食材フィールド
+    public ArrayList<FoodField> getFoodFields() {
+        return foodFields;
+    }
+
+    public void setFoodFields(ArrayList<FoodField> foodFields) {
+        this.foodFields = foodFields;
+    }
+
+    // フィールド上の食材カード
+    public ArrayList<FoodCard> getFieldCards() {
+        return fieldCards;
+    }
+
+    public void setFieldCards(ArrayList<FoodCard> fieldCards) {
+        this.fieldCards = fieldCards;
+    }
+
+    // 手札の食材カード
+    public ArrayList<FoodCard> getFoodHand() {
+        return foodHand;
+    }
+
+    public void setFoodHand(ArrayList<FoodCard> foodHand) {
+        this.foodHand = foodHand;
+    }
+
+    // 手札のスペルカード
+    public ArrayList<SpellCard> getSpellHand() {
+        return spellHand;
+    }
+
+    public void setSpellHand(ArrayList<SpellCard> spellHand) {
+        this.spellHand = spellHand;
+    }
+
+    // ラウンド結果
+    public ArrayList<Round> getRoundResults() {
+        return roundResults;
+    }
+
+    public void setRoundResults(ArrayList<Round> roundResults) {
+        this.roundResults = roundResults;
+    }
+
+    // ラウンド番号
+    public int getRoundNo() {
+        return roundNo;
+    }
+
+    public void setRoundNo(int roundNo) {
+        this.roundNo = roundNo;
+    }
+
+    // 食材数
+    public int getFoodCount() {
+        return foodCount;
+    }
+
+    public void setFoodCount(int foodCount) {
+        this.foodCount = foodCount;
+    }
+
+    // 選択したフィールド
+    public int getSelectedField() {
+        return selectedField;
+    }
+
+    public void setSelectedField(int selectedField) {
+        this.selectedField = selectedField;
+    }
+
+    // 食材要求フラグ
+    public boolean getRequestFood() {
+        return requestFood;
+    }
+
+    public void setRequestFood(boolean requestFood) {
+        this.requestFood = requestFood;
+    }
+
+    // 合計結果
+    public int getResulttotal() {
+        return resulttotal;
+    }
+
+    public void setResulttotal(int resulttotal) {
+        this.resulttotal = resulttotal;
+    }
+
+    // 結果タイトル
+    public String getResulttitle() {
+        return resulttitle;
+    }
+
+    public void setResulttitle(String resulttitle) {
+        this.resulttitle = resulttitle;
+    }
+}
