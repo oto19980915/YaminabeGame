@@ -1,3 +1,5 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" 
+    pageEncoding="UTF-8" %>
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -20,7 +22,7 @@
 
     <!-- メインコンテンツ -->
     <main class="game-container">
-        <h1 class="game-title">闇鍋ゲームあああ</h1>
+        <h1 class="game-title">闇鍋ゲーム</h1>
         
         <!-- 鍋のイラスト -->
         <div class="nabe-image-wrap">
