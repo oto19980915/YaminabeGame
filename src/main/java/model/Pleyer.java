@@ -7,7 +7,10 @@ public class Player {
 
     // フィールド
     private ArrayList<FoodField> foodFields;
-    private ArrayList<FoodCard> fieldCards;
+    private ArrayList<FoodCard> Umi;
+    private ArrayList<FoodCard> Tahata;
+    private ArrayList<FoodCard> Bokuzyou;
+    private ArrayList<FoodCard> Mise;
     private ArrayList<FoodCard> foodHand;
     private ArrayList<SpellCard> spellHand;
     private ArrayList<Round> roundResults;
@@ -45,12 +48,36 @@ public class Player {
     }
 
     // フィールド上の食材カード
-    public ArrayList<FoodCard> getFieldCards() {
-        return fieldCards;
+    public ArrayList<FoodCard> getUmi() {
+        return Umi;
     }
 
-    public void setFieldCards(ArrayList<FoodCard> fieldCards) {
-        this.fieldCards = fieldCards;
+    public void setUmi(ArrayList<FoodCard> Umi) {
+        this.Umi = Umi;
+    }
+
+    public ArrayList<FoodCard> getTahata() {
+        return Tahata;
+    
+
+    public void setTahata(ArrayList<FoodCard> Tahata) {
+        this.Tahata = Tahata;
+    }
+    
+    public ArrayList<FoodCard> getBokuzyou() {
+        return Bokuzyou;
+    }
+
+    public void setBokuzyou(ArrayList<FoodCard> Bokuzyou) {
+        this.Bokuzyou = Bokuzyou;
+    }
+    
+    public ArrayList<FoodCard> getMise() {
+        return Mise;
+    }
+
+    public void setMise(ArrayList<FoodCard> Mise) {
+        this.Mise = Mise;
     }
 
     // 手札の食材カード
