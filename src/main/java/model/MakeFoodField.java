@@ -24,7 +24,7 @@ public class MakeFoodField {
                 Comparator.comparingInt(FoodField::getID)
         );
 
-        // ② 食材カード情報を
+        // ② 食材カード情報を取得
         FoodCardDao foodCardDao = new FoodCardDao();
 
         ArrayList<FoodCard> foodCards =

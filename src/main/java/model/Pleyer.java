@@ -22,7 +22,7 @@ public class Player {
     private int resulttotal;
     private String resulttitle;
 
-    // コンストラク
+    // コンストラクタ
     public Player() {
         this.foodFields = new ArrayList<>();
         this.fieldCards = new ArrayList<>();
