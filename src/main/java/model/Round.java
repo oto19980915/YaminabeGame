@@ -1,7 +1,7 @@
-
 package model;
 
 import java.util.ArrayList;
+
 import beans.FoodCard;
 import beans.Role;
 
@@ -17,15 +17,11 @@ public class Round {
 
     // コンストラクタ
     public Round() {
-        this.number = 0;
-        this.target = 0;
-        this.score = 0;
-        this.passed = false;
         this.foodHand = new ArrayList<>();
         this.roles = new ArrayList<>();
     }
 
-    // Getter・Setter
+    // ラウンド番号
     public int getNumber() {
         return number;
     }
@@ -34,6 +30,7 @@ public class Round {
         this.number = number;
     }
 
+    // 目標点
     public int getTarget() {
         return target;
     }
@@ -42,6 +39,7 @@ public class Round {
         this.target = target;
     }
 
+    // 獲得点
     public int getScore() {
         return score;
     }
@@ -50,6 +48,7 @@ public class Round {
         this.score = score;
     }
 
+    // 達成判定
     public boolean isPassed() {
         return passed;
     }
@@ -58,6 +57,7 @@ public class Round {
         this.passed = passed;
     }
 
+    // 食材手札
     public ArrayList<FoodCard> getFoodHand() {
         return foodHand;
     }
@@ -66,6 +66,7 @@ public class Round {
         this.foodHand = foodHand;
     }
 
+    // 成立役
     public ArrayList<Role> getRoles() {
         return roles;
     }
