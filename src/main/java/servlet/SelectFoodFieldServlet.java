@@ -12,7 +12,6 @@ import jakarta.servlet.http.HttpSession;
 import model.Player;
 import service.GetFood;
 
-
 @WebServlet("/SelectFoodFieldServlet")
 public class SelectFoodFieldServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;

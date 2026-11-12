@@ -11,9 +11,7 @@ import jakarta.servlet.http.HttpSession;
 
 import model.Player;
 
-/**
- * Servlet implementation class SelectActionServlet
- */
+
 @WebServlet("/SelectActionServlet")
 public class SelectActionServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
