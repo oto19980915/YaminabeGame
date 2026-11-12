@@ -3,8 +3,10 @@ package servlet;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.List;
+import java.util.UUID;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -13,7 +15,9 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
+import beans.Score;
 import beans.Title;
+import dao.ScoreDao;
 import dao.TitleDao;
 import model.Player;
 import service.TitleService;
@@ -80,6 +84,16 @@ public class TitleServlet extends HttpServlet {
             player.setResulttotal(totalScore);
             player.setResulttitle(
                     achievedTitle.getName());
+            
+            // ⑨ ゲーム結果をデータベースに保存
+			Score score = new Score();
+			score.setGameId(UUID.randomUUID().toString());
+			score.setTotalScore(totalScore);
+			score.setTitleId(achievedTitle.getTitleId());
+			score.setCreatedAt(LocalDateTime.now());
+			
+			new ScoreDao().insert(score);
+            
 
             // ⑨ JSPへ表示情報を渡す
             request.setAttribute(
