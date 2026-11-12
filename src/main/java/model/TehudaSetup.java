@@ -53,6 +53,8 @@ public class TehudaSetup {
 
 
      // ⑤ DBからスペルカード情報を取得
+        
+        SpellCardDao SpellCardDao=new SpellCardDao();
         SpellCard[] spellCardArray = SpellCardDao.findAll();
 
         List<SpellCard> spellCards =
