@@ -14,7 +14,7 @@
         <!-- 画面上部の共通レイアウト（あそびかた・設定） -->
         <header class="game-header">
             <nav class="common-nav">
-                <a href="howto.jsp" class="nav-link">あそびかた</a>
+                <a href="howto.html" class="nav-link">あそびかた</a>
                 <span class="nav-separator">|</span>
                 <!-- JavaScriptで別ウィンドウを開く設定リンク -->
                 <a href="#" id="settings-link" class="nav-link">設定</a>
@@ -55,7 +55,7 @@
     <!-- あそびかた -->
     <button type="button"
             class="btn secondary-btn"
-            onclick="location.href='howto.jsp'">
+            onclick="location.href='howto.html'">
         あそびかた
     </button>
             </div>
@@ -63,6 +63,39 @@
 
         <!-- JavaScriptファイルの読み込み -->
         <script src="script.js"></script>
+        
+        <!-- ▼ ここから設定ポップアップ（モーダル）の追加 ▼ -->
+    <div id="settings-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span id="close-modal" class="close-btn">&times;</span>
+            <h2>画面設定</h2>
+            
+            <div class="setting-item">
+                <label for="font-size-range">文字の大きさ:</label>
+                <select id="font-size-select">
+                    <option value="small">小</option>
+                    <option value="medium" selected>中（標準）</option>
+                    <option value="large">大</option>
+                </select>
+            </div>
+
+            <div class="setting-item">
+                <label for="text-color-picker">文字の色:</label>
+                <input type="color" id="text-color-picker" value="#333333">
+            </div>
+
+            <div class="setting-item">
+                <label for="bg-color-picker">背景の色:</label>
+                <input type="color" id="bg-color-picker" value="#ffffff">
+            </div>
+
+            <div class="setting-buttons">
+                <button type="button" id="reset-settings" class="btn secondary-btn">リセット</button>
+            </div>
+        </div>
+    </div>
+  <!-- ▲ ここまで追加 ▲ -->
+        
     </body>
 
     </html>
