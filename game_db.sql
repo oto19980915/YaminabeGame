@@ -97,8 +97,10 @@ UNLOCK TABLES;
 --
 
 DROP TABLE IF EXISTS `score`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
+
+/*!40101 SET @saved_cs_client = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
+
 CREATE TABLE `score` (
   `game_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
   `total_score` int NOT NULL,
@@ -107,10 +109,10 @@ CREATE TABLE `score` (
   PRIMARY KEY (`game_id`),
   KEY `idx_game_result_title_id` (`title_id`),
   KEY `idx_game_result_total_score` (`total_score`),
-  CONSTRAINT `fk_game_result_title` FOREIGN KEY (`title_id`) REFERENCES `title` (`title_id`)
+  CONSTRAINT `fk_score_title` FOREIGN KEY (`title_id`) REFERENCES `title` (`title_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
 
+/*!40101 SET character_set_client = @saved_cs_client */;
 --
 -- Dumping data for table `score`
 --
