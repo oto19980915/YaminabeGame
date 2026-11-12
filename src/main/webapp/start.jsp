@@ -61,10 +61,10 @@
             </div>
         </main>
 
-        <!-- JavaScriptファイルの読み込み -->
-        <script src="script.js"></script>
-        
-        <!-- ▼ ここから設定ポップアップ（モーダル）の追加 ▼ -->
+    <!-- JavaScriptファイルの読み込み -->
+    <script src="js/script.js"></script>
+
+   <!-- ▼ ここから設定ポップアップ（モーダル）の追加 ▼ -->
     <div id="settings-modal" class="modal" style="display: none;">
         <div class="modal-content">
             <span id="close-modal" class="close-btn">&times;</span>
@@ -95,7 +95,5 @@
         </div>
     </div>
   <!-- ▲ ここまで追加 ▲ -->
-        
-    </body>
-
-    </html>
+</body>
+</html>
