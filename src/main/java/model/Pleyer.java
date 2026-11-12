@@ -3,6 +3,10 @@ package model;
 
 import java.util.ArrayList;
 
+import beans.FoodCard;
+import beans.FoodField;
+import beans.SpellCard;
+
 public class Player {
 
     // フィールド
@@ -25,7 +29,10 @@ public class Player {
     // コンストラクタ
     public Player() {
         this.foodFields = new ArrayList<>();
-        this.fieldCards = new ArrayList<>();
+        this.Umi = new ArrayList<>();
+        this.Tahata = new ArrayList<>();
+        this.Bokuzyou = new ArrayList<>();
+        this.Mise = new ArrayList<>();
         this.foodHand = new ArrayList<>();
         this.spellHand = new ArrayList<>();
         this.roundResults = new ArrayList<>();
@@ -58,7 +65,7 @@ public class Player {
 
     public ArrayList<FoodCard> getTahata() {
         return Tahata;
-    
+    }
 
     public void setTahata(ArrayList<FoodCard> Tahata) {
         this.Tahata = Tahata;
