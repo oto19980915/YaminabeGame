@@ -181,7 +181,7 @@
             </div>
 
             <div class="setting-buttons">
-                <button type="button" id="reset-settings" class="btn secondary-btn">リセット</button>
+                <button type="button" id="reset-settings" class="btn secondary-btn">リセットあ</button>
             </div>
         </div>
     </div>
