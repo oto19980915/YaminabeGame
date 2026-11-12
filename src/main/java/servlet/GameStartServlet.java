@@ -25,33 +25,75 @@ public class GameStartServlet extends HttpServlet {
             HttpServletResponse response)
             throws ServletException, IOException {
 
+        // セッションを取得
+        HttpSession session = request.getSession();
+
+        // リクエストの種類を取得
+        String action = request.getParameter("action");
+
         try {
 
-            // ① プレイヤー情報を作成
-            Player player = new Player();
+            Player player;
 
-            // ② 食材フィールドを作成
+            TehudaSetup tehudaSetup =
+                    new TehudaSetup();
+
             MakeFoodField makeFoodField =
                     new MakeFoodField();
 
+            // ① 新しくゲームを開始する場合
+            if ("newGame".equals(action)) {
+
+                // 新しいPlayerを作成
+                player = new Player();
+
+                // ゲーム開始時の手札を初期化
+                tehudaSetup.startGame(player);
+
+            // ② 次のラウンドを開始する場合
+            } else if ("nextRound".equals(action)) {
+
+                // セッションから既存Playerを取得
+                player = (Player)
+                        session.getAttribute("player");
+
+                // Playerが存在しない場合
+                if (player == null) {
+                    response.sendRedirect(
+                        request.getContextPath()
+                        + "/start.jsp"
+                    );
+                    return;
+                }
+
+                // 第3ラウンド終了後は開始しない
+                if (player.getRoundNo() >= 3) {
+                    response.sendRedirect(
+                        request.getContextPath()
+                        + "/result.jsp"
+                    );
+                    return;
+                }
+
+            } else {
+                // 不正なリクエスト
+                response.sendError(
+                    HttpServletResponse.SC_BAD_REQUEST,
+                    "不正なゲーム開始リクエストです"
+                );
+                return;
+            }
+
+            // ③ 食材フィールドを作成し直す
             makeFoodField.execute(player);
 
-            // ③ ゲーム開始時の手札を初期化
-            TehudaSetup tehudaSetup =
-                    new TehudaSetup();
-            
-
-            tehudaSetup.startGame(player);
-
-            // ④ 1ラウンド目の開始処理
+            // ④ ラウンド開始処理
             tehudaSetup.startRound(player, null);
 
             // ⑤ Player情報をセッションに保存
-            HttpSession session = request.getSession();
-
             session.setAttribute("player", player);
 
-            // ⑥ ゲーム開始画面へ遷移
+            // ⑥ GameStart.jspへ遷移
             request.getRequestDispatcher("/GameStart.jsp")
                    .forward(request, response);
 
@@ -69,7 +111,9 @@ public class GameStartServlet extends HttpServlet {
             HttpServletResponse response)
             throws ServletException, IOException {
 
-        doPost(request, response);
+        // GETでゲーム状態が変更されることを防ぐ
+        response.sendError(
+            HttpServletResponse.SC_METHOD_NOT_ALLOWED
+        );
     }
 }
-
