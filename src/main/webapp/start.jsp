@@ -38,8 +38,26 @@
 
             <!-- ボタンエリア -->
             <div class="button-area">
-                <button type="button" class="btn primary-btn" onclick="location.href='game_main.jsp'">はじめる</button>
-                <button type="button" class="btn secondary-btn" onclick="location.href='howto.jsp'">あそびかた</button>
+   <!-- ゲーム開始 -->
+    <form action="<%= request.getContextPath() %>/GameStartServlet"
+          method="post">
+
+        <input type="hidden"
+               name="action"
+               value="newGame">
+
+        <button type="submit" class="btn primary-btn">
+            はじめる
+        </button>
+
+    </form>
+
+    <!-- あそびかた -->
+    <button type="button"
+            class="btn secondary-btn"
+            onclick="location.href='howto.jsp'">
+        あそびかた
+    </button>
             </div>
         </main>
 
