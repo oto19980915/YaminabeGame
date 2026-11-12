@@ -37,6 +37,7 @@ public class SelectActionServlet extends HttpServlet {
             return;
         }
 
+        
         // スペルカードを使う場合
         if ("spell".equals(action)) {
 
