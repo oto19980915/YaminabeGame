@@ -25,7 +25,7 @@ public class SelectActionServlet extends HttpServlet {
         HttpSession session = request.getSession();
         Player p = (Player) session.getAttribute("player");
 
-        // Gamestart.jspから送られた操作を取得
+        // gamestart.jspから送られた操作を取得
         String action = request.getParameter("action");
 
         // 食材を取る場合
