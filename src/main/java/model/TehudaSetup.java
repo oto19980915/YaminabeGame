@@ -3,7 +3,7 @@
 package model;
 
 import java.util.ArrayList;
-import java.util.Comparator;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
@@ -51,28 +51,47 @@ public class TehudaSetup {
 
         p.getRoundResults().add(round);
 
-        // ⑤ DBからスペルカード情報を取得
-        SpellCardDao spellCardDao = new SpellCardDao();
+
+     // ⑤ DBからスペルカード情報を取得
+        
+        SpellCardDao SpellCardDao=new SpellCardDao();
+        SpellCard[] spellCardArray = SpellCardDao.findAll();
 
         List<SpellCard> spellCards =
-                spellCardDao.findAll();
+                new ArrayList<>(Arrays.asList(spellCardArray));
 
-        // スペルカードをIDの昇順に並べる
-        spellCards.sort(
-                Comparator.comparingInt(SpellCard::getId)
-        );
 
-        // ⑥ 毎ラウンド手札を初期化
-        startGame(p);
+     // ⑥ 毎ラウンド手札を初期化
+     startGame(p);
 
-        // 新しいスペル手札を作成
-        ArrayList<SpellCard> spellHand =
-                new ArrayList<>();
+     // 新しいスペル手札を作成
+     ArrayList<SpellCard> spellHand =
+             new ArrayList<>();
 
-        // スペルカード2種類を1枚ずつ格納
-        for (SpellCard card : spellCards) {
-            spellHand.add(card);
-        }
+     // スペルカード2種類を1枚ずつ格納
+     for (SpellCard card : spellCards) {
+         spellHand.add(card);
+     }
+
+     // ⑦ 要素番号1のスペルカードにランダムなfoodIdを設定
+     if (spellHand.size() > 1) {
+
+         Random random = new Random();
+
+         // 1～20のランダムな整数を生成
+         int randomFoodId = random.nextInt(20) + 1;
+
+         // 要素番号1のスペルカードを取得
+         SpellCard selectedSpell = spellHand.get(1);
+
+         // foodIdにランダムな整数を設定
+         selectedSpell.setFoodId(randomFoodId);
+     }
+
+     // ⑧ Playerにスペル手札を設定
+     p.setSpellHand(spellHand);
+  
+        
 
         // ⑦ 食材カードをランダムに1枚取得
 
@@ -101,6 +120,8 @@ public class TehudaSetup {
                 "取得可能な食材カードがありません"
             );
         }
+        
+        
 
         Random random = new Random();
 

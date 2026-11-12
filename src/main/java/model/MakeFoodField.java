@@ -2,7 +2,7 @@
 package model;
 
 import java.util.ArrayList;
-import java.util.Comparator;
+import java.util.Arrays;
 
 import beans.FoodCard;
 import beans.FoodField;
@@ -13,22 +13,29 @@ public class MakeFoodField {
 
     public void execute(Player player) throws Exception {
 
-        // ① 食材フィールド情報を取得
-        FoodFieldDao foodFieldDao = new FoodFieldDao();
 
-        ArrayList<FoodField> foodFields =
-                foodFieldDao.findAll();
+    	// ① 食材フィールド情報を取得
+    	FoodFieldDao foodFieldDao = new FoodFieldDao();
 
-        // ID順に並べる
-        foodFields.sort(
-                Comparator.comparingInt(FoodField::getID)
-        );
+    	// 配列で取得
+    	FoodField[] foodFieldArray = foodFieldDao.findAll();
 
-        // ② 食材カード情報を取得
-        FoodCardDao foodCardDao = new FoodCardDao();
+    	// 配列をArrayListに変換
+    	ArrayList<FoodField> foodFields =
+    	        new ArrayList<>(Arrays.asList(foodFieldArray));
 
-        ArrayList<FoodCard> foodCards =
-                foodCardDao.findAll();
+
+
+    	// ② 食材カード情報を取得
+    	FoodCardDao foodCardDao = new FoodCardDao();
+
+    	// 配列で取得
+    	FoodCard[] foodCardArray = foodCardDao.findAll();
+
+    	// 配列をArrayListに変換
+    	ArrayList<FoodCard> foodCards =
+    	        new ArrayList<>(Arrays.asList(foodCardArray));
+
 
         // ③ ラウンド用の新しいリストを作成
         ArrayList<FoodCard> Umi = new ArrayList<>();
@@ -42,7 +49,7 @@ public class MakeFoodField {
             for (int i = 0; i < 3; i++) {
 
                 FoodCard newCard = new FoodCard(
-                        card.getID(),
+                        card.getFoodId(),
                         card.getName(),
                         card.getFieldId(),
                         false
