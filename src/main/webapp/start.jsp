@@ -6,7 +6,7 @@
         <meta charset="UTF-8">
         <title>闇鍋～YAMINABE～ゲーム</title>
         <!-- CSSファイルの読み込み -->
-        <link rel="stylesheet" href="style.css">
+　　<link rel="stylesheet" href="CSS/style01.css">
     </head>
 
     <body>
@@ -27,7 +27,7 @@
 
             <!-- 鍋のイラスト -->
             <div class="nabe-image-wrap">
-                <img src="img/nabe.png" alt="闇鍋のイラスト" class="nabe-img">
+                <img src="img/back.jpg" alt="闇鍋のイラスト" class="nabe-img">
             </div>
 
             <!-- スコア・称号エリア -->
