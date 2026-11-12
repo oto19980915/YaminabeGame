@@ -6,7 +6,7 @@
         <meta charset="UTF-8">
         <title>闇鍋～YAMINABE～ゲーム</title>
         <!-- CSSファイルの読み込み -->
-　　<link rel="stylesheet" href="CSS/style01.css">
+　　<link rel="stylesheet" href="css/style01.css">
     </head>
 
     <body>
