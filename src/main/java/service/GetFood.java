@@ -101,6 +101,7 @@ public class GetFood {
                 return;
             }
         }
+        
 
         // 店フィールドを検索
         Iterator<FoodCard> miseIterator =

@@ -7,6 +7,7 @@ import beans.FoodCard;
 import beans.SpellCard;
 import model.Player;
 
+
 public class EraseSpellcard {
 
     public void execute(Player p, int spellCardId) {
