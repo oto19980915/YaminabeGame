@@ -7,7 +7,6 @@ import java.util.Random;
 import beans.FoodCard;
 import model.Player;
 
-
 public class GetFood {
 
     // 通常の食材取得
