@@ -39,7 +39,7 @@
             <p class="field-title">食材フィールド</p>
             
             <!-- フォームによるフィールド選択：選択後にSelectFoodField.jspへ遷移させるサーブレットへ送信 -->
-            <form action="${pageContext.request.contextPath}/GoSelectActionServlet" method="get" class="field-form">
+            <form action="${pageContext.request.contextPath}/SelectActionServlet" method="get" class="field-form">
                 <input type="hidden" name="action" value="food">
 
                 <div class="field-cards-container">
@@ -55,10 +55,10 @@
 
                     <!-- 山フィールド -->
                     <label class="field-card-label">
-                        <input type="radio" name="fieldType" value="yama">
+                        <input type="radio" name="fieldType" value="tahata">
                         <div class="field-card">
-                            <span class="field-name">山</span>
-                            <img src="${pageContext.request.contextPath}${yamaFieldCards[0].emoji}" alt="山">
+                            <span class="field-name">田畑</span>
+                            <img src="${pageContext.request.contextPath}${yamaFieldCards[0].emoji}" alt="田畑">
                             <span class="card-count">残: ${yamaFieldCards.size()}枚</span>
                         </div>
                     </label>
@@ -77,8 +77,8 @@
                     <label class="field-card-label">
                         <input type="radio" name="fieldType" value="market" required>
                         <div class="field-card">
-                            <span class="field-name">市場</span>
-                            <img src="${pageContext.request.contextPath}${marketFieldCards[0].emoji}" alt="市場">
+                            <span class="field-name">店</span>
+                            <img src="${pageContext.request.contextPath}${marketFieldCards[0].emoji}" alt="店">
                             <span class="card-count">残: ${marketFieldCards.size()}枚</span>
                         </div>
                     </label>
