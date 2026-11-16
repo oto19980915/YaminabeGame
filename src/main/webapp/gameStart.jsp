@@ -95,7 +95,7 @@
             <p class="action-message">
                 <c:choose>
                     <c:when test="${not empty message}">${message}</c:when>
-                    <c:otherwise>アクションを選択してください。</c:otherwise>
+                    <c:otherwise>どちらかを選択してください。</c:otherwise>
                 </c:choose>
             </p>
         </section>

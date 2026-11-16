@@ -247,6 +247,12 @@ body {
     justify-content: center;
 }
 
+/* フォーム自体をflexコンテナにしてボタンを横並びに追従させる */
+.action-buttons-row form {
+    flex: 1;
+    display: flex;
+}
+
 /* 共通のアクションボタンデザイン */
 .action-btn {
     width: 100%;
