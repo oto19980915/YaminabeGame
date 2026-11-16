@@ -7,8 +7,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>闇鍋～YAMINABE～ゲーム</title>
-    <!-- CSSファイルの読み込み -->
-    <link rel="stylesheet" href="css/style02.css">
+    <!-- CSSファイルの読み込み（コンテキストパスを追加して確実に読み込ませる） -->
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style02.css">
 </head>
 <body>
 
@@ -28,7 +28,7 @@
 
     <!-- 背景のイラスト -->
     <div class="nabe-image-wrap">
-        <img src="img/room.jpg" alt="部屋の背景画像" class="nabe-img">
+        <img src="/img/room.jpg" alt="部屋の背景画像" class="nabe-img">
     </div>
 
     <main class="game-container">
@@ -80,13 +80,13 @@
             <!-- 「食材カードを取る」＆「スペルカードを使う」の2つのボタンエリア -->
             <div class="action-buttons-row">
                 <!-- 食材カードを取るボタン (SelectActionServletへ action=food を送信) -->
-                <form action="${pageContext.request.contextPath}/SelectActionServlet" method="get" style="flex: 1;">
+                <form action="${pageContext.request.contextPath}/SelectActionServlet" method="get" class="action-form-item">
                     <input type="hidden" name="action" value="food">
                     <button type="submit" class="btn action-btn">食材カードを取る</button>
                 </form>
 
                 <!-- スペルカードを使うボタン (SelectActionServletへ action=spell を送信) -->
-                <form action="${pageContext.request.contextPath}/SelectActionServlet" method="get" style="flex: 1;">
+                <form action="${pageContext.request.contextPath}/SelectActionServlet" method="get" class="action-form-item">
                     <input type="hidden" name="action" value="spell">
                     <button type="submit" class="btn action-btn">スペルカードを使う</button>
                 </form>
@@ -136,7 +136,7 @@
     </main>
 
     <!-- JavaScriptファイルの読み込み -->
-    <script src="js/script.js"></script>
+    <script src="/js/script.js"></script>
 
     <!-- ▼ 設定ポップアップ（モーダル） ▼ -->
     <div id="settings-modal" class="modal" style="display: none;">
