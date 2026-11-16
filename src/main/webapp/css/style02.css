@@ -13,7 +13,6 @@ body {
     box-sizing: border-box;
 }
 
-
 /* 画面上部の共通レイアウトエリア */
 .game-header {
     width: 100%;
@@ -21,7 +20,6 @@ body {
     box-sizing: border-box;
     display: flex;
     justify-content: flex-end;
-    /* 右寄せ */
 }
 
 .common-nav {
@@ -45,17 +43,17 @@ body {
     color: #555555;
 }
 
-/* メインコンテンツ全体のレイアウト */
+/* --- メインコンテンツ全体（黒いエリア）の幅とゆとりを調整 --- */
 .game-container {
     flex: 1;
-    max-width: 900px;
-    width: 95%;
+    max-width: 800px; /* 少し広めに調整して横並びのスペースを確保 */
+    width: 92%;
     margin: 20px auto;
-    padding: 20px 30px;
+    padding: 30px 25px; /* 上下にゆとりを持たせる */
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 25px; /* 各セクション間の隙間を広げる */
     background: radial-gradient(circle, rgba(50, 45, 55, 0.85) 0%, rgba(15, 12, 18, 0.95) 70%, #050505 100%);
     box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.9);
     border: 1px solid #332233;
@@ -72,7 +70,6 @@ body {
     max-width: 100%;
     margin-bottom: 0;
     z-index: -1;
-    /* コンテンツの背面に配置 */
     overflow: hidden;
 }
 
@@ -80,16 +77,11 @@ body {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    /* 縦横比を維持しながら画面いっぱいに広げる場合 */
     display: block;
     border-radius: 0;
     filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6));
     opacity: 1;
-    /* ズーム・フェードインなしで即時表示 */
 }
-
-
-
 
 /* --- 食材フィールドエリア --- */
 .foodfield-section {
@@ -104,25 +96,10 @@ body {
     margin: 0;
 }
 
-.field-form {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
 .field-cards-container {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 15px;
-}
-
-.field-card-label {
-    cursor: pointer;
-}
-
-.field-card-label input[type="radio"] {
-    display: none;
-    /* ラジオボタン本体は隠し、カード全体を選択可能にする */
 }
 
 .field-card {
@@ -134,7 +111,6 @@ body {
     flex-direction: column;
     align-items: center;
     gap: 6px;
-    transition: all 0.2s ease;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
 }
 
@@ -154,30 +130,13 @@ body {
     color: #999;
 }
 
-/* ラジオボタン選択時のハイライト演出 */
-.field-card-label input[type="radio"]:checked+.field-card {
-    border-color: #ffaa33;
-    background-color: #2e241c;
-    box-shadow: 0 0 12px rgba(255, 170, 51, 0.4);
-    transform: translateY(-3px);
-}
-
-.field-card:hover {
-    border-color: #7d6b91;
-}
-
-.submit-area {
-    display: flex;
-    justify-content: center;
-}
-
-/* --- なべセンターエリア --- */
+/* --- なべセンターエリア（鍋とボタンの間にゆとりを追加） --- */
 .nabe-center-section {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 10px 0;
+    padding: 15px 0;
     position: relative;
 }
 
@@ -185,7 +144,7 @@ body {
     font-size: 1rem;
     font-weight: bold;
     color: #ffcc66;
-    margin-bottom: 8px;
+    margin-bottom: 12px; /* 下方向の余白を少し広げる */
 }
 
 .nabe-pot-container {
@@ -199,6 +158,7 @@ body {
     justify-content: center;
     box-shadow: inset 0 10px 20px rgba(0, 0, 0, 0.8), 0 5px 15px rgba(0, 0, 0, 0.6);
     position: relative;
+    margin-bottom: 20px; /* ★ 鍋とボタンの間に十分なパディング（ゆとり）を確保 */
 }
 
 .pot-label {
@@ -209,19 +169,57 @@ body {
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
 }
 
+/* --- ボタン横並びエリアの修正 --- */
+.action-buttons-row {
+    display: flex;
+    flex-direction: row; /* 確実に横並びにする */
+    gap: 15px;
+    width: 100%;
+    max-width: 520px; /* ボタン全体の最大幅を確保 */
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.action-buttons-row form {
+    flex: 1; /* 2つのボタンが均等にスペースを分け合う */
+    display: flex;
+}
+
+/* アクションボタンのデザイン */
+.action-btn {
+    width: 100%;
+    padding: 14px 10px;
+    font-size: 1rem;
+    font-weight: bold;
+    background-color: #3a3240;
+    border: 1px solid #6b557d;
+    color: #ffffff;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
+    white-space: nowrap; /* テキストが勝手に改行されないようにする */
+}
+
+.action-btn:hover {
+    background-color: #4f425c;
+    border-color: #9376ab;
+    transform: translateY(-1px);
+}
+
 .action-message {
     margin-top: 10px;
     font-size: 0.95rem;
     color: #e0d0e0;
 }
 
-/* --- 手札エリア ＆ スペルカードボタン --- */
+/* --- 手札エリア --- */
 .hand-section {
     display: flex;
     flex-direction: column;
     gap: 8px;
     border-top: 1px dashed #443344;
-    padding-top: 12px;
+    padding-top: 15px;
 }
 
 .hand-title {
@@ -234,42 +232,4 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-}		
-	
-
-/* アクションボタン横並びエリアのスタイル */
-.action-buttons-row {
-    display: flex;
-    gap: 15px;
-    margin-top: 15px;
-    width: 100%;
-    max-width: 480px;
-    justify-content: center;
-}
-
-/* フォーム自体をflexコンテナにしてボタンを横並びに追従させる */
-.action-buttons-row form {
-    flex: 1;
-    display: flex;
-}
-
-/* 共通のアクションボタンデザイン */
-.action-btn {
-    width: 100%;
-    padding: 12px 10px;
-    font-size: 1rem;
-    font-weight: bold;
-    background-color: #3a3240;
-    border: 1px solid #6b557d;
-    color: #ffffff;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
-}
-
-.action-btn:hover {
-    background-color: #4f425c;
-    border-color: #9376ab;
-    transform: translateY(-1px);
 }
