@@ -12,8 +12,12 @@
 </head>
 <body>
 
-    <!-- 画面上部の共通レイアウト（あそびかた・設定） -->
+    <!-- 画面上部の共通レイアウト（ラウンド数、目標スコア、あそびかた・設定） -->
     <header class="game-header">
+        <div class="header-left" style="position: absolute; left: 30px; top: 15px;">
+            <span class="round-display">ラウンド数 ${not empty roundCount ? roundCount : '1/3'}</span>
+            <span class="target-score" style="margin-left: 20px;">目標スコア ${not empty targetScore ? targetScore : 'OO'}点</span>
+        </div>
         <nav class="common-nav">
             <a href="howto.html" class="nav-link" target="_blank" rel="noopener noreferrer">あそびかた</a>
             <span class="nav-separator">|</span>
@@ -29,22 +33,40 @@
 
     <main class="game-container">
         
-        <!-- 上段：行動の選択（食材を取る画面へ遷移） -->
+        <!-- 上段：食材フィールドの4分類表示（この時点では選択しない） -->
         <section class="foodfield-section">
-            <p class="field-title">行動の選択</p>
-            
-            <!-- SelectActionServletへ action=food を送信し、selectFoodField.jspへ遷移 -->
-            <form action="${pageContext.request.contextPath}/SelectActionServlet" method="get" class="field-form">
-                <input type="hidden" name="action" value="food">
-                <div class="submit-area">
-                    <button type="submit" class="btn primary-btn take-btn" style="width: 100%; padding: 15px;">食材を取る</button>
+            <p class="field-title">食材フィールド</p>
+            <div class="field-cards-container">
+                <!-- 海 -->
+                <div class="field-card">
+                    <span class="field-name">海</span>
+                    <img src="${pageContext.request.contextPath}${not empty umiFieldCards ? umiFieldCards[0].imageUrl : 'img/default_card.png'}" alt="海">
+                    <span class="card-count">残: ${not empty umiFieldCards ? umiFieldCards.size() : '0'}枚</span>
                 </div>
-            </form>
+                <!-- 田畑 -->
+                <div class="field-card">
+                    <span class="field-name">田畑</span>
+                    <img src="${pageContext.request.contextPath}${not empty yamaFieldCards ? yamaFieldCards[0].imageUrl : 'img/default_card.png'}" alt="田畑">
+                    <span class="card-count">残: ${not empty yamaFieldCards ? yamaFieldCards.size() : '0'}枚</span>
+                </div>
+                <!-- 牧場 -->
+                <div class="field-card">
+                    <span class="field-name">牧場</span>
+                    <img src="${pageContext.request.contextPath}${not empty farmFieldCards ? farmFieldCards[0].imageUrl : 'img/default_card.png'}" alt="牧場">
+                    <span class="card-count">残: ${not empty farmFieldCards ? farmFieldCards.size() : '0'}枚</span>
+                </div>
+                <!-- 店 -->
+                <div class="field-card">
+                    <span class="field-name">店</span>
+                    <img src="${pageContext.request.contextPath}${not empty marketFieldCards ? marketFieldCards[0].imageUrl : 'img/default_card.png'}" alt="店">
+                    <span class="card-count">残: ${not empty marketFieldCards ? marketFieldCards.size() : '0'}枚</span>
+                </div>
+            </div>
         </section>
 
-        <!-- 中段：なべエリア ＆ メッセージ -->
+        <!-- 中段：なべエリア ＆ アクション選択ボタン（参考画像レイアウト準拠） -->
         <section class="nabe-center-section">
-            <div class="nabe-status-text">なべのなかみ ${fn:length(playerHand)}/5</div>
+            <div class="nabe-status-text">なべのなかみ ${fn:length(playerHand)}/5 枚です</div>
             
             <div class="nabe-pot-container">
                 <div class="pot-graphic">
@@ -55,15 +77,30 @@
                 </div>
             </div>
 
+            <!-- 「食材カードを取る」＆「スペルカードを使う」の2つのボタンエリア -->
+            <div class="action-buttons-row">
+                <!-- 食材カードを取るボタン (SelectActionServletへ action=food を送信) -->
+                <form action="${pageContext.request.contextPath}/SelectActionServlet" method="get" style="flex: 1;">
+                    <input type="hidden" name="action" value="food">
+                    <button type="submit" class="btn action-btn">食材カードを取る</button>
+                </form>
+
+                <!-- スペルカードを使うボタン (SelectActionServletへ action=spell を送信) -->
+                <form action="${pageContext.request.contextPath}/SelectActionServlet" method="get" style="flex: 1;">
+                    <input type="hidden" name="action" value="spell">
+                    <button type="submit" class="btn action-btn">スペルカードを使う</button>
+                </form>
+            </div>
+
             <p class="action-message">
                 <c:choose>
                     <c:when test="${not empty message}">${message}</c:when>
-                    <c:otherwise>行動を選択してください。</c:otherwise>
+                    <c:otherwise>アクションを選択してください。</c:otherwise>
                 </c:choose>
             </p>
         </section>
 
-        <!-- 下段：手札エリア ＆ スペルカードを使う -->
+        <!-- 下段：手札エリア -->
         <section class="hand-section">
             <div class="hand-header-row">
                 <p class="hand-title">手札</p>
@@ -81,7 +118,7 @@
                             </c:forEach>
                         </c:when>
                         <c:otherwise>
-                            <!-- 5枚に満たない分のプレースホルダー（空スロット）表示 -->
+                            <!-- 5枚分のプレースホルダー（空スロット） -->
                             <div class="card-slot"></div>
                             <div class="card-slot"></div>
                             <div class="card-slot"></div>
@@ -92,14 +129,6 @@
                     <c:forEach begin="1" end="${5 - fn:length(playerHand)}">
                         <div class="card-slot"></div>
                     </c:forEach>
-                </div>
-
-                <!-- スペルカードを使うボタン（SelectActionServletへ action=spell を送信し、selectSpell.jspへ遷移） -->
-                <div class="spell-btn-area">
-                    <form action="${pageContext.request.contextPath}/SelectActionServlet" method="get">
-                        <input type="hidden" name="action" value="spell">
-                        <button type="submit" class="btn spell-btn" id="use-spell-btn">スペルカード<br>を使う</button>
-                    </form>
                 </div>
             </div>
         </section>
