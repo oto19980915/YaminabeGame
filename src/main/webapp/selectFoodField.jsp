@@ -98,6 +98,7 @@
                 </form>
             </div>
 
+
             <p class="action-message">
                 選択したフィールドから食材を取得します。
             </p>
