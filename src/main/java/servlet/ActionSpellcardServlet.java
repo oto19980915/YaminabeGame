@@ -15,7 +15,6 @@ import model.Player;
 import service.EraseSpellcard;
 import service.GetFood;
 
-
 @WebServlet("/ActionSpellcardServlet")
 public class ActionSpellcardServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
