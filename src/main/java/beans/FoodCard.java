@@ -39,7 +39,6 @@ public class FoodCard implements Serializable {
 		return visible;
 	}
 	
-	
 	public void setFoodId(int foodId) {
 		this.foodId = foodId;
 	}

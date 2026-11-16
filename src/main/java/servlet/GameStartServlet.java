@@ -100,7 +100,7 @@ public class GameStartServlet extends HttpServlet {
             request.setAttribute("yamaFieldCards", player.getTahata());
             request.setAttribute("farmFieldCards", player.getBokuzyou());
             request.setAttribute("marketFieldCards", player.getMise());
-
+            request.setAttribute("foodFields", player.getFoodFields());
             // ⑦ JSP表示用の手札を設定
             request.setAttribute("playerHand", player.getFoodHand());
             request.setAttribute("spellHand", player.getSpellHand());
