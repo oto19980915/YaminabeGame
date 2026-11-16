@@ -29,50 +29,89 @@
         
         <!-- 上段：食材フィールド一覧 -->
         <section class="foodfield-section">
-<input type="hidden" name="action" value="food">
+        
+			<p class="field-title">食材フィールド</p>
 
-                <div class="field-cards-container">
-                    <!-- 海フィールド -->
-                    <label class="field-card-label">
-                        <input type="radio" name="foodFieldId" value="1">
-                        <div class="field-card">
-                            <span class="field-name">海</span>
-                            <img src="${pageContext.request.contextPath}${umiFieldCards[0].imageUrl}" alt="海">
-                            <span class="card-count">残: ${umiFieldCards.size()}枚</span>
-                        </div>
-                    </label>
-
-                    <!-- 山フィールド -->
-                    <label class="field-card-label">
-                        <input type="radio" name="foodFieldId" value="2">
-                        <div class="field-card">
-                            <span class="field-name">田畑</span>
-                            <img src="${pageContext.request.contextPath}${yamaFieldCards[0].imageUrl}" alt="田畑">
-                            <span class="card-count">残: ${yamaFieldCards.size()}枚</span>
-                        </div>
-                    </label>
-
-                    <!-- 牧場フィールド -->
-                    <label class="field-card-label">
-                        <input type="radio" name="foodFieldId" value="3">
-                        <div class="field-card">
-                            <span class="field-name">牧場</span>
-                            <img src="${pageContext.request.contextPath}${farmFieldCards[0].imageUrl}" alt="牧場">
-                            <span class="card-count">残: ${farmFieldCards.size()}枚</span>
-                        </div>
-                    </label>
-
-                    <!-- 市場フィールド -->
-                    <label class="field-card-label">
-                        <input type="radio" name="foodFieldId" value="4" required>
-                        <div class="field-card">
-                            <span class="field-name">店</span>
-                            <img src="${pageContext.request.contextPath}${marketFieldCards[0].imageUrl}" alt="店">
-                            <span class="card-count">残: ${marketFieldCards.size()}枚</span>
-                        </div>
-                    </label>
-                </div>
-        </section>
+		    <!-- ラジオボタンと「はい」を同じフォームにする -->
+		    <form id="food-select-form"
+		          action="${pageContext.request.contextPath}/SelectFoodFieldServlet"
+		          method="post">
+		
+		        <div class="field-cards-container">
+			
+			            <!-- 海 -->
+			            <label class="field-card-label">
+			                <input type="radio" name="foodFieldId" value="1" required>
+			
+			                <div class="field-card">
+			                    <span class="field-name">海</span>
+			
+			                    <img src="${pageContext.request.contextPath}${sessionScope.player.foodFields[0].backImageUrl}"
+			                         alt="海">
+			
+			                    <span class="card-count">
+			                        残: ${fn:length(sessionScope.player.umi)}枚
+			                    </span>
+			                </div>
+			            </label>
+			
+			            <!-- 田畑 -->
+			            <label class="field-card-label">
+			                <input type="radio"
+			                       name="foodFieldId"
+			                       value="2">
+			
+			                <div class="field-card">
+			                    <span class="field-name">田畑</span>
+			
+			                    <img src="${pageContext.request.contextPath}${sessionScope.player.foodFields[1].backImageUrl}"
+			                         alt="田畑">
+			
+			                    <span class="card-count">
+			                        残: ${fn:length(sessionScope.player.tahata)}枚
+			                    </span>
+			                </div>
+			            </label>
+			
+			            <!-- 牧場 -->
+			            <label class="field-card-label">
+			                <input type="radio"
+			                       name="foodFieldId"
+			                       value="3">
+			
+			                <div class="field-card">
+			                    <span class="field-name">牧場</span>
+			
+			                    <img src="${pageContext.request.contextPath}${sessionScope.player.foodFields[2].backImageUrl}"
+			                         alt="牧場">
+			
+			                    <span class="card-count">
+			                        残: ${fn:length(sessionScope.player.bokuzyou)}枚
+			                    </span>
+			                </div>
+			            </label>
+			
+			            <!-- 店 -->
+			            <label class="field-card-label">
+			                <input type="radio"
+			                       name="foodFieldId"
+			                       value="4">
+			
+			                <div class="field-card">
+			                    <span class="field-name">店</span>
+			
+			                    <img src="${pageContext.request.contextPath}${sessionScope.player.foodFields[3].backImageUrl}"
+			                         alt="店">
+			
+			                    <span class="card-count">
+			                        残: ${fn:length(sessionScope.player.mise)}枚
+			                    </span>
+			                </div>
+		            	</label>
+		
+		        	</div>
+		    	</form>
+		</section>
 
         <!-- 中段：なべエリア ＆ メッセージ -->
         <section class="nabe-center-section">
@@ -92,10 +131,7 @@
                 <span class="popup-label-take">食材</span>
                 <span class="popup-text">をとりますか？</span>
                 <!-- 「はい」をクリックすると、カードを手札に加えるサーブレットへ送信 -->
-                <form action="${pageContext.request.contextPath}/SelectFoodFieldServlet" method="post" style="display: inline;">
-                    
-                    <button type="submit" class="btn popup-yes-btn">はい</button>
-                </form>
+                <button type="submit" form="food-select-form" class="btn popup-yes-btn">はい</button>
             </div>
 
 

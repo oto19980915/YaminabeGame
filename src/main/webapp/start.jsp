@@ -25,6 +25,10 @@
 
         <!-- メインコンテンツ -->
         <main class="game-container">
+        
+        
+        
+        
             <h1 class="game-title">闇鍋ゲーム</h1>
 
             <!-- 鍋のイラスト -->
