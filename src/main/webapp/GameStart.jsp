@@ -13,6 +13,7 @@
 <body>
 
 
+
 <!-- 画面上部の共通レイアウト（あそびかた・設定） -->
     <header class="game-header">
         <nav class="common-nav">
