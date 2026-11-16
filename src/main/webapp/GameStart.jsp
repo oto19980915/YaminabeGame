@@ -39,7 +39,7 @@
             <p class="field-title">食材フィールド</p>
             
             <!-- フォームによるフィールド選択：選択後にSelectFoodField.jspへ遷移させるサーブレットへ送信 -->
-            <form action="${pageContext.request.contextPath}/GoSelectActionServlet" method="get" class="field-form">
+            <form action="${pageContext.request.contextPath}/SelectActionServlet" method="get" class="field-form">
                 <input type="hidden" name="action" value="food">
 
                 <div class="field-cards-container">
