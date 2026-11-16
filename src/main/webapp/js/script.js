@@ -1,4 +1,5 @@
-document.addEventListener('DOMContentLoaded', () => {
+d
+ocument.addEventListener('DOMContentLoaded', () => {
     // 1. 襖（ふすま）を開くアニメーション処理
     const fusuma = document.getElementById('fusumaContainer');
     if (fusuma) {
