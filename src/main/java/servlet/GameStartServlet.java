@@ -110,9 +110,6 @@ public class GameStartServlet extends HttpServlet {
                    .forward(request, response);
 
 
-            // ⑨ GameStart.jspへ遷移
-            request.getRequestDispatcher("/gameStart.jsp")
-                   .forward(request, response);
 
         } catch (Exception e) {
 
