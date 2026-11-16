@@ -54,7 +54,4 @@ public class FoodCard implements Serializable {
 	public void setVisible(boolean visible) {
 		this.visible = visible;
 	}
-
 }
-
-

@@ -1,4 +1,3 @@
-
 package beans;
 
 import java.io.Serializable;
@@ -16,7 +15,6 @@ public class FoodField implements Serializable {
     }
     
 
-    
     public String getName() {
         return name;
     }
