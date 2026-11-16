@@ -236,3 +236,40 @@ body {
     align-items: center;
 }		
 	
+
+/* アクションボタン横並びエリアのスタイル */
+.action-buttons-row {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+    width: 100%;
+    max-width: 480px;
+    justify-content: center;
+}
+
+/* フォーム自体をflexコンテナにしてボタンを横並びに追従させる */
+.action-buttons-row form {
+    flex: 1;
+    display: flex;
+}
+
+/* 共通のアクションボタンデザイン */
+.action-btn {
+    width: 100%;
+    padding: 12px 10px;
+    font-size: 1rem;
+    font-weight: bold;
+    background-color: #3a3240;
+    border: 1px solid #6b557d;
+    color: #ffffff;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
+}
+
+.action-btn:hover {
+    background-color: #4f425c;
+    border-color: #9376ab;
+    transform: translateY(-1px);
+}
