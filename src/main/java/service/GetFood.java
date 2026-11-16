@@ -17,19 +17,19 @@ public class GetFood {
 
         // 選択されたフィールドを判定
         switch (foodFieldId) {
-            case 0:
+            case 1:
                 targetField = p.getUmi();
                 break;
 
-            case 1:
+            case 2:
                 targetField = p.getTahata();
                 break;
 
-            case 2:
+            case 3:
                 targetField = p.getBokuzyou();
                 break;
 
-            case 3:
+            case 4:
                 targetField = p.getMise();
                 break;
 
