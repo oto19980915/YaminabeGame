@@ -31,10 +31,10 @@
         <section class="foodfield-section">
             <p class="field-title">食材フィールド</p>
             <div class="field-cards-container">
-                <div class="field-card"><span class="field-name">海</span></div>
-                <div class="field-card"><span class="field-name">山</span></div>
-                <div class="field-card"><span class="field-name">牧場</span></div>
-                <div class="field-card"><span class="field-name">市場</span></div>
+                <div class="field-card"><span class="field-name">1</span></div>
+                <div class="field-card"><span class="field-name">2</span></div>
+                <div class="field-card"><span class="field-name">3</span></div>
+                <div class="field-card"><span class="field-name">4</span></div>
             </div>
         </section>
 
@@ -56,8 +56,8 @@
                 <span class="popup-label-take">食材を取る</span>
                 <span class="popup-text">をとりますか？</span>
                 <!-- 「はい」をクリックすると、カードを手札に加えるサーブレットへ送信 -->
-                <form action="${pageContext.request.contextPath}/TakeCardServlet" method="post" style="display: inline;">
-                    <input type="hidden" name="fieldType" value="${selectedField}">
+                <form action="${pageContext.request.contextPath}/SelectFoodFieldServlet" method="post" style="display: inline;">
+                    <input type="hidden" name="foodFieldId" value="${selectedField}">
                     <button type="submit" class="btn popup-yes-btn">はい</button>
                 </form>
             </div>
