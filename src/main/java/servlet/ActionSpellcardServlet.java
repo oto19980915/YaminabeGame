@@ -15,9 +15,6 @@ import model.Player;
 import service.EraseSpellcard;
 import service.GetFood;
 
-/**
- * Servlet implementation class ActionSpellcardServlet
- */
 @WebServlet("/ActionSpellcardServlet")
 public class ActionSpellcardServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
@@ -104,7 +101,7 @@ public class ActionSpellcardServlet extends HttpServlet {
 
         // ゲーム画面へ戻る
         response.sendRedirect(
-                request.getContextPath() + "/Gamestart.jsp");
+                request.getContextPath() + "/gamestart.jsp");
     	
 	}
 
