@@ -93,6 +93,7 @@ public class GameStartServlet extends HttpServlet {
 
             // ⑤ Player情報をセッションに保存
             session.setAttribute("player", player);
+            
 
             // ⑥ JSP表示用の食材フィールドを設定
             request.setAttribute("umiFieldCards", player.getUmi());
