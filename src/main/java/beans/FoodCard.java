@@ -12,6 +12,7 @@ public class FoodCard implements Serializable {
 	private String imageUrl;
 	private int fieldId;
 	private boolean visible;
+	private String backImageUrl;
 	
 	public FoodCard() {}
 	
@@ -38,6 +39,9 @@ public class FoodCard implements Serializable {
 	public boolean isVisible() {
 		return visible;
 	}
+	public String getBackImageUrl() {
+		return backImageUrl;
+	}
 	
 	
 	public void setFoodId(int foodId) {
@@ -54,6 +58,9 @@ public class FoodCard implements Serializable {
 	}
 	public void setVisible(boolean visible) {
 		this.visible = visible;
+	}
+	public void setBackImageUrl(String backImageUrl) {
+		this.backImageUrl = backImageUrl;
 	}
 
 }

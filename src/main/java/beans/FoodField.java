@@ -9,6 +9,7 @@ public class FoodField implements Serializable {
 
 	private int fieldId;
 	private String name;
+	private String backImageUrl;
 	
 	
 	public int getFieldId() {
@@ -16,6 +17,9 @@ public class FoodField implements Serializable {
 	}
 	public String getName() {
 		return name;
+	}
+	public String getBackImageUrl() {
+		return backImageUrl;
 	}
 	
 	
@@ -25,7 +29,9 @@ public class FoodField implements Serializable {
 	public void setName(String name) {
 		this.name = name;
 	}
-	
+	public void setBackImageUrl(String backImageUrl) {
+		this.backImageUrl = backImageUrl;
+	}
 	
 
 }
