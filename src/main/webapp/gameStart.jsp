@@ -28,7 +28,7 @@
 
     <!-- 背景のイラスト -->
     <div class="nabe-image-wrap">
-        <img src="/img/room.jpg" alt="部屋の背景画像" class="nabe-img">
+        <img src="${pageContext.request.contextPath}/img/room.jpg" alt="部屋の背景画像" class="nabe-img">
     </div>
 
     <main class="game-container">
@@ -136,7 +136,7 @@
     </main>
 
     <!-- JavaScriptファイルの読み込み -->
-    <script src="/js/script.js"></script>
+    <script src="${pageContext.request.contextPath}/js/script.js"></script>
 
     <!-- ▼ 設定ポップアップ（モーダル） ▼ -->
     <div id="settings-modal" class="modal" style="display: none;">
