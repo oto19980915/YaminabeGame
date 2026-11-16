@@ -53,7 +53,7 @@ public class SelectFoodFieldServlet extends HttpServlet {
 
         // ゲーム画面へ戻る
         response.sendRedirect(
-                request.getContextPath() + "/gamestart.jsp");
+                request.getContextPath() + "/gameStart.jsp");
 	}
 
 }
