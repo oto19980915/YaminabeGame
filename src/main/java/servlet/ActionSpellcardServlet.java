@@ -34,7 +34,7 @@ public class ActionSpellcardServlet extends HttpServlet {
         request.setAttribute("spellHand", spellHand);
 
         // スペルカード選択画面へ遷移
-        request.getRequestDispatcher("/selectspell.jsp")
+        request.getRequestDispatcher("/selectSpell.jsp")
                .forward(request, response);
 	}
 
