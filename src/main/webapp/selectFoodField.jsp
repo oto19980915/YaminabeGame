@@ -41,10 +41,7 @@
 			
 			            <!-- 海 -->
 			            <label class="field-card-label">
-			                <input type="radio"
-			                       name="foodFieldId"
-			                       value="1"
-			                       required>
+			                <input type="radio" name="foodFieldId" value="1" required>
 			
 			                <div class="field-card">
 			                    <span class="field-name">海</span>
