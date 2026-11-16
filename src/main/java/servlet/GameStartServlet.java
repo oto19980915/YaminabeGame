@@ -90,10 +90,26 @@ public class GameStartServlet extends HttpServlet {
             // ④ ラウンド開始処理
             tehudaSetup.startRound(player, null);
 
+
             // ⑤ Player情報をセッションに保存
             session.setAttribute("player", player);
 
-            // ⑥ GameStart.jspへ遷移
+            // ⑥ JSP表示用の食材フィールドを設定
+            request.setAttribute("umiFieldCards", player.getUmi());
+            request.setAttribute("yamaFieldCards", player.getTahata());
+            request.setAttribute("farmFieldCards", player.getBokuzyou());
+            request.setAttribute("marketFieldCards", player.getMise());
+
+            // ⑦ JSP表示用の手札を設定
+            request.setAttribute("playerHand", player.getFoodHand());
+            request.setAttribute("spellHand", player.getSpellHand());
+
+            // ⑧ GameStart.jspへ遷移
+            request.getRequestDispatcher("/GameStart.jsp")
+                   .forward(request, response);
+
+
+            // ⑨ GameStart.jspへ遷移
             request.getRequestDispatcher("/GameStart.jsp")
                    .forward(request, response);
 
