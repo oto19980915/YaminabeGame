@@ -99,9 +99,9 @@ public class ActionSpellcardServlet extends HttpServlet {
             }
         }
 
-        // ゲーム画面へ戻る
+        // 食材フィールド選択画面へ戻る
         response.sendRedirect(
-                request.getContextPath() + "/gamestart.jsp");
+                request.getContextPath() + "/SelectFoodFieldServlet");
     	
 	}
 
