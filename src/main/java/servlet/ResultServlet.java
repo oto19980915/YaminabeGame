@@ -91,8 +91,18 @@ public class ResultServlet extends HttpServlet {
             round.setPassed(passed);
 
             // ⑩ プレイヤーにラウンド結果を保存
-            player.getRoundResults().add(round);
+            boolean alreadyRegistered = false;
 
+            for (Round savedRound : player.getRoundResults()) {
+                if (savedRound.getNumber() == round.getNumber()) {
+                    alreadyRegistered = true;
+                    break;
+                }
+            }
+
+            if (!alreadyRegistered) {
+                player.getRoundResults().add(round);
+            }
             // ⑪ JSPに表示する情報を渡す
             request.setAttribute("round", round);
             request.setAttribute("matchedRoles", matchedRoles);
