@@ -1,0 +1,302 @@
+@charset "UTF-8";
+
+/* 全体ベース（ダークトーンの闇鍋世界観） */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #0b0b0b;
+    color: #ffffff;
+    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+/* 画面上部の共通レイアウトエリア */
+.game-header {
+    width: 100%;
+    padding: 15px 30px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: flex-end;
+    /* 右寄せ */
+}
+
+.common-nav {
+    display: flex;
+    gap: 15px;
+    font-size: 0.95rem;
+}
+
+.nav-link {
+    color: #cccccc;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.nav-separator {
+    color: #555555;
+}
+
+/* メインコンテンツ全体のレイアウト（中央寄せ・周囲の影表現） */
+.game-container {
+    flex: 1;
+    max-width: 650px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 20px 40px 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* 周囲が暗く沈むビネット風のグラデーション演出 */
+    background: radial-gradient(circle, rgba(60, 60, 60, 0.8) 0%, rgba(15, 15, 15, 0.95) 70%, #050505 100%);
+    box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.9);
+    border-radius: 8px;
+}
+
+/* タイトル見出し */
+.game-title {
+    font-size: 2.2rem;
+    font-weight: bold;
+    letter-spacing: 0.1em;
+    margin: 10px 0 20px 0;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* 鍋画像エリア（背景全面・全幅表示） */
+.nabe-image-wrap {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    max-width: 100%;
+    margin-bottom: 0;
+    z-index: -1;
+    /* コンテンツの背面に配置 */
+    overflow: hidden;
+}
+
+.nabe-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* 縦横比を維持しながら画面いっぱいに広げる場合 */
+    display: block;
+    border-radius: 0;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6));
+    opacity: 1;
+    /* ズーム・フェードインなしで即時表示 */
+}
+
+/* スコア・称号エリア */
+.score-area {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 1.05rem;
+}
+
+.score-text {
+    margin: 8px 0;
+    letter-spacing: 0.05em;
+}
+
+.score-text span {
+    font-weight: bold;
+}
+
+/* ボタンエリア */
+.button-area {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 260px;
+    max-width: 90%;
+}
+
+.btn {
+    width: 100%;
+    padding: 14px 0;
+    font-size: 1.05rem;
+    font-weight: bold;
+    color: #ffffff;
+    background-color: #333333;
+    border: 1px solid #555555;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    background-color: #4a4a4a;
+    border-color: #777777;
+    transform: translateY(-1px);
+}
+
+.btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* --- 設定モーダルウィンドウのスタイル --- */
+.modal {
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    /* 暗めにして視認性を確保 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: #1f1f1f;
+    /* ダークトーンの背景に変更 */
+    color: #ffffff;
+    /* 文字色を初期値の白に変更 */
+    padding: 30px;
+    border-radius: 8px;
+    width: 320px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    position: relative;
+    border: 1px solid #333333;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #cccccc;
+    /* 白ベースに合わせて微調整 */
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    color: #ffffff;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.25rem;
+    text-align: center;
+    color: #ffffff;
+    /* 見出し文字色を白に設定 */
+}
+
+.setting-item label {
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: #ffffff;
+    /* ラベル文字色を白に設定 */
+}
+
+.setting-item select,
+.setting-item input[type="color"] {
+    padding: 5px;
+    font-size: 0.9rem;
+    background-color: #333333;
+    color: #ffffff;
+    border: 1px solid #555555;
+    border-radius: 4px;
+}
+
+
+
+.setting-buttons {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* --- 襖（ふすま）が左右に開く演出用のスタイル（市松模様カスタム） --- */
+.door-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+    pointer-events: none;
+    display: flex;
+}
+
+.door-left,
+.door-right {
+    width: 50vw;
+    height: 100vh;
+
+    /* ★ 闇鍋の雰囲気に合わせたシックなダーク調の市松柄（市松格子） */
+    background-color: #0d0d0d;
+    background-image: repeating-conic-gradient(#1c1c1c 0% 25%,
+            #0d0d0d 0% 50%);
+    background-size: 80px 80px;
+    /* 市松模様のマス目サイズ */
+
+    position: relative;
+    transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+    will-change: transform;
+}
+
+/* 左右の襖が合わさる中央の木枠（太めのダークブラウンの枠線） */
+.door-left {
+    border-right: 6px solid #241c17;
+    box-shadow: inset -20px 0 35px rgba(0, 0, 0, 0.95);
+}
+
+.door-right {
+    border-left: 6px solid #241c17;
+    box-shadow: inset 20px 0 35px rgba(0, 0, 0, 0.95);
+}
+
+/* 左の襖の引き手 */
+.door-left::after {
+    content: "";
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 50px;
+    background: linear-gradient(135deg, #2b2b2b 0%, #3f3632 40%, #5c3a21 70%, #1f1f1f 100%);
+    border-radius: 3px;
+    box-shadow: inset 0 1px 2px rgba(255, 100, 50, 0.2), 0 3px 6px rgba(0, 0, 0, 0.9);
+    border: 1px solid #141414;
+}
+
+/* 右の襖の引き手 */
+.door-right::after {
+    content: "";
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 50px;
+    background: linear-gradient(135deg, #1f1f1f 0%, #5c3a21 30%, #3f3632 60%, #2b2b2b 100%);
+    border-radius: 3px;
+    box-shadow: inset 0 1px 2px rgba(255, 100, 50, 0.2), 0 3px 6px rgba(0, 0, 0, 0.9);
+    border: 1px solid #141414;
+}
+
+/* 開くときのアニメーションクラス */
+.door-container.open .door-left {
+    transform: translateX(-100%);
+}
+
+.door-container.open .door-right {
+    transform: translateX(100%);
+}

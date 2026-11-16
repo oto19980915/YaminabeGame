@@ -6,7 +6,7 @@
         <meta charset="UTF-8">
         <title>闇鍋～YAMINABE～ゲーム</title>
         <!-- CSSファイルの読み込み -->
-        <link rel="stylesheet" href="style.css">
+　　<link rel="stylesheet" href="css/style01.css">
     </head>
 
     <body>
@@ -14,7 +14,7 @@
         <!-- 画面上部の共通レイアウト（あそびかた・設定） -->
         <header class="game-header">
             <nav class="common-nav">
-                <a href="howto.jsp" class="nav-link">あそびかた</a>
+                <a href="howto.html" class="nav-link">あそびかた</a>
                 <span class="nav-separator">|</span>
                 <!-- JavaScriptで別ウィンドウを開く設定リンク -->
                 <a href="#" id="settings-link" class="nav-link">設定</a>
@@ -27,7 +27,7 @@
 
             <!-- 鍋のイラスト -->
             <div class="nabe-image-wrap">
-                <img src="img/nabe.png" alt="闇鍋のイラスト" class="nabe-img">
+                <img src="img/back.jpg" alt="闇鍋のイラスト" class="nabe-img">
             </div>
 
             <!-- スコア・称号エリア -->
@@ -38,13 +38,62 @@
 
             <!-- ボタンエリア -->
             <div class="button-area">
-                <button type="button" class="btn primary-btn" onclick="location.href='game_main.jsp'">はじめる</button>
-                <button type="button" class="btn secondary-btn" onclick="location.href='howto.jsp'">あそびかた</button>
+   <!-- ゲーム開始 -->
+    <form action="<%= request.getContextPath() %>/GameStartServlet"
+          method="post">
+
+        <input type="hidden"
+               name="action"
+               value="newGame">
+
+        <button type="submit" class="btn primary-btn">
+            はじめる
+        </button>
+
+    </form>
+
+    <!-- あそびかた -->
+    <button type="button"
+            class="btn secondary-btn"
+            onclick="location.href='howto.html'">
+        あそびかた
+    </button>
             </div>
         </main>
 
-        <!-- JavaScriptファイルの読み込み -->
-        <script src="script.js"></script>
-    </body>
+    <!-- JavaScriptファイルの読み込み -->
+    <script src="js/script.js"></script>
 
-    </html>
+   <!-- ▼ ここから設定ポップアップ（モーダル）の追加 ▼ -->
+    <div id="settings-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span id="close-modal" class="close-btn">&times;</span>
+            <h2>画面設定</h2>
+            
+            <div class="setting-item">
+                <label for="font-size-range">文字の大きさ:</label>
+                <select id="font-size-select">
+                    <option value="small">小</option>
+                    <option value="medium" selected>中（標準）</option>
+                    <option value="large">大</option>
+                </select>
+            </div>
+
+            <div class="setting-item">
+                <label for="text-color-picker">文字の色:</label>
+                <input type="color" id="text-color-picker" value="#333333">
+            </div>
+
+            <div class="setting-item">
+                <label for="bg-color-picker">背景の色:</label>
+                <input type="color" id="bg-color-picker" value="#ffffff">
+            </div>
+
+            <div class="setting-buttons">
+                <button type="button" id="reset-settings" class="btn secondary-btn">リセット</button>
+            </div>
+        </div>
+    </div>
+  <!-- ▲ ここまで追加 ▲ -->
+</body>
+</html>

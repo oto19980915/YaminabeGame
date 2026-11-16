@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>闇鍋～YAMINABE～ゲーム - 食材選択確認</title>
+    <!-- CSSファイルの読み込み -->
+　　<link rel="stylesheet" href="CSS/style02.css">
+</head>
+<body>
+
+
+<!-- 画面上部の共通レイアウト（あそびかた・設定） -->
+    <header class="game-header">
+        <nav class="common-nav">
+            <a href="howto.html" class="nav-link" target="_blank" rel="noopener noreferrer">あそびかた</a>
+            <span class="nav-separator">|</span>
+            <!-- JavaScriptで別ウィンドウを開く設定リンク -->
+            <a href="#" id="settings-link" class="nav-link">設定</a>
+        </nav>
+    </header>
+
+
+    <!-- メインコンテンツ（背景として薄っすら見せる、またはそのままのレイアウト） -->
+    <main class="game-container">
+        
+        <!-- 上段：食材フィールド一覧 -->
+        <section class="foodfield-section">
+            <p class="field-title">食材フィールド</p>
+            <div class="field-cards-container">
+                <div class="field-card"><span class="field-name">海</span></div>
+                <div class="field-card"><span class="field-name">山</span></div>
+                <div class="field-card"><span class="field-name">牧場</span></div>
+                <div class="field-card"><span class="field-name">市場</span></div>
+            </div>
+        </section>
+
+        <!-- 中段：なべエリア ＆ メッセージ -->
+        <section class="nabe-center-section">
+            <div class="nabe-status-text">なべのなかみ ${fn:length(playerHand)}/5</div>
+            
+            <div class="nabe-pot-container">
+                <div class="pot-graphic">
+                    <div class="steam"></div>
+                    <div class="pot-body">
+                        <span class="pot-label">闇鍋</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ② 添付画像のポップアップイメージ部分 -->
+            <div id="select-confirm-popup" class="select-confirm-banner">
+                <span class="popup-label-take">食材を取る</span>
+                <span class="popup-text">をとりますか？</span>
+                <!-- 「はい」をクリックすると、カードを手札に加えるサーブレットへ送信 -->
+                <form action="${pageContext.request.contextPath}/TakeCardServlet" method="post" style="display: inline;">
+                    <input type="hidden" name="fieldType" value="${selectedField}">
+                    <button type="submit" class="btn popup-yes-btn">はい</button>
+                </form>
+            </div>
+
+            <p class="action-message">
+                選択したフィールドから食材を取得します。
+            </p>
+        </section>
+
+        <!-- 下段：手札エリア -->
+        <section class="hand-section">
+            <div class="hand-header-row">
+                <p class="hand-title">手札</p>
+            </div>
+
+            <div class="hand-content-row">
+                <div class="hand-cards-slot">
+                    <c:forEach var="card" items="${playerHand}">
+                        <div class="hand-card">
+                            <img src="${pageContext.request.contextPath}${card.emoji}" alt="${card.name}">
+                            <span>${card.name}</span>
+                        </div>
+                    </c:forEach>
+                    <c:forEach begin="1" end="${5 - fn:length(playerHand)}">
+                        <div class="card-slot"></div>
+                    </c:forEach>
+                </div>
+                
+<!-- スペルカードを使うボタン -->
+                <div class="spell-btn-area">
+                    <form action="${pageContext.request.contextPath}/SelectActionServlet" method="get">
+                        <input type="hidden" name="action" value="spell">
+                        <button type="submit" class="btn spell-btn" id="use-spell-btn">スペルカード<br>を使う</button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JavaScriptファイルの読み込み -->
+    <script src="/js/script.js"></script>
+</body>
+</html>

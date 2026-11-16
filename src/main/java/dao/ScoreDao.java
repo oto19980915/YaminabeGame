@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -30,6 +31,22 @@ public class ScoreDao {
 			}
 		}
 		return scores.toArray(new Score[0]);
+	}
+	
+	public int insert(Score score) throws SQLException {
+	    String sql = "INSERT INTO score (game_id, total_score, title_id, created_at) "
+	               + "VALUES (?, ?, ?, ?)";
+
+	    try (Connection connection = Database.getConnection();
+	         PreparedStatement statement = connection.prepareStatement(sql)) {
+
+	        statement.setString(1, score.getGameId());
+	        statement.setInt(2, score.getTotalScore());
+	        statement.setInt(3, score.getTitleId());
+	        statement.setTimestamp(4, Timestamp.valueOf(score.getCreatedAt()));
+
+	        return statement.executeUpdate();
+	    }
 	}
 
 }
