@@ -106,12 +106,12 @@ public class GameStartServlet extends HttpServlet {
             request.setAttribute("spellHand", player.getSpellHand());
 
             // ⑧ GameStart.jspへ遷移
-            request.getRequestDispatcher("/GameStart.jsp")
+            request.getRequestDispatcher("/gameStart.jsp")
                    .forward(request, response);
 
 
             // ⑨ GameStart.jspへ遷移
-            request.getRequestDispatcher("/GameStart.jsp")
+            request.getRequestDispatcher("/gameStart.jsp")
                    .forward(request, response);
 
         } catch (Exception e) {
