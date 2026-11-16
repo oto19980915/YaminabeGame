@@ -29,13 +29,49 @@
         
         <!-- 上段：食材フィールド一覧 -->
         <section class="foodfield-section">
-            <p class="field-title">食材フィールド</p>
-            <div class="field-cards-container">
-                <div class="field-card"><span class="field-name">1</span></div>
-                <div class="field-card"><span class="field-name">2</span></div>
-                <div class="field-card"><span class="field-name">3</span></div>
-                <div class="field-card"><span class="field-name">4</span></div>
-            </div>
+<input type="hidden" name="action" value="food">
+
+                <div class="field-cards-container">
+                    <!-- 海フィールド -->
+                    <label class="field-card-label">
+                        <input type="radio" name="foodFieldId" value="1">
+                        <div class="field-card">
+                            <span class="field-name">海</span>
+                            <img src="${pageContext.request.contextPath}${umiFieldCards[0].imageUrl}" alt="海">
+                            <span class="card-count">残: ${umiFieldCards.size()}枚</span>
+                        </div>
+                    </label>
+
+                    <!-- 山フィールド -->
+                    <label class="field-card-label">
+                        <input type="radio" name="foodFieldId" value="2">
+                        <div class="field-card">
+                            <span class="field-name">田畑</span>
+                            <img src="${pageContext.request.contextPath}${yamaFieldCards[0].imageUrl}" alt="田畑">
+                            <span class="card-count">残: ${yamaFieldCards.size()}枚</span>
+                        </div>
+                    </label>
+
+                    <!-- 牧場フィールド -->
+                    <label class="field-card-label">
+                        <input type="radio" name="foodFieldId" value="3">
+                        <div class="field-card">
+                            <span class="field-name">牧場</span>
+                            <img src="${pageContext.request.contextPath}${farmFieldCards[0].imageUrl}" alt="牧場">
+                            <span class="card-count">残: ${farmFieldCards.size()}枚</span>
+                        </div>
+                    </label>
+
+                    <!-- 市場フィールド -->
+                    <label class="field-card-label">
+                        <input type="radio" name="foodFieldId" value="4" required>
+                        <div class="field-card">
+                            <span class="field-name">店</span>
+                            <img src="${pageContext.request.contextPath}${marketFieldCards[0].imageUrl}" alt="店">
+                            <span class="card-count">残: ${marketFieldCards.size()}枚</span>
+                        </div>
+                    </label>
+                </div>
         </section>
 
         <!-- 中段：なべエリア ＆ メッセージ -->
@@ -53,14 +89,15 @@
 
             <!-- ② 添付画像のポップアップイメージ部分 -->
             <div id="select-confirm-popup" class="select-confirm-banner">
-                <span class="popup-label-take">食材を取る</span>
+                <span class="popup-label-take">食材</span>
                 <span class="popup-text">をとりますか？</span>
                 <!-- 「はい」をクリックすると、カードを手札に加えるサーブレットへ送信 -->
                 <form action="${pageContext.request.contextPath}/SelectFoodFieldServlet" method="post" style="display: inline;">
-                    <input type="hidden" name="foodFieldId" value="${selectedField}">
+                    
                     <button type="submit" class="btn popup-yes-btn">はい</button>
                 </form>
             </div>
+
 
             <p class="action-message">
                 選択したフィールドから食材を取得します。

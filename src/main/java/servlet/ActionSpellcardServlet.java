@@ -97,11 +97,14 @@ public class ActionSpellcardServlet extends HttpServlet {
                 // スペルカードを使用済みにする
                 eraseSpellcard.execute(p, spellCardId);
             }
+            
+            // 食材フィールド選択画面へ戻る
+            response.sendRedirect(
+                    request.getContextPath() + "/SelectFoodFieldServlet");
+            
         }
 
-        // ゲーム画面へ戻る
-        response.sendRedirect(
-                request.getContextPath() + "/gamestart.jsp");
+        
     	
 	}
 
