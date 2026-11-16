@@ -24,6 +24,7 @@
         </nav>
     </header>
 
+
     <!-- メインコンテンツ -->
         
     <!-- 背景のイラスト -->
@@ -48,7 +49,7 @@
                         <input type="radio" name="fieldType" value="umi">
                         <div class="field-card">
                             <span class="field-name">海</span>
-                            <img src="${pageContext.request.contextPath}${umiFieldCards[0].emoji}" alt="海">
+                            <img src="${pageContext.request.contextPath}${umiFieldCards[0].imageUrl}" alt="海">
                             <span class="card-count">残: ${umiFieldCards.size()}枚</span>
                         </div>
                     </label>
@@ -58,7 +59,7 @@
                         <input type="radio" name="fieldType" value="tahata">
                         <div class="field-card">
                             <span class="field-name">田畑</span>
-                            <img src="${pageContext.request.contextPath}${yamaFieldCards[0].emoji}" alt="田畑">
+                            <img src="${pageContext.request.contextPath}${yamaFieldCards[0].imageUrl}" alt="田畑">
                             <span class="card-count">残: ${yamaFieldCards.size()}枚</span>
                         </div>
                     </label>
@@ -68,7 +69,7 @@
                         <input type="radio" name="fieldType" value="farm">
                         <div class="field-card">
                             <span class="field-name">牧場</span>
-                            <img src="${pageContext.request.contextPath}${farmFieldCards[0].emoji}" alt="牧場">
+                            <img src="${pageContext.request.contextPath}${farmFieldCards[0].imageUrl}" alt="牧場">
                             <span class="card-count">残: ${farmFieldCards.size()}枚</span>
                         </div>
                     </label>
@@ -78,7 +79,7 @@
                         <input type="radio" name="fieldType" value="market" required>
                         <div class="field-card">
                             <span class="field-name">店</span>
-                            <img src="${pageContext.request.contextPath}${marketFieldCards[0].emoji}" alt="店">
+                            <img src="${pageContext.request.contextPath}${marketFieldCards[0].imageUrl}" alt="店">
                             <span class="card-count">残: ${marketFieldCards.size()}枚</span>
                         </div>
                     </label>
@@ -123,7 +124,7 @@
                         <c:when test="${not empty playerHand}">
                             <c:forEach var="card" items="${playerHand}">
                                 <div class="hand-card">
-                                    <img src="${pageContext.request.contextPath}${card.emoji}" alt="${card.name}">
+                                    <img src="${pageContext.request.contextPath}${card.imageUrl}" alt="${card.name}">
                                     <span>${card.name}</span>
                                 </div>
                             </c:forEach>
