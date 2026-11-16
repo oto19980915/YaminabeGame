@@ -1,3 +1,4 @@
+
 package service;
 
 import java.util.ArrayList;
@@ -10,7 +11,7 @@ public class EraseSpellcard {
 
     public void execute(Player p, int spellCardId) {
 
-        // spellIDが0の場合
+        // スペルIDが0の場合
         if (spellCardId == 0) {
 
             // 食材手札のVisibleをtrueに変更
@@ -30,7 +31,9 @@ public class EraseSpellcard {
 
             SpellCard card = spellHand.get(i);
 
-            if (card != null && card.getFoodId() == spellCardId) {
+            // スペルIDで判定する
+            if (card != null
+                    && card.getSpellId() == spellCardId) {
 
                 spellHand.set(i, null);
                 return;

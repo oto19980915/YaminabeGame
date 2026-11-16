@@ -48,6 +48,8 @@ public class GetFood {
 
         // FoodHandに追加
         FoodCard foodCard = targetField.remove(index);
+        // 通常取得した食材は裏向きにする
+        foodCard.setVisible(false);
         p.getFoodHand().add(foodCard);
     }
 
@@ -63,6 +65,7 @@ public class GetFood {
             FoodCard card = umiIterator.next();
 
             if (card.getFoodId() == foodId) {
+            	card.setVisible(true); // 食材カードを表表示
                 p.getFoodHand().add(card);
                 umiIterator.remove();
                 return;
@@ -77,6 +80,7 @@ public class GetFood {
             FoodCard card = tahataIterator.next();
 
             if (card.getFoodId() == foodId) {
+            	card.setVisible(true); // 食材カードを表表示
                 p.getFoodHand().add(card);
                 tahataIterator.remove();
                 return;
@@ -91,6 +95,7 @@ public class GetFood {
             FoodCard card = bokzyouIterator.next();
 
             if (card.getFoodId() == foodId) {
+            	card.setVisible(true); // 食材カードを表表示
                 p.getFoodHand().add(card);
                 bokzyouIterator.remove();
                 return;
@@ -105,6 +110,7 @@ public class GetFood {
             FoodCard card = miseIterator.next();
 
             if (card.getFoodId() == foodId) {
+            	card.setVisible(true); // 食材カードを表表示
                 p.getFoodHand().add(card);
                 miseIterator.remove();
                 return;
