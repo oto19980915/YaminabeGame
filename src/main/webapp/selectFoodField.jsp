@@ -8,7 +8,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>闇鍋～YAMINABE～ゲーム - 食材選択確認</title>
     <!-- CSSファイルの読み込み -->
-　　<link rel="stylesheet" href="CSS/style02.css">
+<link rel="stylesheet"
+      href="${pageContext.request.contextPath}/css/style02.css">
 </head>
 <body>
 
@@ -46,7 +47,7 @@
 			                <div class="field-card">
 			                    <span class="field-name">海</span>
 			
-			                    <img src="${pageContext.request.contextPath}${sessionScope.player.foodFields[0].backImageUrl}"
+			                    <img src="${pageContext.request.contextPath}${sessionScope.player.foodFields[0].imageUrl}"
 			                         alt="海">
 			
 			                    <span class="card-count">
@@ -64,7 +65,7 @@
 			                <div class="field-card">
 			                    <span class="field-name">田畑</span>
 			
-			                    <img src="${pageContext.request.contextPath}${sessionScope.player.foodFields[1].backImageUrl}"
+			                    <img src="${pageContext.request.contextPath}${sessionScope.player.foodFields[1].imageUrl}"
 			                         alt="田畑">
 			
 			                    <span class="card-count">
@@ -82,7 +83,7 @@
 			                <div class="field-card">
 			                    <span class="field-name">牧場</span>
 			
-			                    <img src="${pageContext.request.contextPath}${sessionScope.player.foodFields[2].backImageUrl}"
+			                    <img src="${pageContext.request.contextPath}${sessionScope.player.foodFields[2].imageUrl}"
 			                         alt="牧場">
 			
 			                    <span class="card-count">
@@ -100,7 +101,7 @@
 			                <div class="field-card">
 			                    <span class="field-name">店</span>
 			
-			                    <img src="${pageContext.request.contextPath}${sessionScope.player.foodFields[3].backImageUrl}"
+			                    <img src="${pageContext.request.contextPath}${sessionScope.player.foodFields[3].imageUrl}"
 			                         alt="店">
 			
 			                    <span class="card-count">
@@ -173,6 +174,6 @@
     </main>
 
     <!-- JavaScriptファイルの読み込み -->
-    <script src="/js/script.js"></script>
+<script src="${pageContext.request.contextPath}/js/script.js"></script>
 </body>
 </html>
