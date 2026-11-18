@@ -10,6 +10,42 @@
     <!-- CSSファイルの読み込み -->
 <link rel="stylesheet"
       href="${pageContext.request.contextPath}/css/style02.css">
+      <!-- 手札の画像サイズ調整 -->
+	<style>
+	    /* 手札のカード配置 */
+	    .hand-cards-slot {
+	        display: flex;
+	        flex-wrap: nowrap;
+	        gap: 10px;
+	        align-items: flex-start;
+	        overflow-x: auto;
+	    }
+	
+	    /* 食材カードの大きさ */
+	    .hand-cards-slot .hand-card {
+	        width: 100px;
+	        height: 140px;
+	        flex: 0 0 100px;
+	        overflow: hidden;
+	        box-sizing: border-box;
+	    }
+	
+	    /* 食材カード画像の大きさ */
+	    .hand-cards-slot .hand-card img {
+	        display: block;
+	        width: 100%;
+	        height: 110px;
+	        object-fit: contain;
+	    }
+	
+	    /* 食材名 */
+	    .hand-cards-slot .hand-card span {
+	        display: block;
+	        text-align: center;
+	        font-size: 12px;
+	    }
+	</style>
+      
 </head>
 <body>
 
@@ -146,7 +182,6 @@
             <div class="hand-header-row">
                 <p class="hand-title">手札</p>
             </div>
-
 			<div class="hand-content-row">
 			
 			    <div class="hand-cards-slot">
@@ -158,17 +193,17 @@
 			
 			                <c:choose>
 			
-			                    <!-- 表向きの食材カード -->
+			                    <%-- 表向きの食材カード --%>
 			                    <c:when test="${card.visible}">
 			
 			                        <img src="${pageContext.request.contextPath}${card.imageUrl}"
 			                             alt="${card.name}">
 			
 			                        <span>${card.name}</span>
-			
+
 			                    </c:when>
 			
-			                    <!-- 裏向きの食材カード -->
+			                    <%-- 裏向きの食材カード --%>
 			                    <c:otherwise>
 			
 			                        <c:forEach var="field"

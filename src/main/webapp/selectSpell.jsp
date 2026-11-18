@@ -1,14 +1,14 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
-<!DOCTYPE html>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>闇鍋～YAMINABE～ゲーム - スペルカード選択</title>
     <!-- CSSファイルの読み込み -->
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/CSS/style01.css">
+<link rel="stylesheet"
+      href="${pageContext.request.contextPath}/css/style01.css">
     <style>
         /* SelectSpell.jpgのイメージに合わせた緑色のポップアップバナー用スタイル */
         .spell-confirm-banner {
@@ -92,7 +92,7 @@
 
     <!-- 背景のイラスト -->
     <div class="nabe-image-wrap">
-        <img src="/img/room.jpg" alt="部屋の背景画像" class="nabe-img">
+     <img src="${pageContext.request.contextPath}/img/room.jpg"alt="部屋の背景画像" class="nabe-img">
     </div>
 
     <!-- 画面上部の共通レイアウト（あそびかた・設定） -->
@@ -181,38 +181,45 @@
                 <p class="hand-title">手札</p>
             </div>
 
-            <div class="hand-content-row">
-                <div class="hand-cards-slot">
-                    <c:choose>
-                        <c:when test="${not empty playerHand}">
-                            <c:forEach var="card" items="${sessionScope.player.foodHand}">
-                                <div class="hand-card">
-                                    <img src="${pageContext.request.contextPath}${card.emoji}" alt="${card.name}">
-                                    <span>${card.name}</span>
-                                </div>
-                            </c:forEach>
-                        </c:when>
-                        <c:otherwise>
-                            <div class="card-slot"></div>
-                            <div class="card-slot"></div>
-                            <div class="card-slot"></div>
-                            <div class="card-slot"></div>
-                            <div class="card-slot"></div>
-                        </c:otherwise>
-                    </c:choose>
-                </div>
 
-                <!-- スペルカードを使うボタン -->
-                <div class="spell-btn-area">
-                    <button type="button" class="btn spell-btn" id="use-spell-btn" style="background-color: #555555;">スペルカード<br>を使う</button>
-                </div>
+<div class="hand-content-row">
+    <div class="hand-cards-slot">
+
+        <c:forEach var="card"
+                   items="${sessionScope.player.foodHand}">
+
+            <div class="hand-card">
+                <img src="${pageContext.request.contextPath}${card.imageUrl}"
+                     alt="${card.name}">
+                <span>${card.name}</span>
             </div>
+
+        </c:forEach>
+
+        <c:forEach begin="1"
+                   end="${5 - fn:length(sessionScope.player.foodHand)}">
+            <div class="card-slot"></div>
+        </c:forEach>
+
+    </div>
+
+    <!-- スペルカードを使うボタン -->
+    <div class="spell-btn-area">
+        <button type="button"
+                class="btn spell-btn"
+                id="use-spell-btn"
+                style="background-color: #555555;">
+            スペルカード<br>を使う
+        </button>
+    </div>
+</div>
+
         </section>
 
     </main>
 
     <!-- JavaScriptファイルの読み込み -->
-    <script src="/js/script.js"></script>
+    <script src="${pageContext.request.contextPath}/js/script.js"></script>
 
     <!-- ▼ 設定モーダルウィンドウ ▼ -->
     <div id="settings-modal" class="modal" style="display: none;">

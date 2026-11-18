@@ -52,6 +52,7 @@ public class MakeFoodField {
                         card.getFoodId(),
                         card.getName(),
                         card.getFieldId(),
+                        card.getImageUrl(),
                         false
                 );
 

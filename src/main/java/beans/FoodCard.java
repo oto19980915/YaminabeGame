@@ -16,11 +16,12 @@ public class FoodCard implements Serializable {
 	public FoodCard() {}
 	
 	
-	public FoodCard(int foodId2, String name2, int fieldId2, boolean b) {
+	public FoodCard(int foodId2, String name2, int fieldId2, String imageUrl2,boolean b) {
 		// TODO 自動生成されたコンストラクター・スタブ
 		this.setFoodId(foodId2);
 		this.setName(name2);
 		this.setFieldId(fieldId2);
+		this.setImageUrl(imageUrl2);
 		this.setVisible(b);
 	}
 	public int getFoodId() {

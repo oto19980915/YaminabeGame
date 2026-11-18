@@ -1,3 +1,4 @@
+
 package servlet;
 
 import java.io.IOException;
@@ -17,91 +18,133 @@ import service.GetFood;
 
 @WebServlet("/ActionSpellcardServlet")
 public class ActionSpellcardServlet extends HttpServlet {
-	private static final long serialVersionUID = 1L;
+
+    private static final long serialVersionUID = 1L;
 
     // スペルカード選択画面の表示
     @Override
-	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    protected void doGet(
+            HttpServletRequest request,
+            HttpServletResponse response)
+            throws ServletException, IOException {
 
-        // セッションからPlayerを取得
-        HttpSession session = request.getSession();
-        Player p = (Player) session.getAttribute("player");
+        HttpSession session = request.getSession(false);
 
-        // スペルカードの手札を取得
-        ArrayList<SpellCard> spellHand = p.getSpellHand();
+        Player p = session == null
+                ? null
+                : (Player) session.getAttribute("player");
 
-        // JSPへ渡す
-        request.setAttribute("spellHand", spellHand);
+        if (p == null) {
+            response.sendRedirect(
+                    request.getContextPath() + "/start.jsp");
+            return;
+        }
 
-        // スペルカード選択画面へ遷移
+        // スペルカード手札をJSPに渡す
+        request.setAttribute("spellHand", p.getSpellHand());
+        request.setAttribute("playerHand", p.getFoodHand());
+
         request.getRequestDispatcher("/selectSpell.jsp")
                .forward(request, response);
-	}
+    }
 
-    // 選択したスペルカードを使用
+    // 選択されたスペルカードを使用
     @Override
-	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    protected void doPost(
+            HttpServletRequest request,
+            HttpServletResponse response)
+            throws ServletException, IOException {
 
         request.setCharacterEncoding("UTF-8");
 
-        // セッションからPlayerを取得
-        HttpSession session = request.getSession();
-        Player p = (Player) session.getAttribute("player");
+        HttpSession session = request.getSession(false);
+
+        Player p = session == null
+                ? null
+                : (Player) session.getAttribute("player");
+
+        if (p == null) {
+            response.sendRedirect(
+                    request.getContextPath() + "/start.jsp");
+            return;
+        }
 
         // 選択されたスペルカードIDを取得
-        int spellCardId = Integer.parseInt(
-                request.getParameter("spellID"));
+        String parameter = request.getParameter("spellID");
 
-        // スペルカードの手札を取得
+        int spellCardId;
+
+        try {
+            spellCardId = Integer.parseInt(parameter);
+
+        } catch (NumberFormatException e) {
+            response.sendError(
+                    HttpServletResponse.SC_BAD_REQUEST,
+                    "スペルカードIDが不正です");
+            return;
+        }
+
+        // スペルカード手札を取得
         ArrayList<SpellCard> spellHand = p.getSpellHand();
 
-        // 選択されたスペルカードを探す
+        // 選択されたカードを探す
         SpellCard selectedCard = null;
 
         for (SpellCard card : spellHand) {
 
-            if (card != null && card.getSpellId() == spellCardId) {
+            if (card != null
+                    && card.getSpellId() == spellCardId) {
+
                 selectedCard = card;
                 break;
             }
         }
 
-        // 選択されたカードが存在する場合
-        if (selectedCard != null) {
-
-            EraseSpellcard eraseSpellcard = new EraseSpellcard();
-
-            // spellIDが0の場合
-            if (spellCardId == 0) {
-
-                // Visible変更とスペルカードの使用済み処理
-                eraseSpellcard.execute(p, spellCardId);
-
-                // 食材フィールド選択画面へ遷移
-                response.sendRedirect(
-                        request.getContextPath()
-                        + "/SelectFoodFieldServlet");
-                return;
-            }
-
-            // spellIDが1の場合
-            if (spellCardId == 1) {
-
-                // スペルカードに設定された食材IDを取得
-                int foodId = selectedCard.getFoodId();
-
-                // 指定された食材を取得
-                GetFood getFood = new GetFood();
-                getFood.executeByFoodId(p, foodId);
-
-                // スペルカードを使用済みにする
-                eraseSpellcard.execute(p, spellCardId);
-                
-                // 食材カードを追加取得せずゲーム画面に戻る
-                response.sendRedirect(
-                        request.getContextPath()
-                        + "/gameStart.jsp");
-            }
+        // 選択したカードが手札にない場合
+        if (selectedCard == null) {
+            response.sendError(
+                    HttpServletResponse.SC_BAD_REQUEST,
+                    "選択されたスペルカードがありません");
+            return;
         }
-	}
+
+        // 対応しているスペルIDを確認
+        if (spellCardId != 0 && spellCardId != 1) {
+            response.sendError(
+                    HttpServletResponse.SC_BAD_REQUEST,
+                    "未対応のスペルカードです");
+            return;
+        }
+
+        // スペル効果の適用
+        if (spellCardId == 0) {
+
+            // ID=0の効果は既存の
+            // EraseSpellcard側の実装に従う
+
+        } else if (spellCardId == 1) {
+
+            // スペルで指定された食材IDを取得
+            int foodId = selectedCard.getFoodId();
+
+            // 指定食材をフィールドから取得
+            GetFood getFood = new GetFood();
+            getFood.executeByFoodId(p, foodId);
+        }
+
+        // 使用したスペルカードを削除
+        EraseSpellcard eraseSpellcard =
+                new EraseSpellcard();
+
+        eraseSpellcard.execute(p, spellCardId);
+
+        // 更新されたPlayerをセッションに保持
+        session.setAttribute("player", p);
+
+        // 食材フィールド選択画面へ遷移
+        response.sendRedirect(
+                request.getContextPath()
+                + "/SelectFoodFieldServlet");
+    }
 }
+
