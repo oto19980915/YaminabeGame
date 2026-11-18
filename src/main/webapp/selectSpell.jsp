@@ -132,10 +132,39 @@
                 <div class="hand-content-row">
                     <div class="hand-cards-slot">
                         <c:forEach var="card" items="${sessionScope.player.foodHand}">
-                            <div class="hand-card is-open">
-                                <img src="${pageContext.request.contextPath}${card.imageUrl}" alt="${card.name}">
-                                <span>${card.name}</span>
-                            </div>
+                            <div class="hand-card">
+				                <c:choose>
+				
+				                    <%-- 表向きの食材カード --%>
+				                    <c:when test="${card.visible}">
+				
+				                        <img src="${pageContext.request.contextPath}${card.imageUrl}"
+				                             alt="${card.name}">
+				
+				                        <span>${card.name}</span>
+	
+				                    </c:when>
+				
+				                    <%-- 裏向きの食材カード --%>
+				                    <c:otherwise>
+				
+				                        <c:forEach var="field"
+				                                   items="${sessionScope.player.foodFields}">
+				
+				                            <c:if test="${field.fieldId == card.fieldId}">
+				
+				                                <img src="${pageContext.request.contextPath}${field.imageUrl}"
+				                                     alt="裏向きの食材カード">
+				
+				                            </c:if>
+				
+				                        </c:forEach>
+				
+				                    </c:otherwise>
+				
+				                </c:choose>
+			
+			            	</div>
                         </c:forEach>
                         <c:if test="${fn:length(sessionScope.player.foodHand) < 5}">
                             <c:forEach begin="1" end="${5 - fn:length(sessionScope.player.foodHand)}">
@@ -169,6 +198,7 @@
         </section>
 
     </main>
+    
 
     <!-- JavaScriptファイルの読み込み -->
     <script src="${pageContext.request.contextPath}/js/script.js"></script>
