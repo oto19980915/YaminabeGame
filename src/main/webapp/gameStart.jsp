@@ -19,7 +19,7 @@
             <span class="target-score" style="margin-left: 20px;">目標スコア ${sessionScope.player.targetScore}点</span>
         </div>
         <nav class="common-nav">
-            <a href="howto.html" class="nav-link" target="_blank" rel="noopener noreferrer">あそびかた</a>
+            <a href="tutorial.html" class="nav-link" target="_blank" rel="noopener noreferrer">あそびかた</a>
             <span class="nav-separator">|</span>
             <a href="#" id="settings-link" class="nav-link">設定</a>
         </nav>
