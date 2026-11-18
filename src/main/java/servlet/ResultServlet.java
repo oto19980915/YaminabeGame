@@ -27,6 +27,34 @@ public class ResultServlet extends HttpServlet {
 
     private static final long serialVersionUID = 1L;
 
+    // GET is display-only: allow safe navigation back from the title progress screen.
+    // Scores are never recalculated or added to the round on GET.
+    @Override
+    protected void doGet(HttpServletRequest request,
+                         HttpServletResponse response)
+            throws ServletException, IOException {
+        HttpSession session = request.getSession(false);
+        Player player = session == null ? null : (Player) session.getAttribute("player");
+        if (player == null) {
+            response.sendRedirect(request.getContextPath() + "/start.jsp");
+            return;
+        }
+        Integer finalizedRound = (Integer) session.getAttribute("resultFinalizedRound");
+        if (session.getAttribute("resultFinalizedPlayer") != player
+                || finalizedRound == null || finalizedRound != player.getRoundNo()) {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST,
+                    "現在のラウンド結果がまだ確定していません");
+            return;
+        }
+        for (Round round : player.getRoundResults()) {
+            if (round.getNumber() == finalizedRound) {
+                showResult(request, response, round);
+                return;
+            }
+        }
+        response.sendError(HttpServletResponse.SC_NOT_FOUND, "ラウンド結果が見つかりません");
+    }
+
     @Override
     protected void doPost(HttpServletRequest request,
                           HttpServletResponse response)

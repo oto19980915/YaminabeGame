@@ -227,16 +227,11 @@
 			        </c:forEach>
 			
 			        <!-- 5枚未満の場合は残りを空枠で表示 -->
-			        <c:if test="${fn:length(sessionScope.player.foodHand) < 5}">
-			
-			            <c:forEach begin="1"
-			                       end="${5 - fn:length(sessionScope.player.foodHand)}">
-			
-			                <div class="card-slot"></div>
-			
-			            </c:forEach>
-			
-			        </c:if>
+                        <c:if test="${fn:length(sessionScope.player.foodHand) < 5}">
+                            <c:forEach begin="1" end="${5 - fn:length(sessionScope.player.foodHand)}">
+                                <div class="hand-card is-hidden"><div class="card-back-pattern"></div></div>
+                            </c:forEach>
+                        </c:if>
 			
 			    </div>
 			
