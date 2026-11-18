@@ -193,7 +193,7 @@
 										        今回の食材：<c:out value="${targetFoodName}" />
 										    </strong>
 										</c:if>
-										
+
                                 </label>
                             </c:if>
                         </c:forEach>

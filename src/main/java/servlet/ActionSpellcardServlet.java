@@ -137,7 +137,6 @@ public class ActionSpellcardServlet extends HttpServlet {
                 break;
             }
         }
-
         // 選択したカードが手札にない場合
         if (selectedCard == null) {
             response.sendError(
