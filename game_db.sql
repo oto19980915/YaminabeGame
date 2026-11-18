@@ -45,26 +45,26 @@ CREATE TABLE `food_card` (
 LOCK TABLES `food_card` WRITE;
 /*!40000 ALTER TABLE `food_card` DISABLE KEYS */;
 INSERT INTO `food_card` (`food_id`, `name`, `field_id`, `image_url`) VALUES
-(1,'カニ',1,'/images/cards/01_kani.png'),
-(2,'エビ',1,'/images/cards/02_ebi.png'),
-(3,'魚',1,'/images/cards/03_sakana.png'),
-(4,'貝',1,'/images/cards/04_kai.png'),
-(5,'昆布',1,'/images/cards/05_konbu.png'),
-(6,'白菜',2,'/images/cards/06_hakusai.png'),
-(7,'大根',2,'/images/cards/07_daikon.png'),
-(8,'きのこ',2,'/images/cards/08_kinoko.png'),
-(9,'じゃがいも',2,'/images/cards/09_jagaimo.png'),
-(10,'ごはん',2,'/images/cards/10_gohan.png'),
-(11,'牛肉',3,'/images/cards/11_gyuniku.png'),
-(12,'豚肉',3,'/images/cards/12_butaniku.png'),
-(13,'卵',3,'/images/cards/13_tamago.png'),
-(14,'牛乳',3,'/images/cards/14_gyunyu.png'),
-(15,'チーズ',3,'/images/cards/15_cheese.png'),
-(16,'豆腐',4,'/images/cards/16_tofu.png'),
-(17,'キムチ',4,'/images/cards/17_kimchi.png'),
-(18,'梅干し',4,'/images/cards/18_umeboshi.png'),
-(19,'スパイス',4,'/images/cards/19_spice.png'),
-(20,'小麦粉',4,'/images/cards/20_komugiko.png');
+(1,'カニ',1,'/img/cards/01_kani.png'),
+(2,'エビ',1,'/img/cards/02_ebi.png'),
+(3,'魚',1,'/img/cards/03_sakana.png'),
+(4,'貝',1,'/img/cards/04_kai.png'),
+(5,'昆布',1,'/img/cards/05_konbu.png'),
+(6,'白菜',2,'/img/cards/06_hakusai.png'),
+(7,'大根',2,'/img/cards/07_daikon.png'),
+(8,'きのこ',2,'/img/cards/08_kinoko.png'),
+(9,'じゃがいも',2,'/img/cards/09_jagaimo.png'),
+(10,'ごはん',2,'/img/cards/10_gohan.png'),
+(11,'牛肉',3,'/img/cards/11_gyuniku.png'),
+(12,'豚肉',3,'/img/cards/12_butaniku.png'),
+(13,'卵',3,'/img/cards/13_tamago.png'),
+(14,'牛乳',3,'/img/cards/14_gyunyu.png'),
+(15,'チーズ',3,'/img/cards/15_cheese.png'),
+(16,'豆腐',4,'/img/cards/16_tofu.png'),
+(17,'キムチ',4,'/img/cards/17_kimchi.png'),
+(18,'梅干し',4,'/img/cards/18_umeboshi.png'),
+(19,'スパイス',4,'/img/cards/19_spice.png'),
+(20,'小麦粉',4,'/img/cards/20_komugiko.png');
 /*!40000 ALTER TABLE `food_card` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -88,10 +88,10 @@ CREATE TABLE `food_field` (
 --
 
 INSERT INTO `food_field` VALUES
-(1,'海','/images/fields/01_umi_back.png'),
-(2,'田畑','/images/fields/02_tahata_back.png'),
-(3,'牧場','/images/fields/03_bokujo_back.png'),
-(4,'店','/images/fields/04_mise_back.png');
+(1,'海','/img/fields/01_umi_back.png'),
+(2,'田畑','/img/fields/02_tahata_back.png'),
+(3,'牧場','/img/fields/03_bokujo_back.png'),
+(4,'店','/img/fields/04_mise_back.png');
 
 --
 -- Table structure for table `score`
