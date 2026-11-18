@@ -35,32 +35,58 @@
         <!-- 上段：食材フィールドの4分類表示 -->
         <section class="foodfield-section">
             <p class="field-title">食材フィールド</p>
-            <div class="field-cards-container">
-                <!-- 海 -->
-                <div class="field-card">
-                    <span class="field-name">海</span>
-                    <img src="${pageContext.request.contextPath}${not empty umiFieldCards ? umiFieldCards[0].imageUrl : '/img/default_card.png'}" alt="海">
-                    <span class="card-count">残: ${not empty umiFieldCards ? umiFieldCards.size() : '0'}枚</span>
-                </div>
-                <!-- 田畑 -->
-                <div class="field-card">
-                    <span class="field-name">田畑</span>
-                    <img src="${pageContext.request.contextPath}${not empty yamaFieldCards ? yamaFieldCards[0].imageUrl : '/img/default_card.png'}" alt="田畑">
-                    <span class="card-count">残: ${not empty yamaFieldCards ? yamaFieldCards.size() : '0'}枚</span>
-                </div>
-                <!-- 牧場 -->
-                <div class="field-card">
-                    <span class="field-name">牧場</span>
-                    <img src="${pageContext.request.contextPath}${not empty farmFieldCards ? farmFieldCards[0].imageUrl : '/img/default_card.png'}" alt="牧場">
-                    <span class="card-count">残: ${not empty farmFieldCards ? farmFieldCards.size() : '0'}枚</span>
-                </div>
-                <!-- 店 -->
-                <div class="field-card">
-                    <span class="field-name">店</span>
-                    <img src="${pageContext.request.contextPath}${not empty marketFieldCards ? marketFieldCards[0].imageUrl : '/img/default_card.png'}" alt="店">
-                    <span class="card-count">残: ${not empty marketFieldCards ? marketFieldCards.size() : '0'}枚</span>
-                </div>
-            </div>
+			<div class="field-cards-container">
+			
+			    <!-- 海 -->
+			    <div class="field-card">
+			        <span class="field-name">海</span>
+			
+			        <img src="${pageContext.request.contextPath}${sessionScope.player.foodFields[0].imageUrl}"
+			             alt="海">
+			
+			        <span class="card-count">
+			            残: ${fn:length(sessionScope.player.umi)}枚
+			        </span>
+			    </div>
+			
+			    <!-- 田畑 -->
+			    <div class="field-card">
+			        <span class="field-name">田畑</span>
+			
+			        <img src="${pageContext.request.contextPath}${sessionScope.player.foodFields[1].imageUrl}"
+			             alt="田畑">
+			
+			        <span class="card-count">
+			            残: ${fn:length(sessionScope.player.tahata)}枚
+			        </span>
+			    </div>
+			
+			    <!-- 牧場 -->
+			    <div class="field-card">
+			        <span class="field-name">牧場</span>
+			
+			        <img src="${pageContext.request.contextPath}${sessionScope.player.foodFields[2].imageUrl}"
+			             alt="牧場">
+			
+			        <span class="card-count">
+			            残: ${fn:length(sessionScope.player.bokuzyou)}枚
+			        </span>
+			    </div>
+			
+			    <!-- 店 -->
+			    <div class="field-card">
+			        <span class="field-name">店</span>
+			
+			        <img src="${pageContext.request.contextPath}${sessionScope.player.foodFields[3].imageUrl}"
+			             alt="店">
+			
+			        <span class="card-count">
+			            残: ${fn:length(sessionScope.player.mise)}枚
+			        </span>
+			    </div>
+			
+			</div>
+
         </section>
 
         <!-- 中段：なべエリア ＆ アクション選択ボタン -->
