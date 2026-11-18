@@ -146,7 +146,6 @@
             <div class="hand-header-row">
                 <p class="hand-title">手札</p>
             </div>
-
 			<div class="hand-content-row">
 			
 			    <div class="hand-cards-slot">
@@ -158,7 +157,7 @@
 			
 			                <c:choose>
 			
-			                    <!-- 表向きの食材カード -->
+			                    <%-- 表向きの食材カード --%>
 			                    <c:when test="${card.visible}">
 			
 			                        <img src="${pageContext.request.contextPath}${card.imageUrl}"
@@ -168,7 +167,7 @@
 			
 			                    </c:when>
 			
-			                    <!-- 裏向きの食材カード -->
+			                    <%-- 裏向きの食材カード --%>
 			                    <c:otherwise>
 			
 			                        <c:forEach var="field"
