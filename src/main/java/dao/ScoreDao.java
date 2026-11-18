@@ -48,6 +48,28 @@ public class ScoreDao {
 	        return statement.executeUpdate();
 	    }
 	}
+	
+	public Score findBestScore() throws SQLException {
+	    String sql = "SELECT game_id, total_score, title_id, created_at "
+	               + "FROM score "
+	               + "ORDER BY total_score DESC LIMIT 1";
+
+	    try (Connection connection = Database.getConnection();
+	         PreparedStatement statement = connection.prepareStatement(sql);
+	         ResultSet resultSet = statement.executeQuery()) {
+
+	        if (resultSet.next()) {
+	            Score score = new Score();
+	            score.setGameId(resultSet.getString("game_id"));
+	            score.setTotalScore(resultSet.getInt("total_score"));
+	            score.setTitleId(resultSet.getInt("title_id"));
+	            score.setCreatedAt(resultSet.getTimestamp("created_at").toLocalDateTime());
+
+	            return score;
+	        }
+	    }
+	    return null;
+	}
 
 }
 

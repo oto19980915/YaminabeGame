@@ -3,9 +3,6 @@ package servlet;
 
 import java.io.IOException;
 import java.sql.SQLException;
-import java.util.Arrays;
-import java.util.Comparator;
-import java.util.Optional;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -35,18 +32,14 @@ public class GameServlet extends HttpServlet {
         }
 
         try {
-            // 現行DAOには最高点専用メソッドがないため、
-            // 取得済みの全戦績から最大を選ぶ
-            Score[] scores = new ScoreDao().findAll();
+            Score best = new ScoreDao().findBestScore();
 
-            Optional<Score> best = Arrays.stream(scores)
-                    .max(Comparator.comparingInt(Score::getTotalScore));
-
-            int bestScore = best.map(Score::getTotalScore).orElse(0);
+            int bestScore = 0;
             String bestTitle = "";
 
-            if (best.isPresent()) {
-                int titleId = best.get().getTitleId();
+            if (best != null) {
+                bestScore = best.getTotalScore();
+                int titleId = best.getTitleId();
 
                 for (Title title : new TitleDao().findAll()) {
                     if (title.getTitleId() == titleId) {

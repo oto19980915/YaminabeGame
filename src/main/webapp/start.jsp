@@ -36,11 +36,15 @@
                 <img src="img/back.jpg" alt="闇鍋のイラスト" class="nabe-img">
             </div>
 
-            <!-- スコア・称号エリア -->
-            <div class="score-area">
-                <p class="score-text">ベストスコア ： <span>〇〇</span> 点</p>
-                <p class="score-text">称 号 ： <span>孤高の鍋奉行</span></p>
-            </div>
+			 <!-- スコア・称号エリア -->
+			<div class="score-area">
+			    <p class="score-text">
+			        ベストスコア ： <span>${bestScore}</span> 点
+			    </p>
+			    <p class="score-text">
+			        称 号 ： <span>${bestTitle}</span>
+			    </p>
+			</div>
 
             <!-- ボタンエリア -->
             <div class="button-area">
