@@ -147,19 +147,66 @@
                 <p class="hand-title">手札</p>
             </div>
 
-            <div class="hand-content-row">
-                <div class="hand-cards-slot">
-                    <c:forEach var="card" items="${sessionScope.player.foodHand}">
-                        <div class="hand-card">
-                            <img src="${pageContext.request.contextPath}${card.imageUrl}" alt="${card.name}">
-                            <span>${card.name}</span>
-                        </div>
-                    </c:forEach>
-                    <c:forEach begin="1" end="${5 - fn:length(sessionScope.player.foodHand)}">
-                        <div class="card-slot"></div>
-                    </c:forEach>
-                </div>
-               
+			<div class="hand-content-row">
+			
+			    <div class="hand-cards-slot">
+			
+			        <!-- FoodHandの食材カードを表示 -->
+			        <c:forEach var="card" items="${sessionScope.player.foodHand}">
+			
+			            <div class="hand-card">
+			
+			                <c:choose>
+			
+			                    <!-- 表向きの食材カード -->
+			                    <c:when test="${card.visible}">
+			
+			                        <img src="${pageContext.request.contextPath}${card.imageUrl}"
+			                             alt="${card.name}">
+			
+			                        <span>${card.name}</span>
+			
+			                    </c:when>
+			
+			                    <!-- 裏向きの食材カード -->
+			                    <c:otherwise>
+			
+			                        <c:forEach var="field"
+			                                   items="${sessionScope.player.foodFields}">
+			
+			                            <c:if test="${field.fieldId == card.fieldId}">
+			
+			                                <img src="${pageContext.request.contextPath}${field.imageUrl}"
+			                                     alt="裏向きの食材カード">
+			
+			                            </c:if>
+			
+			                        </c:forEach>
+			
+			                    </c:otherwise>
+			
+			                </c:choose>
+			
+			            </div>
+			
+			        </c:forEach>
+			
+			        <!-- 5枚未満の場合は残りを空枠で表示 -->
+			        <c:if test="${fn:length(sessionScope.player.foodHand) < 5}">
+			
+			            <c:forEach begin="1"
+			                       end="${5 - fn:length(sessionScope.player.foodHand)}">
+			
+			                <div class="card-slot"></div>
+			
+			            </c:forEach>
+			
+			        </c:if>
+			
+			    </div>
+			
+			</div>
+
         </section>
 
     </main>

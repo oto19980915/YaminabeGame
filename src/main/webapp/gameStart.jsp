@@ -19,7 +19,7 @@
             <span class="target-score" style="margin-left: 20px;">目標スコア ${sessionScope.player.targetScore}点</span>
         </div>
         <nav class="common-nav">
-            <a href="howto.html" class="nav-link" target="_blank" rel="noopener noreferrer">あそびかた</a>
+            <a href="tutorial.html" class="nav-link" target="_blank" rel="noopener noreferrer">あそびかた</a>
             <span class="nav-separator">|</span>
             <a href="#" id="settings-link" class="nav-link">設定</a>
         </nav>
@@ -35,32 +35,58 @@
         <!-- 上段：食材フィールドの4分類表示 -->
         <section class="foodfield-section">
             <p class="field-title">食材フィールド</p>
-            <div class="field-cards-container">
-                <!-- 海 -->
-                <div class="field-card">
-                    <span class="field-name">海</span>
-                    <img src="${pageContext.request.contextPath}${not empty umiFieldCards ? umiFieldCards[0].imageUrl : '/img/default_card.png'}" alt="海">
-                    <span class="card-count">残: ${not empty umiFieldCards ? umiFieldCards.size() : '0'}枚</span>
-                </div>
-                <!-- 田畑 -->
-                <div class="field-card">
-                    <span class="field-name">田畑</span>
-                    <img src="${pageContext.request.contextPath}${not empty yamaFieldCards ? yamaFieldCards[0].imageUrl : '/img/default_card.png'}" alt="田畑">
-                    <span class="card-count">残: ${not empty yamaFieldCards ? yamaFieldCards.size() : '0'}枚</span>
-                </div>
-                <!-- 牧場 -->
-                <div class="field-card">
-                    <span class="field-name">牧場</span>
-                    <img src="${pageContext.request.contextPath}${not empty farmFieldCards ? farmFieldCards[0].imageUrl : '/img/default_card.png'}" alt="牧場">
-                    <span class="card-count">残: ${not empty farmFieldCards ? farmFieldCards.size() : '0'}枚</span>
-                </div>
-                <!-- 店 -->
-                <div class="field-card">
-                    <span class="field-name">店</span>
-                    <img src="${pageContext.request.contextPath}${not empty marketFieldCards ? marketFieldCards[0].imageUrl : '/img/default_card.png'}" alt="店">
-                    <span class="card-count">残: ${not empty marketFieldCards ? marketFieldCards.size() : '0'}枚</span>
-                </div>
-            </div>
+			<div class="field-cards-container">
+			
+			    <!-- 海 -->
+			    <div class="field-card">
+			        <span class="field-name">海</span>
+			
+			        <img src="${pageContext.request.contextPath}${sessionScope.player.foodFields[0].imageUrl}"
+			             alt="海">
+			
+			        <span class="card-count">
+			            残: ${fn:length(sessionScope.player.umi)}枚
+			        </span>
+			    </div>
+			
+			    <!-- 田畑 -->
+			    <div class="field-card">
+			        <span class="field-name">田畑</span>
+			
+			        <img src="${pageContext.request.contextPath}${sessionScope.player.foodFields[1].imageUrl}"
+			             alt="田畑">
+			
+			        <span class="card-count">
+			            残: ${fn:length(sessionScope.player.tahata)}枚
+			        </span>
+			    </div>
+			
+			    <!-- 牧場 -->
+			    <div class="field-card">
+			        <span class="field-name">牧場</span>
+			
+			        <img src="${pageContext.request.contextPath}${sessionScope.player.foodFields[2].imageUrl}"
+			             alt="牧場">
+			
+			        <span class="card-count">
+			            残: ${fn:length(sessionScope.player.bokuzyou)}枚
+			        </span>
+			    </div>
+			
+			    <!-- 店 -->
+			    <div class="field-card">
+			        <span class="field-name">店</span>
+			
+			        <img src="${pageContext.request.contextPath}${sessionScope.player.foodFields[3].imageUrl}"
+			             alt="店">
+			
+			        <span class="card-count">
+			            残: ${fn:length(sessionScope.player.mise)}枚
+			        </span>
+			    </div>
+			
+			</div>
+
         </section>
 
         <!-- 中段：なべエリア ＆ アクション選択ボタン -->
@@ -105,29 +131,28 @@
                 <p class="hand-title">手札</p>
             </div>
 
-            <div class="hand-content-row">
-                <div class="hand-cards-slot">
-                    <c:choose>
-                        <%-- 手札が5枚すべて揃ったかどうかでOPEN状態を切り替え (isAllOpenフラグまたは手札サイズが5枚の場合) --%>
-                        <c:when test="${fn:length(playerHand) >= 5 || isAllOpen == true}">
-                            <c:forEach var="card" items="${playerHand}">
-                                <div class="hand-card is-open">
-                                    <img src="${pageContext.request.contextPath}${card.imageUrl}" alt="${card.name}">
-                                    <span>${card.name}</span>
-                                </div>
-                            </c:forEach>
-                        </c:when>
-                        <c:otherwise>
-                            <%-- 初期状態や5枚未満のときは裏返し（グレーアウト）のカードスロットを5枚分常時表示 --%>
-                            <c:forEach begin="1" end="5">
-                                <div class="hand-card is-hidden">
-                                    <div class="card-back-pattern"></div>
-                                </div>
-                            </c:forEach>
-                        </c:otherwise>
-                    </c:choose>
-                </div>
-            </div>
+			<div class="hand-content-row">
+			    <div class="hand-cards-slot">
+			
+			        <!-- 取得済みの食材カードを表示 -->
+			        <c:forEach var="card" items="${playerHand}">
+			            <div class="hand-card is-open">
+			                <span>${card.name}</span>
+			            </div>
+			        </c:forEach>
+			
+			        <!-- 手札が5枚未満の場合、残りを空枠で表示 -->
+			        <c:if test="${fn:length(playerHand) < 5}">
+			            <c:forEach begin="1"
+			                       end="${5 - fn:length(playerHand)}">
+			                <div class="hand-card is-hidden">
+			                    <div class="card-back-pattern"></div>
+			                </div>
+			            </c:forEach>
+			        </c:if>
+			
+			    </div>
+			</div>
         </section>
 
     </main>
