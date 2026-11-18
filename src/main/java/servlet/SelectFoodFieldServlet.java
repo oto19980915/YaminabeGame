@@ -44,8 +44,8 @@ public class SelectFoodFieldServlet extends HttpServlet {
         Player p = (Player) session.getAttribute("player");
 
         // hiddenで送られたフィールドIDを取得
-        int foodFieldId = Integer.parseInt(
-                request.getParameter("foodFieldId"));
+        String value = request.getParameter("foodFieldId");
+        int foodFieldId = Integer.parseInt(value);
 
         // 食材を1枚取得
         GetFood getFood = new GetFood();
@@ -53,7 +53,7 @@ public class SelectFoodFieldServlet extends HttpServlet {
 
         // ゲーム画面へ戻る
         response.sendRedirect(
-                request.getContextPath() + "/gamestart.jsp");
+                request.getContextPath() + "/gameStart.jsp");
 	}
-
+    
 }

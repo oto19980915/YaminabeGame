@@ -29,14 +29,89 @@
         
         <!-- 上段：食材フィールド一覧 -->
         <section class="foodfield-section">
-            <p class="field-title">食材フィールド</p>
-            <div class="field-cards-container">
-                <div class="field-card"><span class="field-name">1</span></div>
-                <div class="field-card"><span class="field-name">2</span></div>
-                <div class="field-card"><span class="field-name">3</span></div>
-                <div class="field-card"><span class="field-name">4</span></div>
-            </div>
-        </section>
+        
+			<p class="field-title">食材フィールド</p>
+
+		    <!-- ラジオボタンと「はい」を同じフォームにする -->
+		    <form id="food-select-form"
+		          action="${pageContext.request.contextPath}/SelectFoodFieldServlet"
+		          method="post">
+		
+		        <div class="field-cards-container">
+			
+			            <!-- 海 -->
+			            <label class="field-card-label">
+			                <input type="radio" name="foodFieldId" value="1" required>
+			
+			                <div class="field-card">
+			                    <span class="field-name">海</span>
+			
+			                    <img src="${pageContext.request.contextPath}${sessionScope.player.foodFields[0].backImageUrl}"
+			                         alt="海">
+			
+			                    <span class="card-count">
+			                        残: ${fn:length(sessionScope.player.umi)}枚
+			                    </span>
+			                </div>
+			            </label>
+			
+			            <!-- 田畑 -->
+			            <label class="field-card-label">
+			                <input type="radio"
+			                       name="foodFieldId"
+			                       value="2">
+			
+			                <div class="field-card">
+			                    <span class="field-name">田畑</span>
+			
+			                    <img src="${pageContext.request.contextPath}${sessionScope.player.foodFields[1].backImageUrl}"
+			                         alt="田畑">
+			
+			                    <span class="card-count">
+			                        残: ${fn:length(sessionScope.player.tahata)}枚
+			                    </span>
+			                </div>
+			            </label>
+			
+			            <!-- 牧場 -->
+			            <label class="field-card-label">
+			                <input type="radio"
+			                       name="foodFieldId"
+			                       value="3">
+			
+			                <div class="field-card">
+			                    <span class="field-name">牧場</span>
+			
+			                    <img src="${pageContext.request.contextPath}${sessionScope.player.foodFields[2].backImageUrl}"
+			                         alt="牧場">
+			
+			                    <span class="card-count">
+			                        残: ${fn:length(sessionScope.player.bokuzyou)}枚
+			                    </span>
+			                </div>
+			            </label>
+			
+			            <!-- 店 -->
+			            <label class="field-card-label">
+			                <input type="radio"
+			                       name="foodFieldId"
+			                       value="4">
+			
+			                <div class="field-card">
+			                    <span class="field-name">店</span>
+			
+			                    <img src="${pageContext.request.contextPath}${sessionScope.player.foodFields[3].backImageUrl}"
+			                         alt="店">
+			
+			                    <span class="card-count">
+			                        残: ${fn:length(sessionScope.player.mise)}枚
+			                    </span>
+			                </div>
+		            	</label>
+		
+		        	</div>
+		    	</form>
+		</section>
 
         <!-- 中段：なべエリア ＆ メッセージ -->
         <section class="nabe-center-section">
@@ -53,14 +128,12 @@
 
             <!-- ② 添付画像のポップアップイメージ部分 -->
             <div id="select-confirm-popup" class="select-confirm-banner">
-                <span class="popup-label-take">食材を取る</span>
+                <span class="popup-label-take">食材</span>
                 <span class="popup-text">をとりますか？</span>
                 <!-- 「はい」をクリックすると、カードを手札に加えるサーブレットへ送信 -->
-                <form action="${pageContext.request.contextPath}/SelectFoodFieldServlet" method="post" style="display: inline;">
-                    <input type="hidden" name="foodFieldId" value="${selectedField}">
-                    <button type="submit" class="btn popup-yes-btn">はい</button>
-                </form>
+                <button type="submit" form="food-select-form" class="btn popup-yes-btn">はい</button>
             </div>
+
 
             <p class="action-message">
                 選択したフィールドから食材を取得します。
