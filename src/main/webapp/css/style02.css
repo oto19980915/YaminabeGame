@@ -398,3 +398,35 @@ body {
 .btn:hover {
     background-color: #4a4a4a;
 }
+/* selectSpell.jsp：手札の右にスペル選択を配置 */
+.hand-spell-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 290px;
+    gap: 20px;
+    align-items: start;
+    border-top: 1px dashed #443344;
+    padding-top: 15px;
+}
+.hand-spell-layout .hand-section { min-width: 0; border-top: none; padding-top: 0; }
+.hand-spell-layout .hand-cards-slot { width: 100%; }
+.spell-side-panel {
+    min-width: 0;
+    padding: 14px;
+    background: #24202b;
+    border: 1px solid #71637d;
+    border-radius: 10px;
+    color: white;
+}
+.spell-side-panel h2 { font-size: 1rem; margin: 0 0 12px; }
+.spell-options { display: flex; flex-direction: column; gap: 8px; }
+.spell-option { display: flex; align-items: flex-start; gap: 8px; background: #38313f; padding: 9px; border-radius: 6px; cursor: pointer; }
+.spell-option input { margin-top: 4px; accent-color: #8bc34a; }
+.spell-option-text { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.spell-option-text strong { font-size: 0.85rem; }
+.spell-option-text small { font-size: 0.75rem; line-height: 1.5; color: #e0d6e5; }
+.spell-use-btn { width: 100%; margin-top: 12px; padding: 10px; background: #555; border: 1px solid #888; border-radius: 5px; color: white; cursor: pointer; }
+.spell-back-link { display: inline-block; margin-top: 10px; color: #ddd; font-size: 0.85rem; }
+@media (max-width: 700px) {
+    .hand-spell-layout { grid-template-columns: 1fr; }
+    .spell-side-panel { width: auto; }
+}
