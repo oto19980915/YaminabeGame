@@ -41,8 +41,11 @@ public class TehudaSetup {
         TargetScore targetScore = new TargetScore();
         int target = targetScore.getTarget(p);
 
-        // Roundに目標点を設定
+        // Roundに目標点を設定（戦績計算用）
         round.setTarget(target);
+        
+        // Playerにも目標点を設定（セッションスコープ用）
+        p.setTargetScore(target);
 
         // ④ RoundをPlayerのroundResultsに追加
         if (p.getRoundResults() == null) {
