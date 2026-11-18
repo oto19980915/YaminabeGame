@@ -169,6 +169,7 @@
         </section>
 
     </main>
+    
 
     <!-- JavaScriptファイルの読み込み -->
     <script src="${pageContext.request.contextPath}/js/script.js"></script>
