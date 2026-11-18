@@ -116,7 +116,7 @@
 
         <!-- 中段：なべエリア ＆ メッセージ -->
         <section class="nabe-center-section">
-            <div class="nabe-status-text">なべのなかみ ${fn:length(playerHand)}/5</div>
+            <div class="nabe-status-text">なべのなかみ ${fn:length(sessionScope.player.foodHand)}/5</div>
             
             <div class="nabe-pot-container">
                 <div class="pot-graphic">
@@ -149,17 +149,17 @@
 
             <div class="hand-content-row">
                 <div class="hand-cards-slot">
-                    <c:forEach var="card" items="${playerHand}">
+                    <c:forEach var="card" items="${sessionScope.player.foodHand}">
                         <div class="hand-card">
-                            <img src="${pageContext.request.contextPath}${card.emoji}" alt="${card.name}">
+                            <img src="${pageContext.request.contextPath}${card.imageUrl}" alt="${card.name}">
                             <span>${card.name}</span>
                         </div>
                     </c:forEach>
-                    <c:forEach begin="1" end="${5 - fn:length(playerHand)}">
+                    <c:forEach begin="1" end="${5 - fn:length(sessionScope.player.foodHand)}">
                         <div class="card-slot"></div>
                     </c:forEach>
                 </div>
-                
+               
 <!-- スペルカードを使うボタン -->
                 <div class="spell-btn-area">
                     <form action="${pageContext.request.contextPath}/SelectActionServlet" method="get">
