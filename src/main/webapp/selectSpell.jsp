@@ -169,7 +169,7 @@
 					</form>
             	</div>
            	</div>
-
+ 
             <p class="action-message">
                 スペルカードを選択してください。
             </p>

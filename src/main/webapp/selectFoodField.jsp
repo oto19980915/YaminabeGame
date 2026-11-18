@@ -158,7 +158,7 @@
                         <div class="card-slot"></div>
                     </c:forEach>
                 </div>
-                
+               
 <!-- スペルカードを使うボタン -->
                 <div class="spell-btn-area">
                     <form action="${pageContext.request.contextPath}/SelectActionServlet" method="get">
