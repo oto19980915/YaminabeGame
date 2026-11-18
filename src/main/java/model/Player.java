@@ -128,7 +128,7 @@ public class Player {
     public int getTargetScore() {
         return targetScore;
     }
-
+ 
     public void setTargetScore(int targetScore) {
         this.targetScore = targetScore;
     }
