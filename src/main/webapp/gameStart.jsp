@@ -15,8 +15,8 @@
     <!-- 画面上部の共通レイアウト（ラウンド数、目標スコア、あそびかた・設定） -->
     <header class="game-header">
         <div class="header-left" style="position: absolute; left: 30px; top: 15px;">
-            <span class="round-display">ラウンド数 ${not empty roundCount ? roundCount : '1/3'}</span>
-            <span class="target-score" style="margin-left: 20px;">目標スコア ${not empty targetScore ? targetScore : 'OO'}点</span>
+            <span class="round-display">ラウンド数 ${sessionScope.player.roundNo}/3</span>
+            <span class="target-score" style="margin-left: 20px;">目標スコア ${sessionScope.player.targetScore}点</span>
         </div>
         <nav class="common-nav">
             <a href="howto.html" class="nav-link" target="_blank" rel="noopener noreferrer">あそびかた</a>
