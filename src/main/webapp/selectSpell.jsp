@@ -135,40 +135,40 @@
             <div class="spell-confirm-banner">
                 <div class="spell-desc-text">※ ここにスペルカードの説明 ※</div>
                 
-                <form action="${pageContext.request.contextPath}/ActionSpellcardServlet" method="post" id="spell-form">
-                    <div class="spell-cards-container">
-                        <c:choose>
-                            <c:when test="${not empty spellHand}">
-                                <c:forEach var="spell" items="${spellHand}" varStatus="status">
-                                    <label class="spell-card-option">
-                                        <input type="radio" name="spellID" value="${status.index}" ${status.first ? 'checked' : ''}>
-                                        <div class="spell-card-inner">
-                                            <span>${spell.name}</span>
-                                        </div>
-                                    </label>
-                                </c:forEach>
-                            </c:when>
-                            <c:otherwise>
-                                <!-- 仕様書（セクション3）に沿ったデフォルトのダミー選択肢 -->
-                                <label class="spell-card-option">
-                                    <input type="radio" name="spellID" value="0" checked>
-                                    <div class="spell-card-inner"><span>Spell 0</span></div>
-                                </label>
-                                <label class="spell-card-option">
-                                    <input type="radio" name="spellID" value="1">
-                                    <div class="spell-card-inner"><span>Spell 1</span></div>
-                                </label>
-                            </c:otherwise>
-                        </c:choose>
-                    </div>
-                    
-                    <div class="spell-hint-text">(カードをクリックして選択)</div>
-                    
-                    <div style="margin-top: 8px; text-align: center;">
-                        <button type="submit" class="btn spell-use-btn">使う</button>
-                    </div>
-                </form>
-            </div>
+					<form action="${pageContext.request.contextPath}/ActionSpellcardServlet"
+					      method="post" id="spell-form">
+					
+					    <div class="spell-cards-container">
+					
+					        <c:forEach var="spell" items="${spellHand}">
+					
+					            <c:if test="${not empty spell}">
+					                <label class="spell-card-option">
+					
+					                    <input type="radio"
+					                           name="spellID"
+					                           value="${spell.spellId}"
+					                           required>
+					
+					                    <div class="spell-card-inner">
+					                        <span>${spell.name}</span>
+					                        <span>${spell.description}</span>
+					                    </div>
+					
+					                </label>
+					            </c:if>
+					
+					        </c:forEach>
+					
+			    		</div>
+					
+					    <button type="submit" class="btn spell-use-btn">
+					        使う
+					    </button>
+					
+					</form>
+            	</div>
+           	</div>
 
             <p class="action-message">
                 スペルカードを選択してください。
@@ -185,7 +185,7 @@
                 <div class="hand-cards-slot">
                     <c:choose>
                         <c:when test="${not empty playerHand}">
-                            <c:forEach var="card" items="${playerHand}">
+                            <c:forEach var="card" items="${sessionScope.player.foodHand}">
                                 <div class="hand-card">
                                     <img src="${pageContext.request.contextPath}${card.emoji}" alt="${card.name}">
                                     <span>${card.name}</span>

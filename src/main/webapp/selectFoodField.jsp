@@ -46,7 +46,7 @@
 			                <div class="field-card">
 			                    <span class="field-name">海</span>
 			
-			                    <img src="${pageContext.request.contextPath}${sessionScope.player.foodFields[0].backImageUrl}"
+			                    <img src="${pageContext.request.contextPath}${sessionScope.player.foodFields[0].imageUrl}"
 			                         alt="海">
 			
 			                    <span class="card-count">
@@ -64,7 +64,7 @@
 			                <div class="field-card">
 			                    <span class="field-name">田畑</span>
 			
-			                    <img src="${pageContext.request.contextPath}${sessionScope.player.foodFields[1].backImageUrl}"
+			                    <img src="${pageContext.request.contextPath}${sessionScope.player.foodFields[1].imageUrl}"
 			                         alt="田畑">
 			
 			                    <span class="card-count">
@@ -82,7 +82,7 @@
 			                <div class="field-card">
 			                    <span class="field-name">牧場</span>
 			
-			                    <img src="${pageContext.request.contextPath}${sessionScope.player.foodFields[2].backImageUrl}"
+			                    <img src="${pageContext.request.contextPath}${sessionScope.player.foodFields[2].imageUrl}"
 			                         alt="牧場">
 			
 			                    <span class="card-count">
@@ -100,7 +100,7 @@
 			                <div class="field-card">
 			                    <span class="field-name">店</span>
 			
-			                    <img src="${pageContext.request.contextPath}${sessionScope.player.foodFields[3].backImageUrl}"
+			                    <img src="${pageContext.request.contextPath}${sessionScope.player.foodFields[3].imageUrl}"
 			                         alt="店">
 			
 			                    <span class="card-count">
@@ -115,7 +115,7 @@
 
         <!-- 中段：なべエリア ＆ メッセージ -->
         <section class="nabe-center-section">
-            <div class="nabe-status-text">なべのなかみ ${fn:length(playerHand)}/5</div>
+            <div class="nabe-status-text">なべのなかみ ${fn:length(sessionScope.player.foodHand)}/5</div>
             
             <div class="nabe-pot-container">
                 <div class="pot-graphic">
@@ -148,13 +148,13 @@
 
             <div class="hand-content-row">
                 <div class="hand-cards-slot">
-                    <c:forEach var="card" items="${playerHand}">
+                    <c:forEach var="card" items="${sessionScope.player.foodHand}">
                         <div class="hand-card">
-                            <img src="${pageContext.request.contextPath}${card.emoji}" alt="${card.name}">
+                            <img src="${pageContext.request.contextPath}${card.imageUrl}" alt="${card.name}">
                             <span>${card.name}</span>
                         </div>
                     </c:forEach>
-                    <c:forEach begin="1" end="${5 - fn:length(playerHand)}">
+                    <c:forEach begin="1" end="${5 - fn:length(sessionScope.player.foodHand)}">
                         <div class="card-slot"></div>
                     </c:forEach>
                 </div>
