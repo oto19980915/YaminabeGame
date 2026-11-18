@@ -131,30 +131,28 @@
                 <p class="hand-title">手札</p>
             </div>
 
-
-<div class="hand-content-row">
-    <div class="hand-cards-slot">
-
-        <!-- 取得済みの食材カードを表示 -->
-        <c:forEach var="card" items="${playerHand}">
-            <div class="hand-card is-open">
-                <span>${card.name}</span>
-            </div>
-        </c:forEach>
-
-        <!-- 手札が5枚未満の場合、残りを空枠で表示 -->
-        <c:if test="${fn:length(playerHand) < 5}">
-            <c:forEach begin="1"
-                       end="${5 - fn:length(playerHand)}">
-                <div class="hand-card is-hidden">
-                    <div class="card-back-pattern"></div>
-                </div>
-            </c:forEach>
-        </c:if>
-
-    </div>
-</div>
-
+			<div class="hand-content-row">
+			    <div class="hand-cards-slot">
+			
+			        <!-- 取得済みの食材カードを表示 -->
+			        <c:forEach var="card" items="${playerHand}">
+			            <div class="hand-card is-open">
+			                <span>${card.name}</span>
+			            </div>
+			        </c:forEach>
+			
+			        <!-- 手札が5枚未満の場合、残りを空枠で表示 -->
+			        <c:if test="${fn:length(playerHand) < 5}">
+			            <c:forEach begin="1"
+			                       end="${5 - fn:length(playerHand)}">
+			                <div class="hand-card is-hidden">
+			                    <div class="card-back-pattern"></div>
+			                </div>
+			            </c:forEach>
+			        </c:if>
+			
+			    </div>
+			</div>
         </section>
 
     </main>
