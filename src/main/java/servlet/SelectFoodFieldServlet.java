@@ -1,3 +1,4 @@
+
 package servlet;
 
 import java.io.IOException;
@@ -14,46 +15,151 @@ import service.GetFood;
 
 @WebServlet("/SelectFoodFieldServlet")
 public class SelectFoodFieldServlet extends HttpServlet {
-	private static final long serialVersionUID = 1L;
 
+    private static final long serialVersionUID = 1L;
+
+    // 食材フィールド選択画面、ゲーム画面の表示
     @Override
-	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    protected void doGet(
+            HttpServletRequest request,
+            HttpServletResponse response)
+            throws ServletException, IOException {
 
-        // セッションからPlayerを取得
-        HttpSession session = request.getSession();
-        Player p = (Player) session.getAttribute("player");
+        HttpSession session = request.getSession(false);
 
-        // 4つの食材フィールドをJSPへ渡す
+        Player p = session == null
+                ? null
+                : (Player) session.getAttribute("player");
+
+        // Playerが存在しない場合はスタート画面へ
+        if (p == null) {
+            response.sendRedirect(
+                request.getContextPath() + "/start.jsp");
+            return;
+        }
+
+        String view = request.getParameter("view");
+
+        // 食材取得後にゲーム画面を表示
+        if ("game".equals(view)) {
+
+            setGameAttributes(request, p);
+
+            request.getRequestDispatcher("/gameStart.jsp")
+                   .forward(request, response);
+            return;
+        }
+
+        // 食材フィールド選択画面に渡すデータ
         request.setAttribute("Umi", p.getUmi());
         request.setAttribute("Tahata", p.getTahata());
         request.setAttribute("Bokuzyou", p.getBokuzyou());
         request.setAttribute("Mise", p.getMise());
 
-        // 食材フィールド選択画面へ遷移
+        request.setAttribute("playerHand", p.getFoodHand());
+
+        // selectFoodField.jspへ遷移
         request.getRequestDispatcher("/selectFoodField.jsp")
                .forward(request, response);
-	}
+    }
 
+    // 選択されたフィールドから食材を取得
     @Override
-	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    protected void doPost(
+            HttpServletRequest request,
+            HttpServletResponse response)
+            throws ServletException, IOException {
 
         request.setCharacterEncoding("UTF-8");
 
-        // セッションからPlayerを取得
-        HttpSession session = request.getSession();
-        Player p = (Player) session.getAttribute("player");
+        HttpSession session = request.getSession(false);
 
-        // hiddenで送られたフィールドIDを取得
-        String value = request.getParameter("foodFieldId");
-        int foodFieldId = Integer.parseInt(value);
+        Player p = session == null
+                ? null
+                : (Player) session.getAttribute("player");
+
+        // Playerが存在しない場合
+        if (p == null) {
+            response.sendRedirect(
+                request.getContextPath() + "/start.jsp");
+            return;
+        }
+
+        // JSPから送信されたフィールドIDを取得
+        String parameter = request.getParameter("foodFieldId");
+
+        int foodFieldId;
+
+        try {
+            foodFieldId = Integer.parseInt(parameter);
+
+        } catch (NumberFormatException e) {
+
+            response.sendError(
+                HttpServletResponse.SC_BAD_REQUEST,
+                "食材フィールドIDが不正です");
+            return;
+        }
+
+        // フィールドIDの範囲チェック
+        if (foodFieldId < 1 || foodFieldId > 4) {
+
+            response.sendError(
+                HttpServletResponse.SC_BAD_REQUEST,
+                "存在しない食材フィールドです");
+            return;
+        }
+
+        // 対象フィールドを取得
+        int remaining = switch (foodFieldId) {
+            case 1 -> p.getUmi().size();
+            case 2 -> p.getTahata().size();
+            case 3 -> p.getBokuzyou().size();
+            case 4 -> p.getMise().size();
+            default -> 0;
+        };
+
+        // フィールドが空の場合
+        if (remaining == 0) {
+
+            response.sendError(
+                HttpServletResponse.SC_BAD_REQUEST,
+                "選択したフィールドに食材がありません");
+            return;
+        }
 
         // 食材を1枚取得
         GetFood getFood = new GetFood();
         getFood.execute(p, foodFieldId);
 
-        // ゲーム画面へ戻る
+        // 更新されたPlayerをセッションに保存
+        session.setAttribute("player", p);
+
+        // ゲーム画面へリダイレクト
         response.sendRedirect(
-                request.getContextPath() + "/gameStart.jsp");
-	}
-    
+            request.getContextPath()
+            + "/SelectFoodFieldServlet?view=game");
+    }
+
+    // gameStart.jspに必要なデータを設定
+    private void setGameAttributes(
+            HttpServletRequest request, Player p) {
+
+        request.setAttribute("player", p);
+
+        // 各食材フィールド
+        request.setAttribute("umiFieldCards", p.getUmi());
+        request.setAttribute("yamaFieldCards", p.getTahata());
+        request.setAttribute("farmFieldCards", p.getBokuzyou());
+        request.setAttribute("marketFieldCards", p.getMise());
+
+        // 食材手札
+        request.setAttribute("playerHand", p.getFoodHand());
+
+        // スペルカード手札
+        request.setAttribute("spellHand", p.getSpellHand());
+
+        // 食材フィールド情報
+        request.setAttribute("foodFields", p.getFoodFields());
+    }
 }
