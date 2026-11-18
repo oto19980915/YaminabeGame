@@ -160,15 +160,6 @@
                     </c:forEach>
                 </div>
                
-<!-- スペルカードを使うボタン -->
-                <div class="spell-btn-area">
-                    <form action="${pageContext.request.contextPath}/SelectActionServlet" method="get">
-                        <input type="hidden" name="action" value="spell">
-                        <button type="submit" class="btn spell-btn" id="use-spell-btn">スペルカード<br>を使う</button>
-                    </form>
-                </div>
-
-            </div>
         </section>
 
     </main>
