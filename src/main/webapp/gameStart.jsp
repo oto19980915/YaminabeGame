@@ -7,7 +7,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>闇鍋～YAMINABE～ゲーム</title>
-    <!-- CSSファイルの読み込み（コンテキストパスを追加して確実に読み込ませる） -->
+    <!-- CSSファイルの読み込み -->
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style02.css">
 </head>
 <body>
@@ -21,7 +21,6 @@
         <nav class="common-nav">
             <a href="howto.html" class="nav-link" target="_blank" rel="noopener noreferrer">あそびかた</a>
             <span class="nav-separator">|</span>
-            <!-- JavaScriptで別ウィンドウを開く設定リンク -->
             <a href="#" id="settings-link" class="nav-link">設定</a>
         </nav>
     </header>
@@ -33,38 +32,38 @@
 
     <main class="game-container">
         
-        <!-- 上段：食材フィールドの4分類表示（この時点では選択しない） -->
+        <!-- 上段：食材フィールドの4分類表示 -->
         <section class="foodfield-section">
             <p class="field-title">食材フィールド</p>
             <div class="field-cards-container">
                 <!-- 海 -->
                 <div class="field-card">
                     <span class="field-name">海</span>
-                    <img src="${pageContext.request.contextPath}${not empty umiFieldCards ? umiFieldCards[0].imageUrl : 'img/default_card.png'}" alt="海">
+                    <img src="${pageContext.request.contextPath}${not empty umiFieldCards ? umiFieldCards[0].imageUrl : '/img/default_card.png'}" alt="海">
                     <span class="card-count">残: ${not empty umiFieldCards ? umiFieldCards.size() : '0'}枚</span>
                 </div>
                 <!-- 田畑 -->
                 <div class="field-card">
                     <span class="field-name">田畑</span>
-                    <img src="${pageContext.request.contextPath}${not empty yamaFieldCards ? yamaFieldCards[0].imageUrl : 'img/default_card.png'}" alt="田畑">
+                    <img src="${pageContext.request.contextPath}${not empty yamaFieldCards ? yamaFieldCards[0].imageUrl : '/img/default_card.png'}" alt="田畑">
                     <span class="card-count">残: ${not empty yamaFieldCards ? yamaFieldCards.size() : '0'}枚</span>
                 </div>
                 <!-- 牧場 -->
                 <div class="field-card">
                     <span class="field-name">牧場</span>
-                    <img src="${pageContext.request.contextPath}${not empty farmFieldCards ? farmFieldCards[0].imageUrl : 'img/default_card.png'}" alt="牧場">
+                    <img src="${pageContext.request.contextPath}${not empty farmFieldCards ? farmFieldCards[0].imageUrl : '/img/default_card.png'}" alt="牧場">
                     <span class="card-count">残: ${not empty farmFieldCards ? farmFieldCards.size() : '0'}枚</span>
                 </div>
                 <!-- 店 -->
                 <div class="field-card">
                     <span class="field-name">店</span>
-                    <img src="${pageContext.request.contextPath}${not empty marketFieldCards ? marketFieldCards[0].imageUrl : 'img/default_card.png'}" alt="店">
+                    <img src="${pageContext.request.contextPath}${not empty marketFieldCards ? marketFieldCards[0].imageUrl : '/img/default_card.png'}" alt="店">
                     <span class="card-count">残: ${not empty marketFieldCards ? marketFieldCards.size() : '0'}枚</span>
                 </div>
             </div>
         </section>
 
-        <!-- 中段：なべエリア ＆ アクション選択ボタン（参考画像レイアウト準拠） -->
+        <!-- 中段：なべエリア ＆ アクション選択ボタン -->
         <section class="nabe-center-section">
             <div class="nabe-status-text">なべのなかみ ${fn:length(playerHand)}/5 枚です</div>
             
@@ -79,13 +78,13 @@
 
             <!-- 「食材カードを取る」＆「スペルカードを使う」の2つのボタンエリア -->
             <div class="action-buttons-row">
-                <!-- 食材カードを取るボタン (SelectActionServletへ action=food を送信) -->
+                <!-- 食材カードを取るボタン -->
                 <form action="${pageContext.request.contextPath}/SelectActionServlet" method="get" class="action-form-item">
                     <input type="hidden" name="action" value="food">
                     <button type="submit" class="btn action-btn">食材カードを取る</button>
                 </form>
 
-                <!-- スペルカードを使うボタン (SelectActionServletへ action=spell を送信) -->
+                <!-- スペルカードを使うボタン -->
                 <form action="${pageContext.request.contextPath}/SelectActionServlet" method="get" class="action-form-item">
                     <input type="hidden" name="action" value="spell">
                     <button type="submit" class="btn action-btn">スペルカードを使う</button>
@@ -100,7 +99,7 @@
             </p>
         </section>
 
-        <!-- 下段：手札エリア -->
+        <!-- 下段：手札エリア（初期は裏返し/グレーアウト、5枚揃ったらOPEN） -->
         <section class="hand-section">
             <div class="hand-header-row">
                 <p class="hand-title">手札</p>
@@ -109,26 +108,24 @@
             <div class="hand-content-row">
                 <div class="hand-cards-slot">
                     <c:choose>
-                        <c:when test="${not empty playerHand}">
+                        <%-- 手札が5枚すべて揃ったかどうかでOPEN状態を切り替え (isAllOpenフラグまたは手札サイズが5枚の場合) --%>
+                        <c:when test="${fn:length(playerHand) >= 5 || isAllOpen == true}">
                             <c:forEach var="card" items="${playerHand}">
-                                <div class="hand-card">
+                                <div class="hand-card is-open">
                                     <img src="${pageContext.request.contextPath}${card.imageUrl}" alt="${card.name}">
                                     <span>${card.name}</span>
                                 </div>
                             </c:forEach>
                         </c:when>
                         <c:otherwise>
-                            <!-- 5枚分のプレースホルダー（空スロット） -->
-                            <div class="card-slot"></div>
-                            <div class="card-slot"></div>
-                            <div class="card-slot"></div>
-                            <div class="card-slot"></div>
-                            <div class="card-slot"></div>
+                            <%-- 初期状態や5枚未満のときは裏返し（グレーアウト）のカードスロットを5枚分常時表示 --%>
+                            <c:forEach begin="1" end="5">
+                                <div class="hand-card is-hidden">
+                                    <div class="card-back-pattern"></div>
+                                </div>
+                            </c:forEach>
                         </c:otherwise>
                     </c:choose>
-                    <c:forEach begin="1" end="${5 - fn:length(playerHand)}">
-                        <div class="card-slot"></div>
-                    </c:forEach>
                 </div>
             </div>
         </section>
