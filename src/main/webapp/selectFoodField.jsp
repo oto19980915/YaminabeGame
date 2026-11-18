@@ -164,7 +164,7 @@
 			                             alt="${card.name}">
 			
 			                        <span>${card.name}</span>
-			
+
 			                    </c:when>
 			
 			                    <%-- 裏向きの食材カード --%>

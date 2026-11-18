@@ -55,6 +55,9 @@ public class MakeFoodField {
                         false
                 );
 
+                // DBから取得した画像パスを引き継ぐ
+                newCard.setImageUrl(card.getImageUrl());
+                
                 // fieldIdによって振り分け
                 switch (newCard.getFieldId()) {
 
