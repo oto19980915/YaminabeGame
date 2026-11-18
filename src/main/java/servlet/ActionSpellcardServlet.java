@@ -11,7 +11,9 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
+import beans.FoodCard;
 import beans.SpellCard;
+import dao.FoodCardDao;
 import model.Player;
 import service.EraseSpellcard;
 import service.GetFood;
@@ -40,10 +42,46 @@ public class ActionSpellcardServlet extends HttpServlet {
             return;
         }
 
-        // スペルカード手札をJSPに渡す
-        request.setAttribute("spellHand", p.getSpellHand());
-        request.setAttribute("playerHand", p.getFoodHand());
+        // スペルカード手札を取得
+        ArrayList<SpellCard> spellHand = p.getSpellHand();
 
+        // ID=1のスペルに設定された食材名を取得
+        String targetFoodName = null;
+
+        for (SpellCard spell : spellHand) {
+
+            if (spell != null && spell.getSpellId() == 1) {
+
+                int foodId = spell.getFoodId();
+
+                try {
+                    FoodCardDao foodCardDao = new FoodCardDao();
+                    FoodCard[] foodCards = foodCardDao.findAll();
+
+                    for (FoodCard food : foodCards) {
+
+                        if (food.getFoodId() == foodId) {
+                            targetFoodName = food.getName();
+                            break;
+                        }
+                    }
+
+                } catch (Exception e) {
+                    throw new ServletException(
+                        "スペル対象の食材名取得に失敗しました", e
+                    );
+                }
+
+                break;
+            }
+        }
+
+        // JSPへ渡す
+        request.setAttribute("spellHand", spellHand);
+        request.setAttribute("playerHand", p.getFoodHand());
+        request.setAttribute("targetFoodName", targetFoodName);
+
+        // selectSpell.jspへ遷移
         request.getRequestDispatcher("/selectSpell.jsp")
                .forward(request, response);
     }

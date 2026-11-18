@@ -185,8 +185,15 @@
                                     <input type="radio" name="spellID" value="${spell.spellId}" required>
                                     <span class="spell-option-text">
                                         <strong><c:out value="${spell.name}" /></strong>
-                                        <small><c:out value="${spell.description}" /></small>
-                                    </span>
+                                        <small><c:out value="${spell.description}" /></span>
+                                        
+                                        <%-- スペルID=1の場合だけ食材名を表示 --%>
+										<c:if test="${spell.spellId == 1 and not empty targetFoodName}">
+										    <strong class="target-food-name">
+										        今回の食材：<c:out value="${targetFoodName}" />
+										    </strong>
+										</c:if>
+										
                                 </label>
                             </c:if>
                         </c:forEach>
