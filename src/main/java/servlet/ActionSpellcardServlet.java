@@ -102,9 +102,6 @@ public class ActionSpellcardServlet extends HttpServlet {
                         request.getContextPath()
                         + "/gameStart.jsp");
             }
-                        
         }
-
 	}
-
 }
