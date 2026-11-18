@@ -20,6 +20,7 @@ public class Player {
     private ArrayList<Round> roundResults;
 
     private int roundNo;
+    private int targetScore;
     private int foodCount;
     private int selectedField;
     private boolean requestFood;
@@ -121,6 +122,15 @@ public class Player {
 
     public void setRoundNo(int roundNo) {
         this.roundNo = roundNo;
+    }
+    
+    // ラウンドの目標点数
+    public int getTargetScore() {
+        return targetScore;
+    }
+ 
+    public void setTargetScore(int targetScore) {
+        this.targetScore = targetScore;
     }
 
     // 食材数
