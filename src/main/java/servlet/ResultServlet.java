@@ -46,13 +46,35 @@ public class ResultServlet extends HttpServlet {
             return;
         }
 
-        // ② 今回のラウンド結果を作成
-        Round round = new Round();
-        round.setNumber(player.getRoundNo());
+        // 開始時に作成したRoundを結果確定時に更新する。
+        // 同じPOSTが再送信されても得点を重複確定しない。
+        Round round = null;
+        if (player.getRoundResults() != null) {
+            for (Round candidate : player.getRoundResults()) {
+                if (candidate.getNumber() == player.getRoundNo()) {
+                    round = candidate;
+                    break;
+                }
+            }
+        }
+        if (round == null) {
+            throw new ServletException("現在のラウンド情報が見つかりません");
+        }
 
-        // 食材手札をコピーして保存
-        round.setFoodHand(
-                new ArrayList<>(player.getFoodHand()));
+        Integer finalizedRound = (Integer) session.getAttribute("resultFinalizedRound");
+        if (session.getAttribute("resultFinalizedPlayer") == player
+                && finalizedRound != null && finalizedRound == player.getRoundNo()) {
+            showResult(request, response, round);
+            return;
+        }
+
+        if (player.getFoodHand() == null || player.getFoodHand().size() != 5) {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST,
+                    "食材カードが5枚になってから結果を確定してください");
+            return;
+        }
+
+        round.setFoodHand(new ArrayList<>(player.getFoodHand()));
 
         // ③ 必要なクラスを準備
         RoleDao roleDao = new RoleDao();
@@ -90,29 +112,10 @@ public class ResultServlet extends HttpServlet {
                     scoreService.achieved(score, target);
             round.setPassed(passed);
 
-            // ⑩ プレイヤーにラウンド結果を保存
-            boolean alreadyRegistered = false;
-
-            for (Round savedRound : player.getRoundResults()) {
-                if (savedRound.getNumber() == round.getNumber()) {
-                    alreadyRegistered = true;
-                    break;
-                }
-            }
-
-            if (!alreadyRegistered) {
-                player.getRoundResults().add(round);
-            }
-            // ⑪ JSPに表示する情報を渡す
-            request.setAttribute("round", round);
-            request.setAttribute("matchedRoles", matchedRoles);
-            request.setAttribute("score", score);
-            request.setAttribute("target", target);
-            request.setAttribute("passed", passed);
-
-            // ⑫ 結果画面へ遷移
-            request.getRequestDispatcher("/result.jsp")
-                    .forward(request, response);
+            // Roundは開始時に登録済みなので、新規追加しない。
+            session.setAttribute("resultFinalizedPlayer", player);
+            session.setAttribute("resultFinalizedRound", round.getNumber());
+            showResult(request, response, round);
 
         } catch (SQLException e) {
 
@@ -120,5 +123,16 @@ public class ResultServlet extends HttpServlet {
             throw new ServletException(
                     "役一覧の取得に失敗しました", e);
         }
+    }
+
+    private void showResult(HttpServletRequest request,
+                            HttpServletResponse response, Round round)
+            throws ServletException, IOException {
+        request.setAttribute("round", round);
+        request.setAttribute("matchedRoles", round.getRoles());
+        request.setAttribute("score", round.getScore());
+        request.setAttribute("target", round.getTarget());
+        request.setAttribute("passed", round.isPassed());
+        request.getRequestDispatcher("/result.jsp").forward(request, response);
     }
 }

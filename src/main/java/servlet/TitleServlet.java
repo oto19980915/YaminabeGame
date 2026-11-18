@@ -55,6 +55,16 @@ public class TitleServlet extends HttpServlet {
                     "ラウンド結果が存在しません");
         }
 
+        // 3ラウンドすべての結果が確定してから称号を表示する。
+        Integer finalizedRound = (Integer) session.getAttribute("resultFinalizedRound");
+        if (player.getRoundNo() != 3 || session.getAttribute("resultFinalizedPlayer") != player
+                || finalizedRound == null || finalizedRound != 3
+                || player.getRoundResults().size() != 3) {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST,
+                    "3ラウンドの結果確定後に称号を表示してください");
+            return;
+        }
+
         // ③ 必要なクラスを準備
         TitleDao titleDao = new TitleDao();
         TitleService titleService = new TitleService();
@@ -85,14 +95,19 @@ public class TitleServlet extends HttpServlet {
             player.setResulttitle(
                     achievedTitle.getName());
             
-            // ⑨ ゲーム結果をデータベースに保存
-			Score score = new Score();
-			score.setGameId(UUID.randomUUID().toString());
-			score.setTotalScore(totalScore);
-			score.setTitleId(achievedTitle.getTitleId());
-			score.setCreatedAt(LocalDateTime.now());
-			
-			new ScoreDao().insert(score);
+            // 同一セッション内で称号画面を更新しても結果を二重保存しない。
+            // 保存成功後にのみフラグを設定する。
+            synchronized (session) {
+                if (session.getAttribute("gameResultSavedPlayer") != player) {
+                    Score score = new Score();
+                    score.setGameId(UUID.randomUUID().toString());
+                    score.setTotalScore(totalScore);
+                    score.setTitleId(achievedTitle.getTitleId());
+                    score.setCreatedAt(LocalDateTime.now());
+                    new ScoreDao().insert(score);
+                    session.setAttribute("gameResultSavedPlayer", player);
+                }
+            }
             
 
             // ⑨ JSPへ表示情報を渡す
