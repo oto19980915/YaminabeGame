@@ -73,10 +73,12 @@
     <c:choose>
       <c:when test="${round.number lt 3}">
         <a class="yb-btn" href="${pageContext.request.contextPath}/title.jsp?preview=1">結果・称号を確認</a>
-        <form method="post" action="${pageContext.request.contextPath}/GameStartServlet">
-          <input type="hidden" name="action" value="nextRound">
-          <button class="yb-btn primary" type="submit">次のラウンドへ</button>
-        </form>
+        <c:if test="${passed}">
+          <form method="post" action="${pageContext.request.contextPath}/GameStartServlet">
+            <input type="hidden" name="action" value="nextRound">
+            <button class="yb-btn primary" type="submit">次のラウンドへ</button>
+          </form>
+        </c:if>
       </c:when>
       <c:otherwise>
         <a class="yb-btn primary" href="${pageContext.request.contextPath}/title">結果・称号を確認</a>
