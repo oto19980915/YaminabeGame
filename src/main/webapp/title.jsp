@@ -45,7 +45,7 @@
 <header class="yb-nav"><span class="sub"><c:choose><c:when test="${param.preview eq '1'}">ラウンド <c:out value="${displayRound}"/>/3　途中経過</c:when><c:when test="${displayRound lt 3}">ラウンド <c:out value="${displayRound}"/>/3　敗退・最終結果</c:when><c:otherwise>ラウンド 3/3　最終結果</c:otherwise></c:choose></span><nav class="right"><a href="${pageContext.request.contextPath}/tutorial.html" target="_blank" rel="noopener">あそびかた</a><span aria-hidden="true">|</span><a href="${pageContext.request.contextPath}/start.jsp">スタートへ</a></nav></header>
 
 <c:if test="${param.preview eq '1' and empty sessionScope.player}">
-  <c:redirect url="/start.jsp"/>
+  <c:redirect url="/start"/>
 </c:if>
 <main class="yb-stage">
   <div class="yb-eyebrow"><c:choose><c:when test="${param.preview eq '1'}">ROUND PROGRESS</c:when><c:otherwise>GAME COMPLETE</c:otherwise></c:choose></div>

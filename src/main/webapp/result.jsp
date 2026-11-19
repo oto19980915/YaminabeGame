@@ -26,7 +26,7 @@
 .yb-total{font-size:clamp(25px,4vw,40px);font-weight:900;margin:10px auto;color:#fff}.yb-title-name{font-size:clamp(24px,4.5vw,43px);font-weight:900;border-bottom:3px solid #e7dbbd;display:inline-block;margin:12px auto 18px;padding:0 16px 10px;text-shadow:0 4px 15px #000}.yb-finish{font-size:clamp(28px,4.5vw,50px);font-weight:900;margin:14px auto}
 @media(max-width:640px){.yb-stage{padding:26px 14px 24px;min-height:auto}.yb-foodcards{gap:12px;margin-top:34px}.yb-foodcard{border-width:2px}.yb-scoregrid{grid-template-columns:1fr}.yb-score-row{grid-template-columns:72px 1fr 75px;font-size:12px;padding:11px 9px}.yb-nav{padding:15px}.yb-nav .right{gap:8px}.yb-actions{justify-content:center}.yb-btn{width:100%}}
 </style></head><body class="yb-result"><div class="yb-background" aria-hidden="true"></div>
-<header class="yb-nav"><span class="sub">ラウンド ${round.number}/3　　目標スコア ${target}点</span><nav class="right"><a href="${pageContext.request.contextPath}/tutorial.html" target="_blank" rel="noopener">あそびかた</a><span aria-hidden="true">|</span><a href="${pageContext.request.contextPath}/start.jsp">スタートへ</a></nav></header>
+<header class="yb-nav"><span class="sub">ラウンド ${round.number}/3　　目標スコア ${target}点</span><nav class="right"><a href="${pageContext.request.contextPath}/tutorial.html" target="_blank" rel="noopener">あそびかた</a><span aria-hidden="true">|</span><a href="${pageContext.request.contextPath}/start">スタートへ</a></nav></header>
 
 <main class="yb-stage">
   <div class="yb-eyebrow">ROUND <c:out value="${round.number}" default="—" /> / 3</div>
