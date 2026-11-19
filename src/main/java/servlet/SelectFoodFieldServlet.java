@@ -37,6 +37,13 @@ public class SelectFoodFieldServlet extends HttpServlet {
                 request.getContextPath() + "/start.jsp");
             return;
         }
+        
+        // 手札が5枚以上の場合はアクションを禁止
+        if (p.getFoodHand().size() >= 5) {
+            response.sendRedirect(
+                request.getContextPath() + "/gameStart.jsp");
+            return;
+        }
 
         String view = request.getParameter("view");
 
@@ -82,6 +89,13 @@ public class SelectFoodFieldServlet extends HttpServlet {
         if (p == null) {
             response.sendRedirect(
                 request.getContextPath() + "/start.jsp");
+            return;
+        }
+        
+        // 手札が5枚以上の場合はアクションを禁止
+        if (p.getFoodHand().size() >= 5) {
+            response.sendRedirect(
+                request.getContextPath() + "/gameStart.jsp");
             return;
         }
 

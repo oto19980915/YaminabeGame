@@ -23,6 +23,22 @@ public class SelectActionServlet extends HttpServlet {
         HttpSession session = request.getSession();
         Player p = (Player) session.getAttribute("player");
 
+        // 一応、Playerが空っぽの時はstart.jspに戻る
+        if (p == null) {
+            response.sendRedirect(
+                request.getContextPath() + "/start.jsp");
+            return;
+        }
+
+        // 手札が5枚以上の場合はアクションを禁止
+        if (p.getFoodHand() != null
+                && p.getFoodHand().size() >= 5) {
+
+            response.sendRedirect(
+                request.getContextPath() + "/gameStart.jsp");
+            return;
+        }
+        
         // gamestart.jspから送られた操作を取得
         String action = request.getParameter("action");
 

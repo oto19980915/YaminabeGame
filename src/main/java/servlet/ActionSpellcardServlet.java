@@ -42,6 +42,13 @@ public class ActionSpellcardServlet extends HttpServlet {
             return;
         }
 
+        // 手札が5枚以上の場合はアクションを禁止
+        if (p.getFoodHand().size() >= 5) {
+            response.sendRedirect(
+                request.getContextPath() + "/gameStart.jsp");
+            return;
+        }
+        
         // スペルカード手札を取得
         ArrayList<SpellCard> spellHand = p.getSpellHand();
 
@@ -101,9 +108,17 @@ public class ActionSpellcardServlet extends HttpServlet {
                 ? null
                 : (Player) session.getAttribute("player");
 
+        // 一応、Playerが空っぽの時はstart.jspに戻る
         if (p == null) {
             response.sendRedirect(
                     request.getContextPath() + "/start.jsp");
+            return;
+        }
+        
+        // 手札が5枚以上の場合はアクションを禁止
+        if (p.getFoodHand().size() >= 5) {
+            response.sendRedirect(
+                request.getContextPath() + "/gameStart.jsp");
             return;
         }
 
