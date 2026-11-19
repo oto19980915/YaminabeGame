@@ -12,6 +12,14 @@
     </head>
 
     <body>
+    
+    <!-- ▼ 襖（ふすま）が開くアニメーション用エフェクト要素（ここに追加） ▼ -->
+    <div id="fusumaContainer" class="door-container">
+        <div class="door-left"></div>
+        <div class="door-right"></div>
+    </div>
+    
+    
 
         <!-- 画面上部の共通レイアウト（あそびかた・設定） -->
         <header class="game-header">
