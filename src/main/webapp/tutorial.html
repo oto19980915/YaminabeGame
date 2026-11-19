@@ -1,40 +1,272 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <title>闇鍋～YAMINABE～ゲーム</title>
-	<!-- CSSファイルの読み込み -->
-	<link rel="stylesheet" href="css/style01.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>闇鍋～YAMINABE～ゲーム｜あそびかた</title>
+
+    <link rel="stylesheet" href="css/style03.css">
+    <script src="js/tutorial.js" defer></script>
 </head>
+
 <body>
 
-<!-- 画面上部の共通レイアウト（あそびかた・設定） -->
-<header class="game-header"></header>
+<header class="game-header">
+</header>
 
-<!-- メインコンテンツ -->
-    <main class="game-container">
+<main class="game-container">
 
-<!-- 背景のイラスト -->
-		<div class="nabe-image-wrap">
-		<img src="img/room.jpg" alt="部屋の背景画像" class="nabe-img">
+    <!-- 背景画像 -->
+    <div class="nabe-image-wrap">
+        <img src="img/room.jpg" alt="部屋の背景画像" class="nabe-img">
+    </div>
+
+    <!-- 閉じるボタン -->
+    <a href="#" class="game-close-btn"
+       onclick="window.close(); return false;"
+       aria-label="閉じる">&times;</a>
+
+    <div class="tutorial-content">
+
+        <!-- ページタイトル -->
+        <div class="tutorial-heading">
+            <p class="tutorial-subtitle">闇鍋～YAMINABE～</p>
+            <h1>あそびかた</h1>
+            <p>ゲームの遊び方やルールを確認しよう！</p>
+        </div>
+
+        <!-- 上部タブメニュー -->
+        <nav class="tutorial-nav" aria-label="チュートリアルメニュー">
+
+            <a href="#intro" class="tutorial-tab active">
+                <span class="tab-icon">📖</span>
+                <span>まずは<br>ここから</span>
+            </a>
+
+            <a href="#rules" class="tutorial-tab">
+                <span class="tab-icon">📜</span>
+                <span>ゲームの<br>ルール</span>
+            </a>
+
+            <a href="#cards" class="tutorial-tab">
+                <span class="tab-icon">🍲</span>
+                <span>食材カード一覧<br>・役一覧</span>
+            </a>
+
+            <a href="#faq" class="tutorial-tab">
+                <span class="tab-icon">❓</span>
+                <span>よくある質問<br>（FAQ）</span>
+            </a>
+
+        </nav>
+
+
+        <!-- ================================= -->
+        <!-- ① まずはここから -->
+        <!-- ================================= -->
+
+        <section id="intro" class="tutorial-section">
+
+            <h2 class="section-title">
+                <span class="section-icon">📖</span>
+                まずはここから
+            </h2>
+
+            <p class="section-lead">
+                「闇鍋～YAMINABE～」へようこそ！
+            </p>
+
+            <p>
+                このゲームでは、食材カードを集めて闇鍋を作ります。
+                1ラウンドにつき5枚の食材カードを集め、
+                鍋の役を完成させて目標スコアの達成を目指しましょう！
+            </p>
+
+            <div class="intro-box">
+                <h3>ゲームの目的</h3>
+                <p>
+                    食材カードとスペルカードを上手に使い、
+                    高得点の闇鍋を完成させよう！
+                </p>
+            </div>
+
+        </section>
+		
+		<!-- ページトップへ戻る -->
+		<div class="back-to-top">
+		    <a href="#" id="backToTop">▲ ページトップへ戻る</a>
 		</div>
 
-<!-- メインコンテンツ右上の閉じるボタン -->
-		 <a href="#" class="game-close-btn" onclick="window.close(); return false;" aria-label="閉じる">&times;</a>
 
-<!-- ゲームの説明 -->     
-<p>このゲームは〇〇〇〇〇〇〇〇〇</p>
-<p>〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇</p>
-<p>〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇</p>
-<p>〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇</p>
+        <!-- ================================= -->
+        <!-- ② ゲームのルール -->
+        <!-- ================================= -->
 
-<!-- イラスト -->
-<!--
-<div class="nabe-image">
-<img src="img/op.gif" alt="">
-</div>
---> 
+        <section id="rules" class="tutorial-section">
+
+            <h2 class="section-title">
+                <span class="section-icon">📜</span>
+                ゲームのルール
+            </h2>
+
+            <p class="section-lead">
+                ゲームの進め方を確認しよう！
+            </p>
+
+
+            <div class="rule-item">
+                <h3>① 食材フィールドを選ぼう</h3>
+                <p>
+                    食材は「海」「田畑」「牧場」「店」の
+                    4つのフィールドに分かれています。
+                    「食材カードを取る」を押して、
+                    好きなフィールドを選びましょう。
+                    選んだフィールドから食材カードを
+                    ランダムに1枚取得できます。
+                </p>
+            </div>
+
+
+            <div class="rule-item">
+                <h3>② 手札（集めた食材カード）を確認しよう</h3>
+                <p>
+                    取得した食材カードは、画面下の「手札」に追加されます。
+                    裏向きのカードは、まだ中身が分からない食材です。
+                    どんな食材が入っているか、③のスペルカードを
+                    使用して表示できます。
+                </p>
+            </div>
+
+
+            <div class="rule-item">
+                <h3>③ スペルカードを使おう</h3>
+                <p>
+                    スペルカードには、ゲームを有利に進める
+                    2種類の効果があります。
+                </p>
+
+                <ul>
+                    <li>
+                        <strong>オープン：</strong>
+                        裏向きの手札をすべて表向きにします。
+                        どんな食材を持っているか確認できます！
+                    </li>
+                    <li>
+                        <strong>取り寄せ：</strong>
+                        ラウンド開始時にランダムで指定された
+                        食材を1枚取得できます。
+                    </li>
+                </ul>
+            </div>
+
+
+            <div class="rule-item">
+                <h3>④ 5枚の食材カードを集めよう</h3>
+                <p>
+                    手札が5枚揃ったら、食材集めは終了です。
+                    「結果を見る」ボタンを押して、
+                    完成した闇鍋を確認しましょう！
+                </p>
+            </div>
+
+
+            <div class="rule-item">
+                <h3>⑤ 結果を確認しよう</h3>
+                <p>
+                    集めた5枚の食材カードによってスコアが決まります。
+                    完成した闇鍋のスコアと目標スコアを比較してみましょう。
+                    食材の組み合わせによっては、
+                    特別な鍋の役が成立するかもしれません！
+                    目標スコアに達成できなければ、
+                    そこでゲームが終了してしまいます。
+                </p>
+            </div>
+
+
+            <div class="rule-item">
+                <h3>⑥ 全3ラウンドに挑戦！</h3>
+                <p>
+                    ゲームは全部で3ラウンド。
+                    目標スコアはラウンドが進むごとに高くなります。
+                    食材カードとスペルを上手に使って鍋の役を揃え、
+                    高得点を目指しましょう！
+                </p>
+            </div>
+
+        </section>
+		
+		<!-- ページトップへ戻る -->
+		<div class="back-to-top">
+		    <a href="#" id="backToTop">▲ ページトップへ戻る</a>
+		</div>
+
+
+        <!-- ================================= -->
+        <!-- ③ 食材カード一覧・役一覧 -->
+        <!-- ================================= -->
+
+        <section id="cards" class="tutorial-section">
+
+            <h2 class="section-title">
+                <span class="section-icon">🍲</span>
+                食材カード一覧・役一覧
+            </h2>
+
+            <p class="section-lead">
+                食材カードの種類や、鍋の役を確認しよう！
+            </p>
+
+            <div class="coming-soon">
+                <p>食材カード一覧</p>
+                <span>今後追加予定</span>
+            </div>
+
+            <div class="coming-soon">
+                <p>鍋の役一覧</p>
+                <span>今後追加予定</span>
+            </div>
+
+        </section>
+		
+		
+		<!-- ページトップへ戻る -->
+		<div class="back-to-top">
+		    <a href="#" id="backToTop">▲ ページトップへ戻る</a>
+		</div>
+
+
+        <!-- ================================= -->
+        <!-- ④ よくある質問（FAQ） -->
+        <!-- ================================= -->
+
+        <section id="faq" class="tutorial-section">
+
+            <h2 class="section-title">
+                <span class="section-icon">❓</span>
+                よくある質問（FAQ）
+            </h2>
+
+            <p class="section-lead">
+                ゲームについての疑問はこちら！
+            </p>
+
+            <div class="coming-soon">
+                <p>よくある質問</p>
+                <span>今後追加予定</span>
+            </div>
+
+        </section>
+
+
+        <!-- ページトップへ戻る -->
+        <div class="back-to-top">
+            <a href="#" id="backToTop">▲ ページトップへ戻る</a>
+        </div>
+
+    </div>
 
 </main>
+
 </body>
 </html>

@@ -1,0 +1,412 @@
+
+@charset "UTF-8";
+
+/* =================================
+   全体設定
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #0b0b0b;
+    color: #ffffff;
+    font-family: "Helvetica Neue", Arial,
+        "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+    min-height: 100vh;
+}
+
+
+/* =================================
+   ヘッダー
+================================= */
+
+.game-header {
+    width: 100%;
+    padding: 15px 30px;
+}
+
+
+/* =================================
+   メインコンテンツ
+================================= */
+
+.game-container {
+    width: 90%;
+    max-width: 1100px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 30px 50px 60px;
+
+    background: radial-gradient(
+        circle,
+        rgba(60, 60, 60, 0.88) 0%,
+        rgba(15, 15, 15, 0.96) 70%,
+        #050505 100%
+    );
+
+    box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.9);
+    border-radius: 8px;
+
+    position: relative;
+}
+
+.tutorial-content {
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+
+/* =================================
+   背景画像
+================================= */
+
+.nabe-image-wrap {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.nabe-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+
+/* =================================
+   閉じるボタン
+================================= */
+
+.game-close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    z-index: 10;
+
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+
+    color: #ffffff;
+    text-decoration: none;
+
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 50%;
+
+    transition: 0.2s;
+}
+
+.game-close-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #ffcccc;
+}
+
+
+/* =================================
+   ページタイトル
+================================= */
+
+.tutorial-heading {
+    text-align: center;
+    padding: 20px 0 35px;
+}
+
+.tutorial-subtitle {
+    font-size: 0.9rem;
+    letter-spacing: 0.15em;
+    color: #cccccc;
+    margin-bottom: 5px;
+}
+
+.tutorial-heading h1 {
+    font-size: 2.3rem;
+    margin: 5px 0 10px;
+    text-shadow: 0 3px 5px rgba(0, 0, 0, 0.8);
+}
+
+.tutorial-heading p {
+    line-height: 1.8;
+}
+
+
+/* =================================
+   上部タブメニュー
+================================= */
+
+.tutorial-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+
+    padding: 12px 0 25px;
+
+    background: rgba(12, 12, 12, 0.94);
+    backdrop-filter: blur(8px);
+}
+
+.tutorial-tab {
+    min-height: 75px;
+    padding: 12px 5px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    color: #ffffff;
+    text-decoration: none;
+    text-align: center;
+
+    background: #303030;
+    border-radius: 7px;
+    border-bottom: 4px solid #666666;
+
+    font-size: 0.9rem;
+    font-weight: bold;
+    line-height: 1.5;
+
+    transition: 0.2s;
+}
+
+.tab-icon {
+    font-size: 1.4rem;
+}
+
+.tutorial-tab:hover {
+    background: #505050;
+    transform: translateY(-2px);
+}
+
+/* 選択中のタブ */
+
+.tutorial-tab.active {
+    background: #168eae;
+    border-bottom-color: #00c8ef;
+    color: #ffffff;
+}
+
+
+/* =================================
+   各説明セクション
+================================= */
+
+.tutorial-section {
+    padding: 35px 0 45px;
+
+    scroll-margin-top: 110px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 1.5rem;
+    margin: 0 0 25px;
+    padding-bottom: 10px;
+
+    border-bottom: 2px solid #00bde5;
+}
+
+.section-icon {
+    font-size: 1.5rem;
+}
+
+.section-lead {
+    font-weight: bold;
+    font-size: 1.05rem;
+    margin-bottom: 20px;
+}
+
+.tutorial-section p {
+    line-height: 2;
+    font-size: 0.95rem;
+}
+
+
+/* =================================
+   ゲーム概要
+================================= */
+
+.intro-box {
+    margin-top: 25px;
+    padding: 20px 25px;
+
+    background: rgba(0, 0, 0, 0.4);
+    border-left: 4px solid #00bde5;
+    border-radius: 5px;
+}
+
+.intro-box h3 {
+    margin-top: 0;
+    color: #5edcff;
+}
+
+
+/* =================================
+   ルール説明
+================================= */
+
+.rule-item {
+    margin: 20px 0;
+    padding: 20px 25px;
+
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 7px;
+    border-left: 3px solid #00bde5;
+}
+
+.rule-item h3 {
+    margin: 0 0 12px;
+    font-size: 1.1rem;
+    color: #ffffff;
+}
+
+.rule-item p {
+    margin-bottom: 0;
+}
+
+.rule-item ul {
+    padding-left: 25px;
+    line-height: 2;
+}
+
+.rule-item li {
+    margin-bottom: 10px;
+}
+
+
+/* =================================
+   追加予定コンテンツ
+================================= */
+
+.coming-soon {
+    margin: 20px 0;
+    padding: 30px;
+
+    text-align: center;
+
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px dashed #777777;
+    border-radius: 8px;
+}
+
+.coming-soon p {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin: 0 0 10px;
+}
+
+.coming-soon span {
+    color: #bbbbbb;
+    font-size: 0.85rem;
+}
+
+
+/* =================================
+   ページトップ
+================================= */
+
+.back-to-top {
+    text-align: center;
+    padding: 35px 0 10px;
+}
+
+.back-to-top a {
+    display: inline-block;
+    padding: 12px 25px;
+
+    color: #ffffff;
+    text-decoration: none;
+
+    background: #333333;
+    border-radius: 25px;
+
+    transition: 0.2s;
+}
+
+.back-to-top a:hover {
+    background: #168eae;
+}
+
+
+/* =================================
+   スマートフォン対応
+================================= */
+
+@media screen and (max-width: 700px) {
+
+    .game-container {
+        width: 96%;
+        padding: 20px 15px 40px;
+    }
+
+    .tutorial-heading h1 {
+        font-size: 1.7rem;
+    }
+
+    .tutorial-nav {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 7px;
+        padding: 10px 0 18px;
+    }
+
+    .tutorial-tab {
+        min-height: 60px;
+        font-size: 0.8rem;
+    }
+
+    .tab-icon {
+        font-size: 1.1rem;
+    }
+
+    .section-title {
+        font-size: 1.2rem;
+    }
+
+    .rule-item {
+        padding: 15px;
+    }
+
+    .tutorial-section {
+        scroll-margin-top: 160px;
+    }
+}
+
+@media screen and (max-width: 380px) {
+
+    .tutorial-tab {
+        font-size: 0.72rem;
+        gap: 4px;
+    }
+
+    .tab-icon {
+        font-size: 1rem;
+    }
+}
