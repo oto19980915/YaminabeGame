@@ -215,7 +215,7 @@ body {
     color: #e0d0e0;
 }
 
-/* --- 下段：手札エリア（result.jsp の .yb-foodcards / .yb-foodcard 準拠） --- */
+/* --- 下段：手札エリア（147 : 254 比率で5枚均等配置） --- */
 .hand-section {
     display: flex;
     flex-direction: column;
@@ -237,27 +237,31 @@ body {
     width: 100%;
 }
 
+/* 5枚のカード（147px × 5 + 16px × 4 = 799px を上限とし、画面幅に合わせて均等縮小） */
 .hand-cards-slot {
-    --yb-card-width: clamp(92px, calc((100% - 48px) / 5), 140px);
+    --yb-card-gap: 16px;
+    --yb-card-max-w: 147px;
+    --yb-card-ratio: 147 / 254;
     display: grid;
-    grid-template-columns: repeat(5, var(--yb-card-width));
-    gap: 12px;
-    margin: 10px auto 6px;
-    width: fit-content;
-    max-width: 100%;
-    overflow-x: auto;
-    justify-content: start;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--yb-card-gap);
+    margin: 8px auto;
+    width: 100%;
+    max-width: calc(var(--yb-card-max-w) * 5 + var(--yb-card-gap) * 4);
     align-items: stretch;
-    padding-bottom: 6px;
+}
+
+.hand-card,
+.card-slot {
+    box-sizing: border-box;
+    width: 100%;
+    aspect-ratio: var(--yb-card-ratio);
+    min-width: 0;
+    border-radius: 8px;
 }
 
 .hand-card {
-    box-sizing: border-box;
-    width: var(--yb-card-width);
-    aspect-ratio: 147 / 254;
-    height: auto;
     position: relative;
-    border-radius: 10px;
     overflow: hidden;
     background: linear-gradient(150deg, #7b7977, #333034);
     border: 2px solid #e5d8c0;
@@ -275,16 +279,20 @@ body {
     min-height: 0;
 }
 
+.hand-card .card-back-img {
+    object-fit: fill;
+}
+
 .hand-card .card-label {
     position: relative;
     z-index: 2;
     width: 100%;
     padding: 4px 6px;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 700;
     text-align: center;
     color: #ffffff;
-    background: rgba(10, 8, 12, 0.82);
+    background: rgba(10, 8, 12, 0.85);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -293,13 +301,14 @@ body {
 
 /* 5枚未満の空スロット */
 .card-slot {
-    box-sizing: border-box;
-    width: var(--yb-card-width);
-    aspect-ratio: 147 / 254;
-    height: auto;
-    border-radius: 10px;
-    border: 2px dashed rgba(255, 255, 255, 0.25);
-    background: rgba(255, 255, 255, 0.06);
+    border: 2px dashed rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.04);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #a99ea9;
+    font-size: clamp(1rem, 2.2vw, 1.4rem);
+    font-weight: 700;
 }
 
 /* 「結果を見る」ボタン */
@@ -461,7 +470,10 @@ body {
 
 @media (max-width: 640px) {
     .hand-cards-slot {
-        --yb-card-width: clamp(56px, calc((100% - 32px) / 5), 100px);
-        gap: 8px;
+        --yb-card-gap: 8px;
+    }
+    .hand-card .card-label {
+        font-size: 0.65rem;
+        padding: 3px 4px;
     }
 }
