@@ -142,10 +142,15 @@
 
             <!-- 「結果を見る」ボタン（押下することでJSにより表面のカード情報に一斉に切り替わる） -->
             <div class="result-button-container" style="margin-top: 15px; text-align: center;">
-                <button type="button" id="reveal-results-btn" class="btn result-btn" 
-                    <c:if test="${currentCount < 5}">disabled style="background-color: #333333; opacity: 0.5; cursor: not-allowed;"</c:if>>
-                    結果を見る
-                </button>
+            	<form action="${pageContext.request.contextPath}/result" method="post">
+			        <button type="submit"
+			                class="btn result-btn"
+			                <c:if test="${currentCount != 5}">
+			                    disabled
+			                </c:if>>
+			            結果を見る
+			        </button>
+		    	</form>
             </div>
         </section>
 
