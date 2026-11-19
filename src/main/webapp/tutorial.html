@@ -9,26 +9,20 @@
 <body>
 
 <!-- 画面上部の共通レイアウト（あそびかた・設定） -->
-<header class="game-header">
-    <nav class="common-nav">
-        <span class="nav-separator">|</span>
-        <!-- JavaScriptで別ウィンドウを開く設定リンク -->
-        <a href="#" id="settings-link" class="nav-link" target="_blank" >設定</a>
-    </nav>
-</header>
+<header class="game-header"></header>
 
 <!-- メインコンテンツ -->
     <main class="game-container">
 
-		<!-- 背景のイラスト -->
+<!-- 背景のイラスト -->
 		<div class="nabe-image-wrap">
 		<img src="img/room.jpg" alt="部屋の背景画像" class="nabe-img">
 		</div>
 
-		<!-- メインコンテンツ右上の閉じるボタン -->
-		    <a href="#" class="game-close-btn" onclick="window.close(); return false;" aria-label="閉じる">&times;</a>
+<!-- メインコンテンツ右上の閉じるボタン -->
+		 <a href="#" class="game-close-btn" onclick="window.close(); return false;" aria-label="閉じる">&times;</a>
 
-　　<!-- ゲームの説明 -->     
+<!-- ゲームの説明 -->     
 <p>このゲームは〇〇〇〇〇〇〇〇〇</p>
 <p>〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇</p>
 <p>〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇</p>
@@ -41,42 +35,6 @@
 </div>
 --> 
 
-
 </main>
-
-<!-- JavaScriptファイルの読み込み -->
-    <script src="script.js"></script>
-
-    <!-- ▼ ここから設定ポップアップ（モーダル）の追加 ▼ -->
-    <div id="settings-modal" class="modal" style="display: none;">
-        <div class="modal-content">
-            <span id="close-modal" class="close-btn">&times;</span>
-            <h2>画面設定</h2>
-            
-            <div class="setting-item">
-                <label for="font-size-range">文字の大きさ:</label>
-                <select id="font-size-select">
-                    <option value="small">小</option>
-                    <option value="medium" selected>中（標準）</option>
-                    <option value="large">大</option>
-                </select>
-            </div>
-
-            <div class="setting-item">
-                <label for="text-color-picker">文字の色:</label>
-                <input type="color" id="text-color-picker" value="#333333">
-            </div>
-
-            <div class="setting-item">
-                <label for="bg-color-picker">背景の色:</label>
-                <input type="color" id="bg-color-picker" value="#ffffff">
-            </div>
-
-            <div class="setting-buttons">
-                <button type="button" id="reset-settings" class="btn secondary-btn">リセット</button>
-            </div>
-        </div>
-    </div>
-    <!-- ▲ ここまで追加 ▲ -->
 </body>
 </html>
