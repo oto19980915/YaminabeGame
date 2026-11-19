@@ -145,10 +145,12 @@
                     </c:forEach>
 
                     <c:if test="${currentCount < 5}">
-                        <c:forEach begin="1" end="${5 - currentCount}">
-                            <div class="card-slot is-hidden" aria-hidden="true">?</div>
-                        </c:forEach>
-                    </c:if>
+				    	<c:forEach begin="1" end="${5 - currentCount}">
+					        <div class="hand-card is-hidden">
+					            <div class="card-back-pattern"></div>
+					        </div>
+					    </c:forEach>
+					</c:if>
                 </div>
             </div>
 
