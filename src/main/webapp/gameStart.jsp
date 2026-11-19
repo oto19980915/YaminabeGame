@@ -85,13 +85,23 @@
                 <!-- 食材カードを取るボタン -->
                 <form action="${pageContext.request.contextPath}/SelectActionServlet" method="get" class="action-form-item">
                     <input type="hidden" name="action" value="food">
-                    <button type="submit" class="btn action-btn">食材カードを取る</button>
+                    <button type="submit" class="btn action-btn"
+		                <c:if test="${currentCount >= 5}">
+		                    disabled
+		                </c:if>>
+		            	食材カードを取る
+		        	</button>
                 </form>
 
                 <!-- スペルカードを使うボタン -->
                 <form action="${pageContext.request.contextPath}/SelectActionServlet" method="get" class="action-form-item">
                     <input type="hidden" name="action" value="spell">
-                    <button type="submit" class="btn action-btn">スペルカードを使う</button>
+                    <button type="submit" class="btn action-btn"
+		                <c:if test="${currentCount >= 5}">
+		                    disabled
+		                </c:if>>
+		            	スペルカードを使う
+		        	</button>
                 </form>
             </div>
 
@@ -110,35 +120,49 @@
             </div>
 
             <div class="hand-content-row">
-                <div class="hand-cards-slot">
-                    <c:forEach var="card" items="${handCards}">
-                        <div class="hand-card card-item" 
-                             data-card-front="${pageContext.request.contextPath}${card.imageUrl}"
-                             data-card-name="${card.name}">
-                            <c:choose>
-                                <%-- 既にvisibleがtrueの場合は表面、そうでない場合はフィールド分類裏面（/img/fields/01_●●back.png）を表示 --%>
-                                <c:when test="${card.visible}">
-                                    <img src="${pageContext.request.contextPath}${card.imageUrl}" alt="${card.name}">
-                                    <span>${card.name}</span>
-                                </c:when>
-                                <c:otherwise>
-                                    <%-- 分類ごとのバック画像（fieldIdまたはfieldTypeIdを想定） --%>
-                                    <c:set var="targetFieldId" value="${not empty card.fieldId ? card.fieldId : card.fieldTypeId}" />
-                                    <img src="${pageContext.request.contextPath}/img/fields/01_${targetFieldId}back.png" alt="裏向きの食材カード">
-                                    <span style="display:none;">${card.name}</span>
-                                </c:otherwise>
-                            </c:choose>
-                        </div>
-                    </c:forEach>
-
-                    <!-- 5枚未満の場合は空枠を表示 -->
-                    <c:if test="${currentCount < 5}">
-                        <c:forEach begin="1" end="${5 - currentCount}">
-                            <div class="card-slot"></div>
+                    <div class="hand-cards-slot">
+                        <c:forEach var="card" items="${sessionScope.player.foodHand}">
+                            <div class="hand-card">
+				                <c:choose>
+				
+				                    <%-- 表向きの食材カード --%>
+				                    <c:when test="${card.visible}">
+				
+				                        <img src="${pageContext.request.contextPath}${card.imageUrl}"
+				                             alt="${card.name}">
+				
+				                        <span>${card.name}</span>
+	
+				                    </c:when>
+				
+				                    <%-- 裏向きの食材カード --%>
+				                    <c:otherwise>
+				
+				                        <c:forEach var="field"
+				                                   items="${sessionScope.player.foodFields}">
+				
+				                            <c:if test="${field.fieldId == card.fieldId}">
+				
+				                                <img src="${pageContext.request.contextPath}${field.imageUrl}"
+				                                     alt="裏向きの食材カード">
+				
+				                            </c:if>
+				
+				                        </c:forEach>
+				
+				                    </c:otherwise>
+				
+				                </c:choose>
+			
+			            	</div>
                         </c:forEach>
-                    </c:if>
+                        <c:if test="${fn:length(sessionScope.player.foodHand) < 5}">
+                            <c:forEach begin="1" end="${5 - fn:length(sessionScope.player.foodHand)}">
+                                <div class="hand-card is-hidden"><div class="card-back-pattern"></div></div>
+                            </c:forEach>
+                        </c:if>
+                    </div>
                 </div>
-            </div>
 
             <!-- 「結果を見る」ボタン（押下することでJSにより表面のカード情報に一斉に切り替わる） -->
             <div class="result-button-container" style="margin-top: 15px; text-align: center;">
