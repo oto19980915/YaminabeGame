@@ -20,6 +20,7 @@ body {
     box-sizing: border-box;
     display: flex;
     justify-content: flex-end;
+    position: relative;
 }
 
 .common-nav {
@@ -214,7 +215,7 @@ body {
     color: #e0d0e0;
 }
 
-/* --- 手札エリア ＆ カード・スロット用スタイル（result.jsp準拠） --- */
+/* --- 下段：手札エリア（result.jsp の .yb-foodcards / .yb-foodcard 準拠） --- */
 .hand-section {
     display: flex;
     flex-direction: column;
@@ -237,19 +238,19 @@ body {
 }
 
 .hand-cards-slot {
+    --yb-card-width: clamp(92px, calc((100% - 48px) / 5), 140px);
     display: grid;
     grid-template-columns: repeat(5, var(--yb-card-width));
-    --yb-card-width: clamp(90px, calc((100% - 48px) / 5), 135px);
     gap: 12px;
-    margin: 6px auto 0;
+    margin: 10px auto 6px;
     width: fit-content;
     max-width: 100%;
     overflow-x: auto;
-    justify-content: center;
+    justify-content: start;
+    align-items: stretch;
     padding-bottom: 6px;
 }
 
-/* 手札カード（画像カード表示） */
 .hand-card {
     box-sizing: border-box;
     width: var(--yb-card-width);
@@ -260,22 +261,37 @@ body {
     overflow: hidden;
     background: linear-gradient(150deg, #7b7977, #333034);
     border: 2px solid #e5d8c0;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7);
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.2s ease;
 }
 
-.hand-card img {
+.hand-card .card-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
+    flex: 1 1 auto;
+    min-height: 0;
 }
 
-/* 未取得の空スロット */
+.hand-card .card-label {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 4px 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-align: center;
+    color: #ffffff;
+    background: rgba(10, 8, 12, 0.82);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-sizing: border-box;
+}
+
+/* 5枚未満の空スロット */
 .card-slot {
     box-sizing: border-box;
     width: var(--yb-card-width);
@@ -284,6 +300,39 @@ body {
     border-radius: 10px;
     border: 2px dashed rgba(255, 255, 255, 0.25);
     background: rgba(255, 255, 255, 0.06);
+}
+
+/* 「結果を見る」ボタン */
+.result-button-container {
+    margin-top: 14px;
+    text-align: center;
+}
+
+.result-btn {
+    min-width: 170px;
+    padding: 11px 24px;
+    font-size: 0.98rem;
+    font-weight: 800;
+    background-color: #4a3c2b;
+    border: 1px solid #c2a77b;
+    color: #ffffff;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.result-btn:hover:not(:disabled) {
+    background-color: #645034;
+    transform: translateY(-1px);
+}
+
+.result-btn:disabled {
+    background-color: #333333;
+    border-color: #555555;
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
 }
 
 /* --- 設定モーダルウィンドウのスタイル --- */
