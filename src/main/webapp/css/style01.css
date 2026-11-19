@@ -289,35 +289,46 @@ body {
     box-shadow: inset 20px 0 35px rgba(0, 0, 0, 0.95);
 }
 
-/* 左の襖の引き手 */
+/* 左の襖の引き手（多重shadowによる真円二重枠・隆起感） */
 .door-left::after {
     content: "";
     position: absolute;
     right: 15px;
     top: 50%;
     transform: translateY(-50%);
-    width: 16px;
-    height: 50px;
-    background: linear-gradient(135deg, #2b2b2b 0%, #3f3632 40%, #5c3a21 70%, #1f1f1f 100%);
-    border-radius: 3px;
-    box-shadow: inset 0 1px 2px rgba(255, 100, 50, 0.2), 0 3px 6px rgba(0, 0, 0, 0.9);
-    border: 1px solid #141414;
+    width: 38px;
+    height: 38px;
+    background: radial-gradient(circle at 35% 30%, #5c3a21 0%, #3f3632 45%, #2b2b2b 75%, #1f1f1f 100%);
+    border-radius: 50%;
+    border: 2px solid #141414;
+    box-shadow:
+        0 0 0 2px #1f1f1f,
+        0 0 0 3px #141414,
+        inset 0 1px 2px rgba(255, 100, 50, 0.2),
+        inset 0 -3px 5px rgba(0, 0, 0, 0.8),
+        0 4px 8px rgba(0, 0, 0, 0.9);
 }
 
-/* 右の襖の引き手 */
+/* 右の襖の引き手（多重shadowによる真円二重枠・隆起感） */
 .door-right::after {
     content: "";
     position: absolute;
     left: 15px;
     top: 50%;
     transform: translateY(-50%);
-    width: 16px;
-    height: 50px;
-    background: linear-gradient(135deg, #1f1f1f 0%, #5c3a21 30%, #3f3632 60%, #2b2b2b 100%);
-    border-radius: 3px;
-    box-shadow: inset 0 1px 2px rgba(255, 100, 50, 0.2), 0 3px 6px rgba(0, 0, 0, 0.9);
-    border: 1px solid #141414;
+    width: 38px;
+    height: 38px;
+    background: radial-gradient(circle at 65% 30%, #5c3a21 0%, #3f3632 45%, #2b2b2b 75%, #1f1f1f 100%);
+    border-radius: 50%;
+    border: 2px solid #141414;
+    box-shadow:
+        0 0 0 2px #1f1f1f,
+        0 0 0 3px #141414,
+        inset 0 1px 2px rgba(255, 100, 50, 0.2),
+        inset 0 -3px 5px rgba(0, 0, 0, 0.8),
+        0 4px 8px rgba(0, 0, 0, 0.9);
 }
+
 
 /* 開くときのアニメーションクラス */
 .door-container.open .door-left {
