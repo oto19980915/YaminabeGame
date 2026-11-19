@@ -1,0 +1,70 @@
+
+@startuml
+title YaminabeGame - ラウンド結果表示処理クラス図
+
+top to bottom direction
+
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam nodesep 45
+skinparam ranksep 60
+hide empty members
+
+package "servlet" {
+    class ResultServlet {
+        # doGet(request : HttpServletRequest, response : HttpServletResponse) : void
+        # doPost(request : HttpServletRequest, response : HttpServletResponse) : void
+        - showResult(request : HttpServletRequest, response : HttpServletResponse, round : Round) : void
+    }
+}
+
+package "service" {
+    class RoleService {
+        + findMatches(foodCards : List<FoodCard>, allRoles : List<Role>) : List<Role>
+    }
+
+    class ScoreService {
+        + calculate(roles : List<Role>) : int
+        + achieved(score : int, target : int) : boolean
+    }
+}
+
+package "dao" {
+    class RoleDao {
+        + findAll() : Role[]
+    }
+}
+
+package "model" {
+    class Player {
+        - roundNo : int
+        - foodHand : ArrayList<FoodCard>
+    }
+
+    class Round {
+        - number : int
+        - target : int
+        - score : int
+        - passed : boolean
+        - foodHand : ArrayList<FoodCard>
+        - roles : ArrayList<Role>
+    }
+
+    class TargetScore {
+        + getTarget(p : Player) : int
+    }
+}
+
+
+' ResultServletの依存関係
+ResultServlet ..down..> RoleService
+ResultServlet ..down..> ScoreService
+ResultServlet ..down..> RoleDao
+ResultServlet ..down..> TargetScore
+
+' ラウンド結果の保持
+ResultServlet ..down..> Round
+ResultServlet ..down..> Player
+
+@enduml
+

@@ -1,0 +1,75 @@
+
+@startuml
+title YaminabeGame - ゲームデータクラス図
+
+
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam nodesep 50
+skinparam ranksep 60
+hide empty methods
+
+
+package "model" {
+  class Player {
+    - foodFields : ArrayList<FoodField>
+    - foodHand : ArrayList<FoodCard>
+    - spellHand : ArrayList<SpellCard>
+    - roundNo : int
+    - targetScore : int
+    - foodCount : int
+    - selectedField : int
+    - requestFood : boolean
+    - resulttotal : int
+    - resulttitle : String
+  }
+
+  class Round {
+    - number : int
+    - target : int
+    - score : int
+    - passed : booleans
+    - foodHand : ArrayList<FoodCard>
+    - roles : ArrayList<Role>
+  }
+}
+
+package "beans" {
+  class FoodCard {
+    - foodId : int
+    - name : String
+    - imageUrl : String
+    - fieldId : int
+    - visible : boolean
+  }
+
+  class FoodField {
+    - fieldId : int
+    - name : String
+    - imageUrl : String
+  }
+
+  class SpellCard {
+    - spellId : int
+    - name : String
+    - description : String
+    - foodId : int
+  }
+
+  class Role {
+    - roleId : int
+    - name : String
+    - requiredIds : int[]
+    - score : int
+  }
+}
+
+Player --> FoodCard : foodHand
+Player --> SpellCard : spellHand
+Player --> FoodField : foodFields
+Player --> Round : roundResults
+
+Round --> FoodCard : foodHand
+Round --> Role : roles
+
+@enduml

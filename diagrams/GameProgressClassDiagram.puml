@@ -1,0 +1,82 @@
+
+@startuml
+title YaminabeGame - ゲーム進行処理クラス図
+
+top to bottom direction
+
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam nodesep 65
+skinparam ranksep 75
+hide empty members
+
+package "servlet" {
+
+    class SelectActionServlet {
+        # doGet(request : HttpServletRequest, response : HttpServletResponse) : void
+    }
+
+    class SelectFoodFieldServlet {
+        # doGet(request : HttpServletRequest, response : HttpServletResponse) : void
+        # doPost(request : HttpServletRequest, response : HttpServletResponse) : void
+        - setGameAttributes(request : HttpServletRequest, p : Player) : void
+    }
+
+    class ActionSpellcardServlet {
+        # doGet(request : HttpServletRequest, response : HttpServletResponse) : void
+        # doPost(request : HttpServletRequest, response : HttpServletResponse) : void
+    }
+}
+
+package "service" {
+
+    class GetFood {
+        + execute(p : Player, foodFieldId : int) : void
+        + executeByFoodId(p : Player, foodId : int) : void
+    }
+
+    class EraseSpellcard {
+        + execute(p : Player, spellCardId : int) : void
+    }
+}
+
+package "model" {
+
+    class Player {
+        - foodHand : ArrayList<FoodCard>
+        - spellHand : ArrayList<SpellCard>
+        - Umi : ArrayList<FoodCard>
+        - Tahata : ArrayList<FoodCard>
+        - Bokuzyou : ArrayList<FoodCard>
+        - Mise : ArrayList<FoodCard>
+        - selectedField : int
+    }
+}
+
+package "dao" {
+
+    class FoodCardDao {
+        + findAll() : FoodCard[]
+    }
+}
+
+
+' アクション選択による遷移
+SelectActionServlet ..> SelectFoodFieldServlet : food
+SelectActionServlet ..> ActionSpellcardServlet : spell
+
+' 食材取得処理
+SelectFoodFieldServlet ..> GetFood : execute()
+
+' スペル使用処理
+ActionSpellcardServlet ..> GetFood
+ActionSpellcardServlet ..> EraseSpellcard : execute()
+ActionSpellcardServlet ..> FoodCardDao : findAll()
+
+' Playerへの依存関係
+SelectFoodFieldServlet ..> Player
+ActionSpellcardServlet ..> Player
+GetFood ..> Player
+EraseSpellcard ..> Player
+@enduml
+
