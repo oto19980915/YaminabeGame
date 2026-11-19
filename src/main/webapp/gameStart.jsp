@@ -122,7 +122,7 @@
             <div class="hand-content-row">
                     <div class="hand-cards-slot">
                         <c:forEach var="card" items="${sessionScope.player.foodHand}">
-                            <div class="hand-card">
+                            <div class="hand-card card-item">
 				                <c:choose>
 				
 				                    <%-- 表向きの食材カード --%>
