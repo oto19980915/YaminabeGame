@@ -32,66 +32,44 @@
 
     <main class="game-container">
         
-        <!-- 上段：食材フィールドの4分類表示 -->
+        <!-- 上段：食材フィールドの4分類表示（選択不可） -->
         <section class="foodfield-section">
             <p class="field-title">食材フィールド</p>
-			<div class="field-cards-container">
-			
-			    <!-- 海 -->
-			    <div class="field-card">
-			        <span class="field-name">海</span>
-			
-			        <img src="${pageContext.request.contextPath}${sessionScope.player.foodFields[0].imageUrl}"
-			             alt="海">
-			
-			        <span class="card-count">
-			            残: ${fn:length(sessionScope.player.umi)}枚
-			        </span>
-			    </div>
-			
-			    <!-- 田畑 -->
-			    <div class="field-card">
-			        <span class="field-name">田畑</span>
-			
-			        <img src="${pageContext.request.contextPath}${sessionScope.player.foodFields[1].imageUrl}"
-			             alt="田畑">
-			
-			        <span class="card-count">
-			            残: ${fn:length(sessionScope.player.tahata)}枚
-			        </span>
-			    </div>
-			
-			    <!-- 牧場 -->
-			    <div class="field-card">
-			        <span class="field-name">牧場</span>
-			
-			        <img src="${pageContext.request.contextPath}${sessionScope.player.foodFields[2].imageUrl}"
-			             alt="牧場">
-			
-			        <span class="card-count">
-			            残: ${fn:length(sessionScope.player.bokuzyou)}枚
-			        </span>
-			    </div>
-			
-			    <!-- 店 -->
-			    <div class="field-card">
-			        <span class="field-name">店</span>
-			
-			        <img src="${pageContext.request.contextPath}${sessionScope.player.foodFields[3].imageUrl}"
-			             alt="店">
-			
-			        <span class="card-count">
-			            残: ${fn:length(sessionScope.player.mise)}枚
-			        </span>
-			    </div>
-			
-			</div>
-
+            <div class="field-cards-container">
+                <!-- 海 -->
+                <div class="field-card">
+                    <span class="field-name">海</span>
+                    <img src="${pageContext.request.contextPath}${not empty sessionScope.player.foodFields ? sessionScope.player.foodFields[0].imageUrl : (not empty umiFieldCards ? umiFieldCards[0].imageUrl : '/img/default_card.png')}" alt="海">
+                    <span class="card-count">残: ${not empty sessionScope.player.umi ? fn:length(sessionScope.player.umi) : (not empty umiFieldCards ? umiFieldCards.size() : '0')}枚</span>
+                </div>
+                <!-- 田畑 -->
+                <div class="field-card">
+                    <span class="field-name">田畑</span>
+                    <img src="${pageContext.request.contextPath}${not empty sessionScope.player.foodFields ? sessionScope.player.foodFields[1].imageUrl : (not empty yamaFieldCards ? yamaFieldCards[0].imageUrl : '/img/default_card.png')}" alt="田畑">
+                    <span class="card-count">残: ${not empty sessionScope.player.tahata ? fn:length(sessionScope.player.tahata) : (not empty yamaFieldCards ? yamaFieldCards.size() : '0')}枚</span>
+                </div>
+                <!-- 牧場 -->
+                <div class="field-card">
+                    <span class="field-name">牧場</span>
+                    <img src="${pageContext.request.contextPath}${not empty sessionScope.player.foodFields ? sessionScope.player.foodFields[2].imageUrl : (not empty farmFieldCards ? farmFieldCards[0].imageUrl : '/img/default_card.png')}" alt="牧場">
+                    <span class="card-count">残: ${not empty sessionScope.player.bokuzyou ? fn:length(sessionScope.player.bokuzyou) : (not empty farmFieldCards ? farmFieldCards.size() : '0')}枚</span>
+                </div>
+                <!-- 店 -->
+                <div class="field-card">
+                    <span class="field-name">店</span>
+                    <img src="${pageContext.request.contextPath}${not empty sessionScope.player.foodFields ? sessionScope.player.foodFields[3].imageUrl : (not empty marketFieldCards ? marketFieldCards[0].imageUrl : '/img/default_card.png')}" alt="店">
+                    <span class="card-count">残: ${not empty sessionScope.player.mise ? fn:length(sessionScope.player.mise) : (not empty marketFieldCards ? marketFieldCards.size() : '0')}枚</span>
+                </div>
+            </div>
         </section>
 
         <!-- 中段：なべエリア ＆ アクション選択ボタン -->
         <section class="nabe-center-section">
-            <div class="nabe-status-text">なべのなかみ ${fn:length(playerHand)}/5 枚です</div>
+            <c:set var="handCards" value="${not empty sessionScope.player.foodHand ? sessionScope.player.foodHand : playerHand}" />
+            <c:set var="currentCount" value="${not empty handCards ? fn:length(handCards) : 0}" />
+            <div class="nabe-status-text">
+                なべのなかみ ${currentCount}/5 枚です
+            </div>
             
             <div class="nabe-pot-container">
                 <div class="pot-graphic">
@@ -125,34 +103,50 @@
             </p>
         </section>
 
-        <!-- 下段：手札エリア（初期は裏返し/グレーアウト、5枚揃ったらOPEN） -->
+        <!-- 下段：手札エリア（5枚揃った時点では分類別back画像を表示し、「結果を見る」で表面に切り替え） -->
         <section class="hand-section">
             <div class="hand-header-row">
                 <p class="hand-title">手札</p>
             </div>
 
-			<div class="hand-content-row">
-			    <div class="hand-cards-slot">
-			
-			        <!-- 取得済みの食材カードを表示 -->
-			        <c:forEach var="card" items="${playerHand}">
-			            <div class="hand-card is-open">
-			                <span>${card.name}</span>
-			            </div>
-			        </c:forEach>
-			
-			        <!-- 手札が5枚未満の場合、残りを空枠で表示 -->
-			        <c:if test="${fn:length(playerHand) < 5}">
-			            <c:forEach begin="1"
-			                       end="${5 - fn:length(playerHand)}">
-			                <div class="hand-card is-hidden">
-			                    <div class="card-back-pattern"></div>
-			                </div>
-			            </c:forEach>
-			        </c:if>
-			
-			    </div>
-			</div>
+            <div class="hand-content-row">
+                <div class="hand-cards-slot">
+                    <c:forEach var="card" items="${handCards}">
+                        <div class="hand-card card-item" 
+                             data-card-front="${pageContext.request.contextPath}${card.imageUrl}"
+                             data-card-name="${card.name}">
+                            <c:choose>
+                                <%-- 既にvisibleがtrueの場合は表面、そうでない場合はフィールド分類裏面（/img/fields/01_●●back.png）を表示 --%>
+                                <c:when test="${card.visible}">
+                                    <img src="${pageContext.request.contextPath}${card.imageUrl}" alt="${card.name}">
+                                    <span>${card.name}</span>
+                                </c:when>
+                                <c:otherwise>
+                                    <%-- 分類ごとのバック画像（fieldIdまたはfieldTypeIdを想定） --%>
+                                    <c:set var="targetFieldId" value="${not empty card.fieldId ? card.fieldId : card.fieldTypeId}" />
+                                    <img src="${pageContext.request.contextPath}/img/fields/01_${targetFieldId}back.png" alt="裏向きの食材カード">
+                                    <span style="display:none;">${card.name}</span>
+                                </c:otherwise>
+                            </c:choose>
+                        </div>
+                    </c:forEach>
+
+                    <!-- 5枚未満の場合は空枠を表示 -->
+                    <c:if test="${currentCount < 5}">
+                        <c:forEach begin="1" end="${5 - currentCount}">
+                            <div class="card-slot"></div>
+                        </c:forEach>
+                    </c:if>
+                </div>
+            </div>
+
+            <!-- 「結果を見る」ボタン（押下することでJSにより表面のカード情報に一斉に切り替わる） -->
+            <div class="result-button-container" style="margin-top: 15px; text-align: center;">
+                <button type="button" id="reveal-results-btn" class="btn result-btn" 
+                    <c:if test="${currentCount < 5}">disabled style="background-color: #333333; opacity: 0.5; cursor: not-allowed;"</c:if>>
+                    結果を見る
+                </button>
+            </div>
         </section>
 
     </main>

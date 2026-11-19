@@ -99,4 +99,32 @@ document.addEventListener('DOMContentLoaded', () => {
             if (bgColorPicker) bgColorPicker.value = '#ffffff';
         });
     }
+
+    // 7. 「結果を見る」ボタン押下時のカード裏面 → 表面（カード画像・名称）への切り替え処理
+    const revealResultsBtn = document.getElementById('reveal-results-btn');
+    if (revealResultsBtn) {
+        revealResultsBtn.addEventListener('click', () => {
+            const cardItems = document.querySelectorAll('.card-item');
+            cardItems.forEach(item => {
+                const frontImgUrl = item.getAttribute('data-card-front');
+                const cardName = item.getAttribute('data-card-name');
+                const imgElement = item.querySelector('img');
+                const textElement = item.querySelector('span');
+
+                if (imgElement && frontImgUrl) {
+                    // 画像を表面（/img/cards/...）に切り替え
+                    imgElement.src = frontImgUrl;
+                }
+                if (textElement && cardName) {
+                    // カード名テキストを設定して表示
+                    textElement.textContent = cardName;
+                    textElement.style.display = 'block';
+                }
+            });
+            // ボタンを無効化
+            revealResultsBtn.disabled = true;
+            revealResultsBtn.style.opacity = '0.5';
+            revealResultsBtn.style.cursor = 'not-allowed';
+        });
+    }
 });
