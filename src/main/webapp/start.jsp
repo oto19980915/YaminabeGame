@@ -20,7 +20,6 @@
     </div>
     
     
-
         <!-- 画面上部の共通レイアウト（あそびかた・設定） -->
         <header class="game-header">
             <nav class="common-nav">
@@ -33,8 +32,6 @@
 
         <!-- メインコンテンツ -->
         <main class="game-container">
-        
-        
         
         
             <h1 class="game-title">闇鍋ゲーム</h1>

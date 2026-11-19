@@ -11,7 +11,6 @@
 <!-- 画面上部の共通レイアウト（あそびかた・設定） -->
 <header class="game-header">
     <nav class="common-nav">
-　　<a href="#" class="game-close-btn" onclick="window.close(); return false;" aria-label="閉じる">&times;</a>
         <span class="nav-separator">|</span>
         <!-- JavaScriptで別ウィンドウを開く設定リンク -->
         <a href="#" id="settings-link" class="nav-link" target="_blank" >設定</a>
@@ -21,14 +20,15 @@
 <!-- メインコンテンツ -->
     <main class="game-container">
 
-  
 		<!-- 背景のイラスト -->
 		<div class="nabe-image-wrap">
 		<img src="img/room.jpg" alt="部屋の背景画像" class="nabe-img">
 		</div>
 
+		<!-- メインコンテンツ右上の閉じるボタン -->
+		    <a href="#" class="game-close-btn" onclick="window.close(); return false;" aria-label="閉じる">&times;</a>
 
-<!-- ゲームの説明 -->     
+　　<!-- ゲームの説明 -->     
 <p>このゲームは〇〇〇〇〇〇〇〇〇</p>
 <p>〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇</p>
 <p>〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇</p>
