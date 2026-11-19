@@ -9,7 +9,7 @@
     <title>闇鍋～YAMINABE～ゲーム - 食材選択確認</title>
     <!-- CSSファイルの読み込み -->
 <link rel="stylesheet"
-      href="${pageContext.request.contextPath}/css/style02.css">      
+      href="css/style02.css">      
 </head>
 <body>
 
@@ -206,6 +206,6 @@
     </main>
 
     <!-- JavaScriptファイルの読み込み -->
-<script src="${pageContext.request.contextPath}/js/script.js"></script>
+<script src="js/script.js"></script>
 </body>
 </html>

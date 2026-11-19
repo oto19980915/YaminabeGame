@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>闇鍋～YAMINABE～ゲーム</title>
     <!-- CSSファイルの読み込み -->
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style02.css">
+    <link rel="stylesheet" href="css/style02.css">
 </head>
 <body>
 
@@ -169,7 +169,7 @@
     </main>
 
     <!-- JavaScriptファイルの読み込み -->
-    <script src="${pageContext.request.contextPath}/js/script.js"></script>
+    <script src="js/script.js"></script>
 
     <!-- ▼ 設定ポップアップ（モーダル） ▼ -->
     <div id="settings-modal" class="modal" style="display: none;">
