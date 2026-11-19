@@ -126,8 +126,8 @@
                             <c:choose>
                                 <%-- 表向きの食材カード --%>
                                 <c:when test="${card.visible}">
-                                    <img src="${pageContext.request.contextPath}${card.imageUrl}"
-                                         alt="${card.name}" class="card-img">
+                                    <img class="card-img" src="${pageContext.request.contextPath}${card.imageUrl}"
+                                         alt="${card.name}">
                                     <span class="card-label">${card.name}</span>
                                 </c:when>
 
@@ -135,8 +135,8 @@
                                 <c:otherwise>
                                     <c:forEach var="field" items="${sessionScope.player.foodFields}">
                                         <c:if test="${field.fieldId == card.fieldId}">
-                                            <img src="${pageContext.request.contextPath}${field.imageUrl}"
-                                                 alt="裏向きの食材カード" class="card-img card-back-img">
+                                            <img class="card-img card-back-img" src="${pageContext.request.contextPath}${field.imageUrl}"
+                                                 alt="裏向きの食材カード">
                                         </c:if>
                                     </c:forEach>
                                 </c:otherwise>
