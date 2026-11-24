@@ -11,7 +11,7 @@ import dao.FoodFieldDao;
 
 public class MakeFoodField {
 
-    public void execute(Player player) throws Exception {
+    public void execute(Player p) throws Exception {
 
 
     	// ① 食材フィールド情報を取得
@@ -85,11 +85,11 @@ public class MakeFoodField {
         }
 
         // ⑤ 全データの準備が完了したらPlayerを更新
-        player.setFoodFields(foodFields);
-        player.setUmi(Umi);
-        player.setTahata(Tahata);
-        player.setBokuzyou(Bokuzyou);
-        player.setMise(Mise);
+        p.setFoodFields(foodFields);
+        p.setUmi(Umi);
+        p.setTahata(Tahata);
+        p.setBokuzyou(Bokuzyou);
+        p.setMise(Mise);
     }
 }
 
