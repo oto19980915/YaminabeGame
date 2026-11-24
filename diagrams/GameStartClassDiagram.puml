@@ -22,7 +22,7 @@ package "model" {
 
     class TehudaSetup {
         + startGame(p : Player) : void
-        + startRound(p : Player, spell : SpellCard) : void
+        + startRound(p : Player) : void
     }
 
     class MakeFoodField {
