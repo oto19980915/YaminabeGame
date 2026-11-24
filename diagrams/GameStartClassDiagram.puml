@@ -1,0 +1,79 @@
+
+@startuml
+title YaminabeGame - ゲーム開始処理クラス図
+
+top to bottom direction
+
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam nodesep 55
+skinparam ranksep 65
+hide empty members
+
+package "servlet" {
+
+    class GameStartServlet {
+        # doPost(request : HttpServletRequest, response : HttpServletResponse) : void
+        # doGet(request : HttpServletRequest, response : HttpServletResponse) : void
+    }
+}
+
+package "model" {
+
+    class TehudaSetup {
+        + startGame(p : Player) : void
+        + startRound(p : Player, spell : SpellCard) : void
+    }
+
+    class MakeFoodField {
+        + execute(player : Player) : void
+    }
+
+    class RoundCount {
+        + next(p : Player) : void
+    }
+
+    class TargetScore {
+        - {static} TARGET_SCORES : int[]
+        + getTarget(p : Player) : int
+    }
+
+    class Player {
+        - foodHand : ArrayList<FoodCard>
+        - spellHand : ArrayList<SpellCard>
+        - roundNo : int
+        - targetScore : int
+    }
+
+    class Round {
+        - number : int
+        - target : int
+        - score : int
+        - passed : boolean
+    }
+}
+
+
+' GameStartServletの依存関係
+GameStartServlet ..> Player : 生成
+GameStartServlet ..> TehudaSetup : 呼び出し
+GameStartServlet ..> MakeFoodField : 呼び出し
+
+' TehudaSetupの依存関係
+TehudaSetup ..> RoundCount : next()
+TehudaSetup ..> TargetScore : getTarget()
+TehudaSetup ..> Player
+TehudaSetup ..> Round
+
+' Playerを操作するクラス
+RoundCount ..> Player
+TargetScore ..> Player
+MakeFoodField ..> Player
+
+' PlayerがRoundを保持
+Player --> Round : roundResults
+
+
+@enduml
+
+

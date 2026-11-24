@@ -55,15 +55,45 @@ public class TitleServlet extends HttpServlet {
                     "ラウンド結果が存在しません");
         }
 
-        // 3ラウンドすべての結果が確定してから称号を表示する。
+        // 確定済みのラウンド結果だけを対象とする。
         Integer finalizedRound = (Integer) session.getAttribute("resultFinalizedRound");
-        if (player.getRoundNo() != 3 || session.getAttribute("resultFinalizedPlayer") != player
-                || finalizedRound == null || finalizedRound != 3
-                || player.getRoundResults().size() != 3) {
+        if (session.getAttribute("resultFinalizedPlayer") != player
+                || finalizedRound == null
+                || finalizedRound != player.getRoundNo()) {
             response.sendError(HttpServletResponse.SC_BAD_REQUEST,
-                    "3ラウンドの結果確定後に称号を表示してください");
+                    "ラウンド結果を確定してから称号を確認してください");
             return;
         }
+
+        // 1・2ラウンドで目標未達なら敗退＝ゲーム終了。
+        // 3ラウンド目は達成・未達成に関わらずゲーム終了。
+        model.Round lastRound = null;
+        for (model.Round round : player.getRoundResults()) {
+            if (round.getNumber() == finalizedRound) {
+                lastRound = round;
+                break;
+            }
+        }
+        if (lastRound == null || lastRound.getFoodHand() == null
+                || lastRound.getFoodHand().size() != 5) {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST,
+                    "確定済みのラウンド結果がありません");
+            return;
+        }
+
+        boolean eliminated = !lastRound.isPassed();
+        boolean gameFinished = eliminated || finalizedRound == 3;
+        boolean previewRequested = "1".equals(request.getParameter("preview"));
+
+        // 達成後の途中経過だけ表示可能。ゲーム終了時は必ず正式な称号画面を表示する。
+        if (!gameFinished && !previewRequested) {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST,
+                    "ゲーム継続中は途中経過を確認してください");
+            return;
+        }
+        boolean preview = !gameFinished && previewRequested;
+        request.setAttribute("eliminated", eliminated);
+        request.setAttribute("finishedRound", finalizedRound);
 
         // ③ 必要なクラスを準備
         TitleDao titleDao = new TitleDao();
@@ -84,28 +114,35 @@ public class TitleServlet extends HttpServlet {
                     titleService.achieved(
                             totalScore, allTitles);
 
+            // 最低閾値を下回っても、登録済みの最下位称号を必ず付与する。
+            if (achievedTitle == null && !allTitles.isEmpty()) {
+                achievedTitle = allTitles.stream()
+                        .min(java.util.Comparator.comparingInt(Title::getMinimumScore))
+                        .orElse(null);
+            }
+
             // ⑦ 称号が決定できたか確認
             if (achievedTitle == null) {
                 throw new ServletException(
                         "該当する称号がありません");
             }
 
-            // ⑧ プレイヤーに累積得点と称号を保存
-            player.setResulttotal(totalScore);
-            player.setResulttitle(
-                    achievedTitle.getName());
-            
-            // 同一セッション内で称号画面を更新しても結果を二重保存しない。
-            // 保存成功後にのみフラグを設定する。
-            synchronized (session) {
-                if (session.getAttribute("gameResultSavedPlayer") != player) {
-                    Score score = new Score();
-                    score.setGameId(UUID.randomUUID().toString());
-                    score.setTotalScore(totalScore);
-                    score.setTitleId(achievedTitle.getTitleId());
-                    score.setCreatedAt(LocalDateTime.now());
-                    new ScoreDao().insert(score);
-                    session.setAttribute("gameResultSavedPlayer", player);
+            // ゲーム継続中は仮称号を表示するだけ。プレイヤー結果の確定・DB保存はしない。
+            if (!preview) {
+                player.setResulttotal(totalScore);
+                player.setResulttitle(achievedTitle.getName());
+
+                // 同一セッション内での再読込による二重登録を防ぐ。
+                synchronized (session) {
+                    if (session.getAttribute("gameResultSavedPlayer") != player) {
+                        Score score = new Score();
+                        score.setGameId(UUID.randomUUID().toString());
+                        score.setTotalScore(totalScore);
+                        score.setTitleId(achievedTitle.getTitleId());
+                        score.setCreatedAt(LocalDateTime.now());
+                        new ScoreDao().insert(score);
+                        session.setAttribute("gameResultSavedPlayer", player);
+                    }
                 }
             }
             

@@ -24,7 +24,7 @@ public class TehudaSetup {
     }
 
     // ラウンド開始時の処理
-    public void startRound(Player p, SpellCard spell)
+    public void startRound(Player p)
             throws Exception {
 
         // ① ラウンド数を更新

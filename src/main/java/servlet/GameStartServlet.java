@@ -88,7 +88,7 @@ public class GameStartServlet extends HttpServlet {
             makeFoodField.execute(player);
 
             // ④ ラウンド開始処理
-            tehudaSetup.startRound(player, null);
+            tehudaSetup.startRound(player);
 
 
             // ⑤ Player情報をセッションに保存

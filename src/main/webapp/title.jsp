@@ -41,15 +41,16 @@
 .yb-title-name{font-size:clamp(33px,5.6vw,61px);font-weight:900;line-height:1.3;border-bottom:3px solid #e7dbbd;display:inline-block;margin:13px auto 24px;padding:0 12px 11px;text-shadow:0 4px 15px #000}
 @media(max-width:650px){.yb-hand-row{grid-template-columns:1fr auto;gap:9px;padding:11px}.yb-hand-round{font-size:15px}.yb-hand-points{font-size:15px}.yb-handcards{grid-column:1 / -1;grid-row:2;justify-content:center}.yb-handcard{width:min(68px,calc((100% - 32px)/5))}.yb-scoreboard{gap:11px}.yb-title-name{margin-top:11px}}
 </style></head><body class="yb-result"><div class="yb-background" aria-hidden="true"></div>
-<header class="yb-nav"><span class="sub"><c:choose><c:when test="${param.preview eq '1'}">途中経過</c:when><c:otherwise>ラウンド 3/3　　最終結果</c:otherwise></c:choose></span><nav class="right"><a href="${pageContext.request.contextPath}/tutorial.html" target="_blank" rel="noopener">あそびかた</a><span aria-hidden="true">|</span><a href="${pageContext.request.contextPath}/start.jsp">スタートへ</a></nav></header>
+<c:set var="displayRound" value="${not empty player.roundResults ? fn:length(player.roundResults) : fn:length(sessionScope.player.roundResults)}" />
+<header class="yb-nav"><span class="sub"><c:choose><c:when test="${param.preview eq '1'}">ラウンド <c:out value="${displayRound}"/>/3　途中経過</c:when><c:when test="${displayRound lt 3}">ラウンド <c:out value="${displayRound}"/>/3　敗退・最終結果</c:when><c:otherwise>ラウンド 3/3　最終結果</c:otherwise></c:choose></span><nav class="right"><a href="${pageContext.request.contextPath}/tutorial.html" target="_blank" rel="noopener">あそびかた</a><span aria-hidden="true">|</span><a href="${pageContext.request.contextPath}/start.jsp">スタートへ</a></nav></header>
 
 <c:if test="${param.preview eq '1' and empty sessionScope.player}">
-  <c:redirect url="/start.jsp"/>
+  <c:redirect url="/start"/>
 </c:if>
 <main class="yb-stage">
   <div class="yb-eyebrow"><c:choose><c:when test="${param.preview eq '1'}">ROUND PROGRESS</c:when><c:otherwise>GAME COMPLETE</c:otherwise></c:choose></div>
   <h1 class="yb-heading">あなたの称号は？</h1>
-  <p class="yb-muted">3ラウンドの獲得得点</p>
+  <p class="yb-muted"><c:choose><c:when test="${displayRound lt 3}"><c:out value="${displayRound}"/>ラウンドまでの獲得得点</c:when><c:otherwise>3ラウンドの獲得得点</c:otherwise></c:choose></p>
   <div class="yb-scoreboard" aria-label="各ラウンドの手札と得点">
   <c:forEach var="r" items="${param.preview eq '1' ? sessionScope.player.roundResults : player.roundResults}">
     <div class="yb-hand-row">
@@ -100,8 +101,8 @@
     </c:forEach>
   </c:if>
   <p class="yb-total">合計 <c:choose><c:when test="${param.preview eq '1'}"><c:out value="${previewTotal}"/></c:when><c:otherwise><c:out value="${totalScore}" default="—"/></c:otherwise></c:choose><small>点</small></p>
-  <h2 class="yb-finish">獲得称号<c:if test="${param.preview eq '1'}">（3ラウンド終了後に確定）</c:if></h2>
-  <div class="yb-title-name"><c:choose><c:when test="${param.preview eq '1'}">未確定</c:when><c:otherwise><c:out value="${titleName}" default="称号未確定"/></c:otherwise></c:choose></div>
+  <h2 class="yb-finish"><c:choose><c:when test="${param.preview eq '1'}">現在の称号（暫定）</c:when><c:otherwise>獲得称号</c:otherwise></c:choose></h2>
+  <div class="yb-title-name"><c:out value="${titleName}" default="称号未確定"/></div>
   <div class="yb-actions">
     <c:if test="${param.preview eq '1'}"><a class="yb-btn" href="${pageContext.request.contextPath}/result">ラウンド結果へ戻る</a></c:if>
     <a class="yb-btn primary" href="${pageContext.request.contextPath}/start">スタート画面に戻る</a>
