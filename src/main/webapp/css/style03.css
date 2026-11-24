@@ -159,7 +159,7 @@ body {
     z-index: 100;
 
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 10px;
 
     padding: 12px 0 25px;
@@ -302,6 +302,7 @@ body {
 }
 
 
+
 /* =================================
    追加予定コンテンツ
 ================================= */
@@ -410,3 +411,98 @@ body {
         font-size: 1rem;
     }
 }
+
+/* =================================
+   食材カード一覧・役一覧
+================================= */
+
+.ingredient-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0 35px;
+}
+
+.ingredient-table,
+.role-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(0, 0, 0, 0.35);
+    font-size: 0.9rem;
+}
+
+.ingredient-table th,
+.ingredient-table td,
+.role-table th,
+.role-table td {
+    border: 1px solid #555;
+    padding: 10px;
+}
+
+.ingredient-table th,
+.ingredient-table td {
+    text-align: center;
+}
+
+/* フィールドごとの色 */
+
+.ingredient-table.sea th {
+    background: #245b80;
+}
+
+.ingredient-table.farm th {
+    background: #386b43;
+}
+
+.ingredient-table.ranch th {
+    background: #854556;
+}
+
+.ingredient-table.shop th {
+    background: #87531f;
+}
+
+/* 役一覧 */
+
+.role-table-wrap {
+    overflow-x: auto;
+    margin-bottom: 25px;
+}
+
+.role-table {
+    min-width: 480px;
+}
+
+.role-table th {
+    background: #333;
+    text-align: left;
+}
+
+.role-table td:nth-child(3),
+.role-table td:nth-child(4) {
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* プラス役の得点 */
+
+#cards .positive {
+    color: #86d9a1;
+    font-weight: bold;
+}
+
+/* マイナス役の得点 */
+
+#cards .negative {
+    color: #ff9292;
+    font-weight: bold;
+}
+
+/* スマートフォン対応 */
+
+@media screen and (max-width: 700px) {
+    .ingredient-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+

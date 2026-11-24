@@ -54,11 +54,6 @@
                 <span>食材カード一覧<br>・役一覧</span>
             </a>
 
-            <a href="#faq" class="tutorial-tab">
-                <span class="tab-icon">❓</span>
-                <span>よくある質問<br>（FAQ）</span>
-            </a>
-
         </nav>
 
 
@@ -206,59 +201,100 @@
         <!-- ③ 食材カード一覧・役一覧 -->
         <!-- ================================= -->
 
-        <section id="cards" class="tutorial-section">
+		<!--  食材カード一覧・役一覧 -->
+		<section id="cards" class="tutorial-section">
+		    <h2 class="section-title"><span class="section-icon">🍲</span> 食材カード一覧・役一覧</h2>
+		    <p class="section-lead">食材カードの種類や、鍋の役を確認しよう！</p>
+		    <h3>食材カード一覧（全20種類）</h3>
+		    <div class="ingredient-grid">
+		        <table class="ingredient-table sea">
+		            <thead><tr><th scope="col">海</th></tr></thead>
+		            <tbody>
+		                <tr><td>カニ</td></tr>
+		                <tr><td>エビ</td></tr>
+		                <tr><td>魚</td></tr>
+		                <tr><td>貝</td></tr>
+		                <tr><td>昆布</td></tr>
+		            </tbody>
+		        </table>
+		        <table class="ingredient-table farm">
+		            <thead><tr><th scope="col">田畑</th></tr></thead>
+		            <tbody>
+		                <tr><td>白菜</td></tr>
+		                <tr><td>大根</td></tr>
+		                <tr><td>きのこ</td></tr>
+		                <tr><td>じゃがいも</td></tr>
+		                <tr><td>ごはん</td></tr>
+		            </tbody>
+		        </table>
+		        <table class="ingredient-table ranch">
+		            <thead><tr><th scope="col">牧場</th></tr></thead>
+		            <tbody>
+		                <tr><td>牛肉</td></tr>
+		                <tr><td>豚肉</td></tr>
+		                <tr><td>卵</td></tr>
+		                <tr><td>牛乳</td></tr>
+		                <tr><td>チーズ</td></tr>
+		            </tbody>
+		        </table>
+		        <table class="ingredient-table shop">
+		            <thead><tr><th scope="col">店</th></tr></thead>
+		            <tbody>
+		                <tr><td>豆腐</td></tr>
+		                <tr><td>キムチ</td></tr>
+		                <tr><td>梅干し</td></tr>
+		                <tr><td>スパイス</td></tr>
+		                <tr><td>小麦粉</td></tr>
+		            </tbody>
+		        </table>
+		    </div>
+		    <h3>鍋の役一覧（全26種類）</h3>
+		    <h4 class="positive">プラス役</h4>
+		    <div class="role-table-wrap">
+		        <table class="role-table">
+		            <thead><tr><th scope="col">役名</th><th scope="col">必要な食材</th><th scope="col">枚数</th><th scope="col">得点</th></tr></thead>
+		            <tbody>
+		                <tr><td>ゆで卵</td><td>卵</td><td>1</td><td class="positive">+10</td></tr>
+		                <tr><td>ミルフィーユ鍋</td><td>白菜・豚肉</td><td>2</td><td class="positive">+25</td></tr>
+		                <tr><td>肉豆腐</td><td>牛肉・豆腐</td><td>2</td><td class="positive">+25</td></tr>
+		                <tr><td>だし巻き卵</td><td>卵・昆布</td><td>2</td><td class="positive">+20</td></tr>
+		                <tr><td>チーズオムレツ</td><td>チーズ・卵</td><td>2</td><td class="positive">+20</td></tr>
+		                <tr><td>湯豆腐</td><td>豆腐・昆布</td><td>2</td><td class="positive">+25</td></tr>
+		                <tr><td>ケイジャンシュリンプ</td><td>エビ・スパイス</td><td>2</td><td class="positive">+25</td></tr>
+		                <tr><td>サンマの塩焼き</td><td>魚・大根</td><td>2</td><td class="positive">+30</td></tr>
+		                <tr><td>おでん</td><td>大根・卵・昆布</td><td>3</td><td class="positive">+40</td></tr>
+		                <tr><td>エビフライ</td><td>エビ・卵・小麦粉</td><td>3</td><td class="positive">+40</td></tr>
+		                <tr><td>ムニエル</td><td>魚・小麦粉・スパイス</td><td>3</td><td class="positive">+50</td></tr>
+		                <tr><td>キムチ鍋</td><td>キムチ・豆腐・豚肉</td><td>3</td><td class="positive">+45</td></tr>
+		                <tr><td>カレーライス</td><td>スパイス・ごはん・じゃがいも・牛肉</td><td>4</td><td class="positive">+60</td></tr>
+		                <tr><td>お茶漬け</td><td>魚・梅干し・昆布・ごはん</td><td>4</td><td class="positive">+65</td></tr>
+		                <tr><td>クラムチャウダー</td><td>貝・牛乳・じゃがいも・きのこ</td><td>4</td><td class="positive">+60</td></tr>
+		                <tr><td>パエリア</td><td>ごはん・貝・豚肉・スパイス</td><td>4</td><td class="positive">+60</td></tr>
+		                <tr><td>チーズフォンデュ</td><td>チーズ・きのこ・牛乳・じゃがいも</td><td>4</td><td class="positive">+60</td></tr>
+		                <tr><td>クリームコロッケ</td><td>カニ・牛乳・小麦粉・卵</td><td>4</td><td class="positive">+75</td></tr>
+		                <tr><td>カニ鍋</td><td>カニ・白菜・豆腐・昆布</td><td>4</td><td class="positive">+95</td></tr>
+		                <tr><td>チヂミ</td><td>キムチ・小麦粉・チーズ・エビ</td><td>4</td><td class="positive">+60</td></tr>
+		                <tr><td>すき焼き</td><td>豆腐・白菜・牛肉・卵・きのこ</td><td>5</td><td class="positive">+80</td></tr>
+		            </tbody>
+		        </table>
+		    </div>
+		    <h4 class="negative">マイナス役</h4>
+		    <div class="role-table-wrap">
+		        <table class="role-table">
+		            <thead><tr><th scope="col">役名</th><th scope="col">必要な食材</th><th scope="col">枚数</th><th scope="col">得点</th></tr></thead>
+		            <tbody>
+		                <tr><td>時間経過</td><td>カニ</td><td>1</td><td class="negative">-10</td></tr>
+		                <tr><td>梅流し</td><td>梅干し・大根</td><td>2</td><td class="negative">-5</td></tr>
+		                <tr><td>胃袋の限界</td><td>ごはん・じゃがいも</td><td>2</td><td class="negative">-5</td></tr>
+		                <tr><td>激辛</td><td>スパイス・キムチ</td><td>2</td><td class="negative">-5</td></tr>
+		                <tr><td>異物</td><td>白菜・きのこ・貝</td><td>3</td><td class="negative">-5</td></tr>
+		            </tbody>
+		        </table>
+		    </div>
+		</section>
 
-            <h2 class="section-title">
-                <span class="section-icon">🍲</span>
-                食材カード一覧・役一覧
-            </h2>
 
-            <p class="section-lead">
-                食材カードの種類や、鍋の役を確認しよう！
-            </p>
-
-            <div class="coming-soon">
-                <p>食材カード一覧</p>
-                <span>今後追加予定</span>
-            </div>
-
-            <div class="coming-soon">
-                <p>鍋の役一覧</p>
-                <span>今後追加予定</span>
-            </div>
-
-        </section>
 		
-		
-		<!-- ページトップへ戻る -->
-		<div class="back-to-top">
-		    <a href="#" id="backToTop">▲ ページトップへ戻る</a>
-		</div>
-
-
-        <!-- ================================= -->
-        <!-- ④ よくある質問（FAQ） -->
-        <!-- ================================= -->
-
-        <section id="faq" class="tutorial-section">
-
-            <h2 class="section-title">
-                <span class="section-icon">❓</span>
-                よくある質問（FAQ）
-            </h2>
-
-            <p class="section-lead">
-                ゲームについての疑問はこちら！
-            </p>
-
-            <div class="coming-soon">
-                <p>よくある質問</p>
-                <span>今後追加予定</span>
-            </div>
-
-        </section>
-
-
         <!-- ページトップへ戻る -->
         <div class="back-to-top">
             <a href="#" id="backToTop">▲ ページトップへ戻る</a>
