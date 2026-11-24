@@ -66,12 +66,12 @@ SelectActionServlet ..> SelectFoodFieldServlet : food
 SelectActionServlet ..> ActionSpellcardServlet : spell
 
 ' 食材取得処理
-SelectFoodFieldServlet ..> GetFood : execute()
+SelectFoodFieldServlet ..> GetFood 
 
 ' スペル使用処理
 ActionSpellcardServlet ..> GetFood
-ActionSpellcardServlet ..> EraseSpellcard : execute()
-ActionSpellcardServlet ..> FoodCardDao : findAll()
+ActionSpellcardServlet ..> EraseSpellcard 
+ActionSpellcardServlet ..> FoodCardDao 
 
 ' Playerへの依存関係
 SelectFoodFieldServlet ..> Player

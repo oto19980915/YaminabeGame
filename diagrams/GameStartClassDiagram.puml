@@ -39,6 +39,10 @@ package "model" {
     }
 
     class Player {
+	    - Umi : ArrayList<FoodCard> 
+	    - Tahata : ArrayList<FoodCard> 
+	    - Bokuzyou : ArrayList<FoodCard> 
+	    - Mise:  ArrayList<FoodCard> 
         - foodHand : ArrayList<FoodCard>
         - spellHand : ArrayList<SpellCard>
         - roundNo : int
@@ -55,13 +59,13 @@ package "model" {
 
 
 ' GameStartServletの依存関係
-GameStartServlet ..> Player : 生成
-GameStartServlet ..> TehudaSetup : 呼び出し
-GameStartServlet ..> MakeFoodField : 呼び出し
+GameStartServlet ..> Player 
+GameStartServlet ..> TehudaSetup 
+GameStartServlet ..> MakeFoodField 
 
 ' TehudaSetupの依存関係
-TehudaSetup ..> RoundCount : next()
-TehudaSetup ..> TargetScore : getTarget()
+TehudaSetup ..> RoundCount 
+TehudaSetup ..> TargetScore 
 TehudaSetup ..> Player
 TehudaSetup ..> Round
 
@@ -71,7 +75,7 @@ TargetScore ..> Player
 MakeFoodField ..> Player
 
 ' PlayerがRoundを保持
-Player --> Round : roundResults
+Player --> Round 
 
 
 @enduml

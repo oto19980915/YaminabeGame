@@ -13,6 +13,10 @@ hide empty methods
 package "model" {
   class Player {
     - foodFields : ArrayList<FoodField>
+    - Umi : ArrayList<FoodCard> 
+    - Tahata : ArrayList<FoodCard> 
+    - Bokuzyou : ArrayList<FoodCard> 
+    - Mise:  ArrayList<FoodCard> 
     - foodHand : ArrayList<FoodCard>
     - spellHand : ArrayList<SpellCard>
     - roundNo : int
@@ -64,12 +68,12 @@ package "beans" {
   }
 }
 
-Player --> FoodCard : foodHand
-Player --> SpellCard : spellHand
-Player --> FoodField : foodFields
-Player --> Round : roundResults
+Player --> FoodCard 
+Player --> SpellCard 
+Player --> FoodField 
+Player --> Round 
 
-Round --> FoodCard : foodHand
-Round --> Role : roles
+Round --> FoodCard 
+Round --> Role 
 
 @enduml
