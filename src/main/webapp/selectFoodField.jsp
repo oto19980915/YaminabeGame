@@ -17,7 +17,7 @@
 <!-- 画面上部の共通レイアウト（あそびかた・設定） -->
     <header class="game-header">
         <nav class="common-nav">
-            <a href="howto.html" class="nav-link" target="_blank" rel="noopener noreferrer">あそびかた</a>
+            <a href="tutorial.html" class="nav-link" target="_blank" rel="noopener noreferrer">あそびかた</a>
             <span class="nav-separator">|</span>
             <!-- JavaScriptで別ウィンドウを開く設定リンク -->
             <a href="#" id="settings-link" class="nav-link">設定</a>
