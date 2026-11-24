@@ -7,6 +7,8 @@
     <head>
         <meta charset="UTF-8">
         <title>闇鍋～YAMINABE～ゲーム</title>
+        <!-- ファビコン表示-->
+        <link rel="icon" href="img/ico.png">
         <!-- CSSファイルの読み込み -->
 　　<link rel="stylesheet" href="css/style01.css">
     </head>
