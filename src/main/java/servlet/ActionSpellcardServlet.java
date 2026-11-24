@@ -184,11 +184,21 @@ public class ActionSpellcardServlet extends HttpServlet {
             getFood.executeByFoodId(p, foodId);
         }
 
-        // 使用したスペルカードを削除
+     // スペルカードの使用・削除
         EraseSpellcard eraseSpellcard =
                 new EraseSpellcard();
 
-        eraseSpellcard.execute(p, spellCardId);
+        boolean success = eraseSpellcard.execute(p, spellCardId);
+
+        // スペル0が使用できなかった場合
+        if (!success && spellCardId == 0) {
+
+            request.setAttribute("message",
+                    "裏向きの食材カードがありません");
+
+            doGet(request, response);
+            return;
+        }
 
         // 更新されたPlayerをセッションに保持
         session.setAttribute("player", p);

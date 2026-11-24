@@ -67,6 +67,16 @@
         <section class="nabe-center-section">
             <c:set var="handCards" value="${not empty sessionScope.player.foodHand ? sessionScope.player.foodHand : playerHand}" />
             <c:set var="currentCount" value="${not empty handCards ? fn:length(handCards) : 0}" />
+            
+            <%-- スペルカードが残っているか確認 --%>
+			<c:set var="hasSpell" value="${false}" />
+			
+			<c:forEach var="spell" items="${sessionScope.player.spellHand}">
+			    <c:if test="${not empty spell}">
+			        <c:set var="hasSpell" value="${true}" />
+			    </c:if>
+			</c:forEach>
+			
             <div class="nabe-status-text">
                 なべのなかみ ${currentCount}/5 枚です
             </div>
@@ -94,20 +104,23 @@
                 </form>
 
                 <!-- スペルカードを使うボタン -->
-                <form action="${pageContext.request.contextPath}/SelectActionServlet" method="get" class="action-form-item">
-                    <input type="hidden" name="action" value="spell">
-                    <button type="submit" class="btn action-btn"
-                        <c:if test="${currentCount >= 5}">
-                            disabled
-                        </c:if>>
-                        スペルカードを使う
-                    </button>
-                </form>
+				<c:if test="${hasSpell}">
+				    <form action="${pageContext.request.contextPath}/SelectActionServlet" method="get" class="action-form-item">
+				        <input type="hidden" name="action" value="spell">
+				        <button type="submit" class="btn action-btn"
+				            <c:if test="${currentCount >= 5}">
+				                disabled
+				            </c:if>>
+				            スペルカードを使う
+				        </button>
+				    </form>
+				</c:if>
             </div>
 
             <p class="action-message">
                 <c:choose>
                     <c:when test="${not empty message}">${message}</c:when>
+                     <c:when test="${not hasSpell}">スペルカードは全て使用済です。</c:when>
                     <c:otherwise>どちらかを選択してください。</c:otherwise>
                 </c:choose>
             </p>
