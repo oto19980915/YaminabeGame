@@ -1,8 +1,14 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
-<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>最終結果 - 闇鍋ゲーム</title>
-<link rel="stylesheet" href="${pageContext.request.contextPath}/css/style02.css"><style>
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>最終結果 - 闇鍋ゲーム</title>
+<!-- ファビコン表示-->
+ <link rel="icon" href="img/yami_ico.png">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/style02.css">
+<style>
 :root{color-scheme:dark;--gold:#f1d39a;--faint:#c7bdad;--panel:rgba(12,10,13,.88)}
 *{box-sizing:border-box}body.yb-result{display:block;margin:0;min-height:100vh;color:white;background:#090708;font-family:"Helvetica Neue",Arial,"Hiragino Kaku Gothic ProN","Meiryo",sans-serif}
 .yb-background{position:fixed;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.67),rgba(0,0,0,.30),rgba(0,0,0,.72)),url("${pageContext.request.contextPath}/img/room.jpg") center/cover no-repeat;z-index:-1}
@@ -40,7 +46,10 @@
 .yb-finish{font-size:clamp(15px,2vw,21px);letter-spacing:.09em;font-weight:800;color:var(--gold);margin:12px auto 0}
 .yb-title-name{font-size:clamp(33px,5.6vw,61px);font-weight:900;line-height:1.3;border-bottom:3px solid #e7dbbd;display:inline-block;margin:13px auto 24px;padding:0 12px 11px;text-shadow:0 4px 15px #000}
 @media(max-width:650px){.yb-hand-row{grid-template-columns:1fr auto;gap:9px;padding:11px}.yb-hand-round{font-size:15px}.yb-hand-points{font-size:15px}.yb-handcards{grid-column:1 / -1;grid-row:2;justify-content:center}.yb-handcard{width:min(68px,calc((100% - 32px)/5))}.yb-scoreboard{gap:11px}.yb-title-name{margin-top:11px}}
-</style></head><body class="yb-result"><div class="yb-background" aria-hidden="true"></div>
+</style>
+</head>
+<body class="yb-result">
+<div class="yb-background" aria-hidden="true"></div>
 <c:set var="displayRound" value="${not empty player.roundResults ? fn:length(player.roundResults) : fn:length(sessionScope.player.roundResults)}" />
 <header class="yb-nav"><span class="sub"><c:choose><c:when test="${param.preview eq '1'}">ラウンド <c:out value="${displayRound}"/>/3　途中経過</c:when><c:when test="${displayRound lt 3}">ラウンド <c:out value="${displayRound}"/>/3　敗退・最終結果</c:when><c:otherwise>ラウンド 3/3　最終結果</c:otherwise></c:choose></span><nav class="right"><a href="${pageContext.request.contextPath}/tutorial.html" target="_blank" rel="noopener">あそびかた</a><span aria-hidden="true">|</span><a href="${pageContext.request.contextPath}/start.jsp">スタートへ</a></nav></header>
 

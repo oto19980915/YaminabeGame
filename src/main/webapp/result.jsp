@@ -1,8 +1,12 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
-<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ラウンド結果 - 闇鍋ゲーム</title>
-<link rel="stylesheet" href="${pageContext.request.contextPath}/css/style02.css"><style>
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ラウンド結果 - 闇鍋ゲーム</title>
+ <!-- ファビコン表示-->
+ <link rel="icon" href="img/yami_ico.png">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/style02.css">
+<style>
 :root{color-scheme:dark;--gold:#f1d39a;--faint:#c7bdad;--panel:rgba(12,10,13,.88)}
 *{box-sizing:border-box}body.yb-result{display:block;margin:0;min-height:100vh;color:white;background:#090708;font-family:"Helvetica Neue",Arial,"Hiragino Kaku Gothic ProN","Meiryo",sans-serif}
 .yb-background{position:fixed;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.67),rgba(0,0,0,.30),rgba(0,0,0,.72)),url("${pageContext.request.contextPath}/img/room.jpg") center/cover no-repeat;z-index:-1}
@@ -25,7 +29,9 @@
 .yb-scoreboard{max-width:700px;margin:22px auto;display:grid;gap:9px}.yb-score-row{display:grid;grid-template-columns:100px 1fr 110px;align-items:center;gap:12px;text-align:left;background:#0706099c;border:1px solid #ffffff25;border-radius:8px;padding:12px 16px;font-weight:800}.yb-score-track{height:11px;background:#ffffff24;border-radius:15px;overflow:hidden}.yb-score-track span{display:block;height:100%;border-radius:15px;background:linear-gradient(90deg,#ad8055,#f6daa3)}
 .yb-total{font-size:clamp(25px,4vw,40px);font-weight:900;margin:10px auto;color:#fff}.yb-title-name{font-size:clamp(24px,4.5vw,43px);font-weight:900;border-bottom:3px solid #e7dbbd;display:inline-block;margin:12px auto 18px;padding:0 16px 10px;text-shadow:0 4px 15px #000}.yb-finish{font-size:clamp(28px,4.5vw,50px);font-weight:900;margin:14px auto}
 @media(max-width:640px){.yb-stage{padding:26px 14px 24px;min-height:auto}.yb-foodcards{gap:12px;margin-top:34px}.yb-foodcard{border-width:2px}.yb-scoregrid{grid-template-columns:1fr}.yb-score-row{grid-template-columns:72px 1fr 75px;font-size:12px;padding:11px 9px}.yb-nav{padding:15px}.yb-nav .right{gap:8px}.yb-actions{justify-content:center}.yb-btn{width:100%}}
-</style></head><body class="yb-result"><div class="yb-background" aria-hidden="true"></div>
+</style>
+</head>
+<body class="yb-result"><div class="yb-background" aria-hidden="true"></div>
 <header class="yb-nav"><span class="sub">ラウンド ${round.number}/3　　目標スコア ${target}点</span><nav class="right"><a href="${pageContext.request.contextPath}/tutorial.html" target="_blank" rel="noopener">あそびかた</a><span aria-hidden="true">|</span><a href="${pageContext.request.contextPath}/start">スタートへ</a></nav></header>
 
 <main class="yb-stage">
