@@ -7,6 +7,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>闇鍋～YAMINABE～ゲーム - スペルカード選択</title>
+        <!-- ファビコン表示-->
+        <link rel="icon" href="img/yami_ico.png">
     <!-- CSSファイルの読み込み -->
     <link rel="stylesheet" href="css/style02.css">
 </head>
